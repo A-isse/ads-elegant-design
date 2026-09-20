@@ -4,50 +4,48 @@
 - **Headline**: Knowledge • Performance • Results
 - **Sub-headline**: We identify what matters & fix what's broken. Then we build and deliver what's next.
 - **Key Stats**: 
-  - 13+ Years of TPM Experience (Since 2012)
+  - 13+ Years of TPM Experience (Established 2012)
   - 500+ Projects & Activities Monitored
-  - 5 Strategic Field Offices
+  - 5 Strategic Field Offices (Nairobi, Mogadishu, Garowe, Hargeisa, Kismayo)
   - 3 Countries of Operation (Somalia, Kenya, Ethiopia)
-- **Call to Action**: Partner with ADS for evidence-based solutions in complex environments.
+- **Call to Action**: Empowering organizations with evidence-based solutions in fragile environments.
 
 ## 2. About
-- **Overview**: Alliance for Development Solutions (ADS) is an independent professional consulting firm established in Somalia, specializing in Third-Party Monitoring (TPM), research, and technical advisory.
-- **Mission**: Providing highest quality independent, facts-based professional consultancy services to local and international partners.
-- **Vision**: To be a trusted consulting partner, delivering practical, evidence-based solutions that create lasting value.
-- **Core Values**: Integrity, Pursuit of Excellence, Accountability, Collaboration, Passion, Impact, Do No Harm, Develop Capacities, Research-Based Decisions.
-- **Geographic Reach**: Offices in Nairobi (Kenya), Garowe, Mogadishu, Hargeisa, and Kismayo (Somalia).
+- **Overview**: Alliance for Development Solutions (ADS) is an independent professional consulting firm providing TPM, research, and advisory services across the Horn of Africa.
+- **Mission**: To provide high-quality independent, facts-based consultancy to local and international partners.
+- **Core Values**: Integrity, Excellence, Accountability, Collaboration, Passion, Impact, Do No Harm, Develop Capacities, Research-Based Decisions.
+- **International Partners**: IBTCI (USA), Coffey International Development (UK), Social Impact (SI - USA), Intermedia Development Consultants (IDC - Kenya), Development Frontiers (DEFT - Kenya).
+- **Local/Academic Partners**: East Africa University, Garowe Teachers Education College, Puntland State University, Al-Hikmah University, Al-Jasira University, PDRC.
 
 ## 3. Services
-- **Third-Party Monitoring & Independent Verification**: Field monitoring, site verification, compliance assessments, and evidence-based reporting.
-- **Research, Surveys & Evaluation**: Quantitative/qualitative assessments, baseline/mid-term/end-term evaluations, impact assessments, and needs assessments.
-- **Private Sector & Business Consulting**: Business diagnostics, feasibility studies, market research, organizational strengthening, and performance reviews.
+- **Third-Party Monitoring (TPM)**: Independent field verification, site visits, and compliance reporting for donor-funded programs.
+- **Research & Evaluation**: Baseline/end-term evaluations, impact assessments, and mixed-method surveys across infrastructure and rural sectors.
+- **Business Consulting**: Organizational assessments, feasibility studies, market research, and institutional strengthening for the private sector.
 
-## 4. Expertise (Technical & Digital Capability)
-- **Methodology**: Technology-enabled delivery using mobile data capture for speed and accuracy in remote areas.
+## 4. Expertise
+- **Technical Capability**: Technology-enabled delivery using mobile data capture (phones/tablets) to ensure speed, accuracy, and reliability in remote areas.
 - **Data Platforms**: 
-  - **ODK (Open Data Kit)**: Offline data collection in resource-constrained environments.
-  - **KoboToolbox**: Digital questionnaire design and management.
-  - **AskiaFace**: Scalable multi-mode survey projects.
+  - **ODK & KoboToolbox**: Open-source, offline-capable data collection.
+  - **AskiaFace**: Scalable survey project management.
+  - **mFieldWork**: Mobile data capture for humanitarian missions.
   - **SPSS Statistics**: Advanced statistical analysis for social sciences.
-  - **mFieldWork & Plateau Compliance**: Dynamic questionnaire generation and humanitarian data leverage.
+  - **Plateau Compliance Solution**: Web-based dynamic questionnaire generation.
 
-## 5. Projects (Portfolio)
-- **Track Record**: 500+ projects monitored since 2012.
-- **Representative Assignments**:
-  - Somalia Public Sector Capacity Development Flagship Programme (SPSCDFP) – Coffey International.
-  - USAID-funded Monitoring and Evaluation Program in Somalia (MEPS).
-  - USAID-funded Somali Monitoring Project II (SMP-II) and SMLP.
-  - World Bank-funded Somalia Enhancing Public Resource Management Project (SERP).
-- **Sectors**: Infrastructure, capacity building, rural development, and humanitarian aid.
+## 5. Projects (Success Stories)
+- **Proven Track Record**: 500+ monitored activities since 2012.
+- **Key Assignments**:
+  - **USAID Programs**: MEPS, SMP-II, SMLP, SPSS.
+  - **World Bank**: SERP (Somalia Enhancing Public Resource Management Project).
+  - **Flagship Programs**: Somalia Public Sector Capacity Development (SPSCDFP) with Coffey International.
+- **Major Clients**: USAID, DFID, World Bank, Federal Government of Somalia, Puntland State Ministry of Finance.
 
 ## 6. Insights
-- **Evidence-Based Solutions**: Creating a research-driven society through situational analysis and sector mapping.
-- **Capabilities**: Household/exit surveys, customer satisfaction surveys, municipal service assessments, poverty assessments, and community-based organization mapping.
-- **Impact**: Helping organizations turn field data into practical roadmaps and sustainable results.
+- **Focus**: Creating a research-driven society through independent situational analysis.
+- **Capability Areas**: Household & exit surveys, customer satisfaction, municipal service mapping, poverty assessments, and empowerment evaluations.
+- **Result**: Turning complex field data into practical roadmaps and implementation action plans.
 
 ## 7. Contact
 - **Head Office**: Mogadishu, Somalia.
-- **Regional Offices**: Nairobi, Garowe, Hargeisa, Kismayo.
-- **Email**: info@adsconsultancy.com
-- **Phone**: +252 615 000 000
-- **Website**: Adsconsultancy.com
+- **Regional Hubs**: Nairobi (Kenya), Garowe, Hargeisa, Kismayo.
+- **Direct Connect**: info@adsconsultancy.com | +252 615 000 000.
+- **Web**: www.adsconsultancy.com
