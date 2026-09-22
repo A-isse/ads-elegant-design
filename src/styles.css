@@ -45,6 +45,14 @@
   --shadow-soft: var(--shadow-soft);
   --shadow-float: var(--shadow-float);
   --shadow-brand: var(--shadow-brand);
+  --color-hero-dark: #071d20;
+  --color-hero-green: #009b60;
+  --color-hero-green-hover: #0bb06f;
+  --color-hero-accent: #6ee7a5;
+  --color-hero-accent-2: #48c979;
+  --color-hero-white: #f7f8f5;
+  --color-hero-muted: rgb(239 244 242 / 0.76);
+  --color-hero-divider: rgb(255 255 255 / 0.2);
 }
 
 :root {
@@ -115,6 +123,18 @@
 @utility page-enter { animation: page-enter 550ms cubic-bezier(.22,1,.36,1) both; }
 @utility reveal { animation: reveal 700ms cubic-bezier(.22,1,.36,1) both; }
 @utility grid-lines { background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 56px 56px; }
+@utility hero-overlay {
+  background: linear-gradient(180deg, rgb(4 23 25 / 0.45) 0%, transparent 22%, transparent 72%, rgb(4 23 25 / 0.55) 100%), linear-gradient(90deg, rgb(4 23 25 / 0.92) 0%, rgb(5 26 28 / 0.82) 30%, rgb(6 23 25 / 0.5) 50%, rgb(0 0 0 / 0.08) 76%, rgb(0 0 0 / 0.1) 100%);
+  @media (max-width: 767px) { background: linear-gradient(180deg, rgb(4 23 25 / 0.7) 0%, rgb(4 23 25 / 0.6) 45%, rgb(4 23 25 / 0.85) 100%); }
+}
+@utility hero-gradient-text { background: linear-gradient(90deg, #9bd746 0%, #4acb79 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@utility hero-nav-link {
+  position: relative; padding: 0.4rem 0 0.6rem; color: #f7f8f5; font-size: 1.05rem; font-weight: 500; transition: color 200ms ease;
+  &::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #6ee7a5; transform: scaleX(0); transition: transform 250ms ease; }
+  &:hover::after { transform: scaleX(1); }
+  &:focus-visible { outline: 2px solid #6ee7a5; outline-offset: 4px; border-radius: 2px; }
+}
+@utility hero-nav-link-active { &::after { transform: scaleX(1); } }
 
 @keyframes page-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes reveal { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
