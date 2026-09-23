@@ -6,6 +6,13 @@
 
 @theme inline {
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --color-wwd-bg: #f8f7f2;
+  --color-wwd-card: #fcfcfa;
+  --color-wwd-title: #101820;
+  --color-wwd-muted: #6b7889;
+  --color-wwd-green: #007650;
+  --color-wwd-green-dark: #005c3e;
   --radius-sm: calc(var(--radius) - 6px);
   --radius-md: calc(var(--radius) - 3px);
   --radius-lg: var(--radius);
@@ -136,6 +143,14 @@
   &:focus-visible { outline: 2px solid #6ee7a5; outline-offset: 4px; border-radius: 2px; }
 }
 @utility hero-nav-link-active { color: #fff; &::after { transform: scaleX(1); } }
+@utility wwd-card {
+  border: 1px solid rgb(18 46 38 / 0.11); border-radius: 12px; background: var(--color-wwd-card);
+  box-shadow: 0 14px 35px rgb(18 40 34 / 0.07), 0 2px 6px rgb(18 40 34 / 0.03);
+  transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
+  &:hover, &:focus-within { transform: translateY(-4px); border-color: rgb(18 46 38 / 0.17); box-shadow: 0 20px 45px rgb(18 40 34 / 0.1), 0 3px 8px rgb(18 40 34 / 0.04); }
+}
+@utility wwd-photo-shadow { filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.09)); }
+@utility wwd-clip { clip-path: polygon(0 0, 100% 0, 100% 72%, 0 90%); }
 
 @keyframes page-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes reveal { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
