@@ -4,7 +4,7 @@ import { useState } from "react";
 import heroImage from "@/assets/ads-hero-reference.jpg";
 
 const links = [
-  ["/", "Home"], ["/about", "About"], ["/services", "Services"], ["/expertise", "Expertise"], ["/insights", "Insights"], ["/contact", "Contact"],
+  ["/", "Home"], ["/about", "About"], ["/services", "Services"], ["/insights", "Projects"], ["/insights", "Insights"], ["/contact", "Contact"],
 ] as const;
 
 function HeroHeader() {
@@ -19,7 +19,7 @@ function HeroHeader() {
         </Link>
         <nav className="hidden items-center gap-7 lg:flex xl:gap-10" aria-label="Main navigation">
           {links.map(([to, label]) => (
-            <Link key={to} to={to} activeOptions={{ exact: to === "/" }} className="hero-nav-link" activeProps={{ className: "hero-nav-link-active" }}>{label}</Link>
+            <Link key={`${to}-${label}`} to={to} activeOptions={{ exact: to === "/" }} className="hero-nav-link" activeProps={{ className: "hero-nav-link-active" }}>{label}</Link>
           ))}
         </nav>
         <button type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((v) => !v)} className="grid size-11 place-items-center rounded-md text-hero-white focus-visible:outline-2 focus-visible:outline-hero-accent lg:hidden">
@@ -29,7 +29,7 @@ function HeroHeader() {
       {open && (
         <nav className="mt-3 grid gap-1 rounded-xl border border-hero-divider bg-hero-dark/95 p-3 lg:hidden" aria-label="Mobile navigation">
           {links.map(([to, label]) => (
-            <Link key={to} to={to} onClick={() => setOpen(false)} activeOptions={{ exact: to === "/" }} className="rounded-lg px-4 py-3 text-base font-bold text-hero-white/80 hover:bg-hero-white/10" activeProps={{ className: "!text-hero-accent" }}>{label}</Link>
+            <Link key={`${to}-${label}`} to={to} onClick={() => setOpen(false)} activeOptions={{ exact: to === "/" }} className="rounded-lg px-4 py-3 text-base font-bold text-hero-white/80 hover:bg-hero-white/10" activeProps={{ className: "!text-hero-accent" }}>{label}</Link>
           ))}
         </nav>
       )}
