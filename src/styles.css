@@ -14,6 +14,10 @@
   --color-wwd-muted: #6b7889;
   --color-wwd-green: #007650;
   --color-wwd-green-dark: #005c3e;
+  --color-wwd-deep: #005f45;
+  --color-wwd-pale: #eef3ea;
+  --color-wwd-bg2: #f3f3ed;
+  --color-wwd-bg3: #f9f9f5;
   --radius-sm: calc(var(--radius) - 6px);
   --radius-md: calc(var(--radius) - 3px);
   --radius-lg: var(--radius);
@@ -151,7 +155,10 @@
   &:hover, &:focus-within { transform: translateY(-4px); border-color: rgb(18 45 38 / 0.16); box-shadow: 0 16px 38px rgb(15 35 30 / 0.08); }
 }
 @utility wwd-photo-shadow { filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.09)); }
-@utility wwd-clip { clip-path: polygon(0 0, 100% 0, 100% 72%, 0 90%); }
+@utility soft-card { background: var(--color-wwd-card); border: 1px solid rgb(20 45 38 / 0.08); border-radius: 14px; box-shadow: 0 10px 30px rgb(15 35 30 / 0.05); transition: transform 300ms cubic-bezier(.22,1,.36,1), box-shadow 300ms cubic-bezier(.22,1,.36,1); }
+@utility soft-card-hover { &:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgb(15 35 30 / 0.08); } }
+@utility cta-fade { -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.35) 18%, #000 42%); mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.35) 18%, #000 42%); }
+@utility cta-fade-mobile { -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%); mask-image: linear-gradient(180deg, transparent 0%, #000 30%); }
 
 @utility container-site { width: min(90%, 1360px); margin-inline: auto; @media (max-width: 639px) { width: calc(100% - 40px); } }
 @utility section-pad { padding-block: clamp(56px, 6.5vw, 88px); }

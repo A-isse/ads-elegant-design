@@ -1,55 +1,80 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ClipboardCheck, Search, BriefcaseBusiness, ShieldCheck, Users, Leaf, Globe } from "lucide-react";
 import monitoringImg from "@/assets/svc-monitoring.jpg";
 import researchImg from "@/assets/svc-research.jpg";
 import advisoryImg from "@/assets/svc-advisory.jpg";
+import { WRAP, EASE, SectionLabel, SectionTitle, PillButton, ArrowCircle, LeafDecor } from "@/components/home/ui";
 
-type ServiceCardProps = { title: [string, string]; image: string; alt: string; position?: string; description: string; heightClass: string };
-
-const cards: ServiceCardProps[] = [
-  { title: ["Third-Party", "Monitoring"], image: monitoringImg, alt: "ADS field monitor reviewing data on a tablet above a green valley", position: "35% 30%", description: "Independent field monitoring that makes delivery accountable.", heightClass: "min-h-[400px] md:min-h-[400px]" },
-  { title: ["Research, Surveys", "& Evaluation"], image: researchImg, alt: "Enumerator completing a household survey with community members under an acacia tree", position: "50% 40%", description: "Rigorous evidence for clearer decisions.", heightClass: "min-h-[400px] md:min-h-[440px] xl:min-h-[480px]" },
-  { title: ["Business &", "Advisory"], image: advisoryImg, alt: "Senior community leader in an advisory conversation with an ADS consultant", position: "72% 25%", description: "Practical solutions that turn findings into action.", heightClass: "min-h-[400px] md:min-h-[480px] xl:min-h-[560px]" },
+const cards = [
+  { title: "Third-Party Monitoring", text: "Independent verification that makes delivery accountable.", image: monitoringImg, position: "35% 30%", icon: ClipboardCheck, alt: "ADS field monitor reviewing data on a tablet above a green valley" },
+  { title: "Research & Evaluation", text: "Rigorous evidence for clearer decisions.", image: researchImg, position: "50% 40%", icon: Search, alt: "Enumerator completing a household survey with community members" },
+  { title: "Business & Advisory", text: "Practical solutions that turn findings into action.", image: advisoryImg, position: "65% 30%", icon: BriefcaseBusiness, alt: "Community leader in an advisory conversation with an ADS consultant" },
 ];
 
-function ServiceCard({ title, image, alt, position, description, heightClass }: ServiceCardProps) {
-  return (
-    <Link to="/services" className={`wwd-card group relative flex h-full flex-col overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wwd-green ${heightClass}`}>
-      <div className="wwd-photo-shadow relative flex-1">
-        <div className="wwd-clip absolute inset-0 overflow-hidden rounded-t-[11px]">
-          <img src={image} alt={alt} loading="lazy" width={1024} height={1024} style={{ objectPosition: position }} className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.015]" />
-          <div className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-black/25 to-transparent" aria-hidden />
-        </div>
-        <h3 className="relative px-7 pt-8 text-[clamp(22px,1.8vw,28px)] font-semibold leading-[1.12] tracking-[-0.02em] text-hero-white [text-shadow:0_1px_10px_rgb(0_0_0/0.18)] sm:px-8">
-          {title[0]}<br />{title[1]}
-        </h3>
-      </div>
-      <div className="px-7 pb-8 pt-6 sm:px-8">
-        <p className="max-w-[240px] text-[16px] leading-[1.45] text-wwd-muted">{description}</p>
-        <span className="mt-6 inline-flex items-center gap-2 text-[15.5px] font-semibold text-wwd-green transition-colors duration-200 group-hover:text-wwd-green-dark">
-          View service <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-        </span>
-      </div>
-    </Link>
-  );
-}
+const stats = [["500+", "Projects delivered"], ["13+", "Years of experience"], ["3", "Countries"]];
+
+const values = [
+  { icon: ShieldCheck, title: "Independent evidence", text: "Trusted, impartial and people-focused." },
+  { icon: Users, title: "People centred", text: "Solutions shaped with communities." },
+  { icon: Leaf, title: "Real-world impact", text: "From insight to meaningful change." },
+  { icon: Globe, title: "Inclusive futures", text: "Fairer, more resilient societies." },
+];
 
 export function WhatWeDoSection() {
   return (
-    <section className="bg-wwd-bg" aria-labelledby="what-we-do-title">
-      <div className="container-site section-pad">
-        <div className="max-w-[640px] reveal-on-scroll">
-          <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-wwd-green sm:text-[15px]">What we do</p>
-          <h2 id="what-we-do-title" className="mt-4 heading-display text-[clamp(36px,4vw,60px)] text-wwd-title">
-            Clarity in complex<br />environments.
-          </h2>
-          <p className="mt-5 max-w-[580px] text-[16px] leading-[1.55] text-wwd-muted sm:text-[17.5px]">
-            We combine local knowledge and multidisciplinary expertise to deliver independent, evidence-based solutions for a more resilient tomorrow.
-          </p>
+    <section className="bg-wwd-bg py-16 lg:py-20" aria-labelledby="what-we-do-title">
+      <div className={`${WRAP} grid gap-5 lg:grid-cols-[1fr_280px] xl:grid-cols-[1fr_300px]`}>
+        <div className="min-w-0">
+          <div className="reveal-on-scroll flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-[560px]">
+              <SectionLabel>What we do</SectionLabel>
+              <SectionTitle id="what-we-do-title">Clarity in complex<br />environments.</SectionTitle>
+              <p className="mt-4 text-[16px] leading-[1.6] text-wwd-muted">Independent monitoring, research and advisory services that help institutions and communities navigate complex challenges.</p>
+            </div>
+            <PillButton to="/services" variant="soft">Explore all services</PillButton>
+          </div>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+            {cards.map((c, i) => (
+              <Link key={c.title} to="/services" className="reveal-on-scroll soft-card soft-card-hover group overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wwd-green" style={{ ["--d" as string]: `${i * 70}ms` }}>
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img src={c.image} alt={c.alt} loading="lazy" width={1024} height={1024} style={{ objectPosition: c.position }} className={`h-full w-full object-cover transition-transform duration-500 ${EASE} group-hover:scale-[1.015]`} />
+                </div>
+                <div className="flex items-center gap-3 p-4">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-wwd-deep text-hero-white"><c.icon className="size-[18px]" /></span>
+                  <span className="min-w-0 flex-1">
+                    <h3 className="text-[15.5px] font-semibold tracking-[-0.01em] text-wwd-title">{c.title}</h3>
+                    <p className="mt-0.5 text-[13px] leading-[1.4] text-wwd-muted">{c.text}</p>
+                  </span>
+                  <ArrowCircle />
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
-        <div className="mt-10 grid gap-5 lg:mt-12 md:grid-cols-[0.95fr_1fr_1.08fr] md:items-end [&>div]:md:self-end md:gap-7">
-          {cards.map((c, i) => <div key={c.title.join(" ")} className="reveal-on-scroll" style={{ ["--d" as string]: `${i * 80}ms` }}><ServiceCard {...c} /></div>)}
-        </div>
+
+        <aside className="reveal-on-scroll relative overflow-hidden rounded-[18px] bg-wwd-pale p-7" style={{ ["--d" as string]: "120ms" }}>
+          <LeafDecor className="-right-10 -top-4 h-72 w-48" />
+          <Leaf className="size-8 text-wwd-deep" strokeWidth={1.5} aria-hidden />
+          <p className="relative mt-5 text-[22px] font-medium leading-[1.2] tracking-[-0.02em] text-wwd-deep">Better evidence for a more inclusive tomorrow.</p>
+          <span className="mt-6 block h-px w-10 bg-wwd-deep/50" aria-hidden />
+          <dl className="mt-3 grid gap-0 sm:grid-cols-3 lg:grid-cols-1">
+            {stats.map(([v, l]) => (
+              <div key={l} className="flex items-center gap-4 border-b border-wwd-deep/10 py-4 last:border-0">
+                <dt className="w-[92px] text-[40px] font-semibold leading-none tracking-[-0.04em] text-wwd-deep">{v}</dt>
+                <dd className="text-[13.5px] text-wwd-title/80">{l}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+
+        <ul className="reveal-on-scroll soft-card grid gap-y-5 sm:grid-cols-2 p-5 lg:col-span-2 lg:grid-cols-4 lg:p-6">
+          {values.map((v, i) => (
+            <li key={v.title} className={`flex items-center gap-3 px-2 lg:px-5 ${i > 0 ? "lg:border-l lg:border-wwd-title/10" : ""}`}>
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-wwd-pale text-wwd-deep"><v.icon className="size-5" strokeWidth={1.6} /></span>
+              <span><strong className="block text-[14px] font-semibold text-wwd-title">{v.title}</strong><span className="text-[12.5px] leading-[1.4] text-wwd-muted">{v.text}</span></span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

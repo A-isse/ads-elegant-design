@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowUpRight, Mail, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail, Menu, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { offices } from "@/lib/site-data";
@@ -42,15 +42,31 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const col = "text-[14px] font-semibold text-hero-white";
+  const lk = "text-[13.5px] text-hero-white/70 transition-colors duration-200 hover:text-hero-white";
   return (
-    <footer className="bg-ink text-ink-foreground">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10">
-        <div className="grid gap-12 border-b border-ink-border pb-12 md:grid-cols-[1.2fr_0.8fr_0.8fr]">
-          <div><Brand compact /><p className="mt-5 max-w-sm text-sm leading-6 text-ink-muted">Independent, evidence-based consulting for organizations working across Somalia and the wider Horn of Africa.</p><a className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-ink-foreground" href="mailto:info@adsconstancy.com"><Mail className="size-4" /> info@adsconstancy.com</a></div>
-          <div><p className="footer-title">Explore</p><div className="mt-4 grid gap-3">{links.slice(1).map(([to,label]) => <Link className="footer-link" key={to} to={to}>{label}</Link>)}</div></div>
-          <div><p className="footer-title">Our offices</p><div className="mt-4 flex flex-wrap gap-2">{offices.map((office) => <span className="office-pill" key={office}>{office}</span>)}</div></div>
+    <footer className="relative overflow-hidden bg-wwd-deep text-hero-white">
+      <div className="mx-auto w-[calc(100%-40px)] max-w-[1320px] pb-8 pt-14 sm:w-[calc(100%-80px)]">
+        <div className="grid gap-10 border-b border-hero-white/15 pb-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_0.8fr_1.3fr]">
+          <div>
+            <Link to="/" className="flex items-center gap-3" aria-label="ADS home"><span className="text-[34px] font-extrabold tracking-[-0.05em]">ADS</span><span className="border-l border-hero-white/30 pl-3 text-[10.5px] font-semibold uppercase leading-[1.35] tracking-[0.14em] text-hero-white/80">Alliance for<br />Development Solutions</span></Link>
+            <p className="mt-4 max-w-[280px] text-[13.5px] leading-[1.6] text-hero-white/70">Independent, evidence-based consulting across Somalia and the wider Horn of Africa.</p>
+          </div>
+          <div><p className={col}>Quick links</p><div className="mt-4 grid gap-2.5">{links.map(([to,label]) => <Link className={lk} key={to} to={to}>{label}</Link>)}</div></div>
+          <div><p className={col}>Services</p><div className="mt-4 grid gap-2.5">{["Third-Party Monitoring","Research & Evaluation","Business & Advisory"].map((s) => <Link className={lk} key={s} to="/services">{s}</Link>)}</div></div>
+          <div><p className={col}>Resources</p><div className="mt-4 grid gap-2.5"><Link className={lk} to="/insights">Insights</Link><Link className={lk} to="/expertise">Expertise</Link><Link className={lk} to="/contact">Contact</Link><Link className={lk} to="/privacy">Privacy</Link></div></div>
+          <div>
+            <p className={col}>Stay in touch</p>
+            <p className="mt-4 text-[13.5px] text-hero-white/70">Offices in {offices.join(", ")}.</p>
+            <form className="mt-4 flex h-12 items-center rounded-full bg-hero-white pl-5 pr-1.5" onSubmit={(e) => { e.preventDefault(); const v = new FormData(e.currentTarget).get("email"); window.location.href = `mailto:info@adsconstancy.com?subject=Stay%20in%20touch&body=Please%20keep%20me%20updated:%20${encodeURIComponent(String(v ?? ""))}`; }}>
+              <label htmlFor="footer-email" className="sr-only">Your email address</label>
+              <input id="footer-email" name="email" type="email" required placeholder="Your email address" className="min-w-0 flex-1 bg-transparent text-[14px] text-wwd-title placeholder:text-wwd-muted focus:outline-none" />
+              <button type="submit" aria-label="Subscribe" className="grid size-9 place-items-center rounded-full bg-wwd-deep text-hero-white transition-transform duration-200 hover:translate-x-0.5"><ArrowRight className="size-4" /></button>
+            </form>
+            <a className="mt-4 inline-flex items-center gap-2 text-[13.5px] text-hero-white/80 hover:text-hero-white" href="mailto:info@adsconstancy.com"><Mail className="size-4" /> info@adsconstancy.com</a>
+          </div>
         </div>
-        <div className="flex flex-col gap-3 pt-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between"><p>© 2026 Alliance for Development Solutions.</p><div className="flex gap-5"><Link className="footer-link" to="/privacy">Privacy policy</Link><span>Knowledge • Performance • Results</span></div></div>
+        <div className="flex flex-col gap-3 pt-6 text-[12.5px] text-hero-white/65 sm:flex-row sm:items-center sm:justify-between"><p>© 2026 Alliance for Development Solutions. All rights reserved.</p><Link className="hover:text-hero-white" to="/privacy">Privacy</Link></div>
       </div>
     </footer>
   );
