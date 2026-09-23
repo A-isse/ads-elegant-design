@@ -15,7 +15,7 @@ function HeroHeader() {
         <Link to="/" className="flex items-center gap-3 text-hero-white" aria-label="ADS home">
           <span className="text-[2.2rem] font-extrabold leading-none tracking-[-0.06em] lg:text-[2.75rem]">ADS</span>
           <span className="h-8 w-px bg-hero-white/50 lg:h-10" />
-          <span className="text-[0.85rem] font-medium leading-[1.12] lg:text-[1rem]">Alliance for<br />Development Solutions</span>
+          <span className="text-[0.85rem] font-bold leading-[1.12] lg:text-[1rem]">Alliance for<br />Development Solutions</span>
         </Link>
         <nav className="hidden items-center gap-7 lg:flex xl:gap-10" aria-label="Main navigation">
           {links.map(([to, label]) => (
@@ -29,7 +29,7 @@ function HeroHeader() {
       {open && (
         <nav className="mt-3 grid gap-1 rounded-xl border border-hero-divider bg-hero-dark/95 p-3 lg:hidden" aria-label="Mobile navigation">
           {links.map(([to, label]) => (
-            <Link key={to} to={to} onClick={() => setOpen(false)} activeOptions={{ exact: to === "/" }} className="rounded-lg px-4 py-3 text-base font-medium text-hero-white/80 hover:bg-hero-white/10" activeProps={{ className: "!text-hero-accent" }}>{label}</Link>
+            <Link key={to} to={to} onClick={() => setOpen(false)} activeOptions={{ exact: to === "/" }} className="rounded-lg px-4 py-3 text-base font-bold text-hero-white/80 hover:bg-hero-white/10" activeProps={{ className: "!text-hero-accent" }}>{label}</Link>
           ))}
         </nav>
       )}
