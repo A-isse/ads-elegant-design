@@ -7,13 +7,12 @@ import townImg from "@/assets/work-town.jpg";
 import { projects } from "@/lib/site-data";
 import { WRAP, EASE, SectionLabel, SectionTitle, PillButton, ArrowCircle, LeafDecor } from "./ui";
 
-const [featured, ...rest] = projects;
+const featured = projects[0]!;
 const cards = [
-  { p: projects[1], label: "Public institutions", image: ministryImg, alt: "Officials and consultants reviewing documents in a ministry office" },
-  { p: projects[2], label: "Monitoring & evaluation", image: researchImg, alt: "Field researcher interviewing a community member" },
-  { p: projects[4], label: "Capacity development", image: townImg, alt: "Aerial view of an East African town at golden hour" },
+  { p: projects[1]!, label: "Public institutions", image: ministryImg, alt: "Officials and consultants reviewing documents in a ministry office" },
+  { p: projects[2]!, label: "Monitoring & evaluation", image: researchImg, alt: "Field researcher interviewing a community member" },
+  { p: projects[4]!, label: "Capacity development", image: townImg, alt: "Aerial view of an East African town at golden hour" },
 ];
-void rest;
 
 export function SelectedWorkSection() {
   return (
