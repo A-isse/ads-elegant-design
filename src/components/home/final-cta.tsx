@@ -5,10 +5,9 @@ import { WRAP, SectionLabel, PillButton } from "./ui";
 export function FinalCtaSection() {
   return (
     <section className="relative overflow-hidden bg-wwd-bg" aria-labelledby="cta-title">
-      <div className="absolute inset-y-0 right-0 hidden w-[68%] md:block" aria-hidden>
+      <div className="absolute inset-y-0 right-0 cta-fade hidden w-[72%] md:block" aria-hidden>
         <img src={ctaImg} alt="" loading="lazy" width={1600} height={912} className="absolute inset-0 h-full w-full scale-110 object-cover object-[60%_30%] opacity-60 blur-2xl" />
-        <img src={ctaImg} alt="" loading="lazy" width={1600} height={912} className="cta-fade absolute inset-0 h-full w-full object-cover object-[60%_30%]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-wwd-bg via-wwd-bg/30 to-transparent" />
+        <img src={ctaImg} alt="" loading="lazy" width={1600} height={912} className="absolute inset-0 h-full w-full object-cover object-[60%_30%]" />
       </div>
       <div className={`${WRAP} relative grid py-16 md:min-h-[460px] md:grid-cols-[minmax(0,480px)_1fr] md:items-center lg:py-20`}>
         <div className="reveal-on-scroll">
