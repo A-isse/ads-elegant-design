@@ -7,9 +7,9 @@ import advisoryImg from "@/assets/svc-advisory.jpg";
 type ServiceCardProps = { title: [string, string]; image: string; alt: string; position?: string; description: string; heightClass: string };
 
 const cards: ServiceCardProps[] = [
-  { title: ["Third-Party", "Monitoring"], image: monitoringImg, alt: "ADS field monitor reviewing data on a tablet above a green valley", position: "35% 30%", description: "Independent field monitoring that makes delivery accountable.", heightClass: "min-h-[440px] min-[900px]:min-h-[430px]" },
-  { title: ["Research, Surveys", "& Evaluation"], image: researchImg, alt: "Enumerator completing a household survey with community members under an acacia tree", position: "50% 40%", description: "Rigorous evidence for clearer decisions.", heightClass: "min-h-[440px] min-[900px]:min-h-[470px] xl:min-h-[520px]" },
-  { title: ["Business &", "Advisory"], image: advisoryImg, alt: "Senior community leader in an advisory conversation with an ADS consultant", position: "45% 25%", description: "Practical solutions that turn findings into action.", heightClass: "min-h-[440px] min-[900px]:min-h-[510px] xl:min-h-[610px]" },
+  { title: ["Third-Party", "Monitoring"], image: monitoringImg, alt: "ADS field monitor reviewing data on a tablet above a green valley", position: "35% 30%", description: "Independent field monitoring that makes delivery accountable.", heightClass: "min-h-[440px] md:min-h-[430px]" },
+  { title: ["Research, Surveys", "& Evaluation"], image: researchImg, alt: "Enumerator completing a household survey with community members under an acacia tree", position: "50% 40%", description: "Rigorous evidence for clearer decisions.", heightClass: "min-h-[440px] md:min-h-[470px] xl:min-h-[520px]" },
+  { title: ["Business &", "Advisory"], image: advisoryImg, alt: "Senior community leader in an advisory conversation with an ADS consultant", position: "45% 25%", description: "Practical solutions that turn findings into action.", heightClass: "min-h-[440px] md:min-h-[510px] xl:min-h-[610px]" },
 ];
 
 function ServiceCard({ title, image, alt, position, description, heightClass }: ServiceCardProps) {
@@ -47,7 +47,7 @@ export function WhatWeDoSection() {
             We combine local knowledge and multidisciplinary expertise to deliver independent, evidence-based solutions for a more resilient tomorrow.
           </p>
         </div>
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 min-[900px]:grid-cols-[0.95fr_1fr_1.08fr] min-[900px]:items-end min-[900px]:gap-7">
+        <div className="mt-14 grid gap-5 md:grid-cols-[0.95fr_1fr_1.08fr] md:items-end md:gap-7">
           {cards.map((c) => <ServiceCard key={c.title.join(" ")} {...c} />)}
         </div>
       </div>
