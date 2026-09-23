@@ -9,7 +9,7 @@ type ServiceCardProps = { title: [string, string]; image: string; alt: string; p
 const cards: ServiceCardProps[] = [
   { title: ["Third-Party", "Monitoring"], image: monitoringImg, alt: "ADS field monitor reviewing data on a tablet above a green valley", position: "35% 30%", description: "Independent field monitoring that makes delivery accountable.", heightClass: "min-h-[440px] md:min-h-[430px]" },
   { title: ["Research, Surveys", "& Evaluation"], image: researchImg, alt: "Enumerator completing a household survey with community members under an acacia tree", position: "50% 40%", description: "Rigorous evidence for clearer decisions.", heightClass: "min-h-[440px] md:min-h-[470px] xl:min-h-[520px]" },
-  { title: ["Business &", "Advisory"], image: advisoryImg, alt: "Senior community leader in an advisory conversation with an ADS consultant", position: "45% 25%", description: "Practical solutions that turn findings into action.", heightClass: "min-h-[440px] md:min-h-[510px] xl:min-h-[610px]" },
+  { title: ["Business &", "Advisory"], image: advisoryImg, alt: "Senior community leader in an advisory conversation with an ADS consultant", position: "72% 25%", description: "Practical solutions that turn findings into action.", heightClass: "min-h-[440px] md:min-h-[510px] xl:min-h-[610px]" },
 ];
 
 function ServiceCard({ title, image, alt, position, description, heightClass }: ServiceCardProps) {
