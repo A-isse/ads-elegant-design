@@ -22,7 +22,7 @@ export function SelectedWorkSection() {
           <div className="max-w-[620px]">
             <SectionLabel>Selected work</SectionLabel>
             <SectionTitle id="selected-work-title">Evidence in practice.</SectionTitle>
-            <p className="mt-4 text-[16px] leading-[1.6] text-wwd-muted">How our monitoring, research and advisory work supports programmes across Somalia and the Horn of Africa.</p>
+            <p className="mt-4 text-[17px] leading-[1.65] text-wwd-muted">How our monitoring, research and advisory work supports programmes across Somalia and the Horn of Africa.</p>
           </div>
           <PillButton to="/insights" variant="soft">View all work</PillButton>
         </div>
@@ -41,13 +41,13 @@ export function SelectedWorkSection() {
             </div>
           </Link>
 
-          <aside className="reveal-on-scroll relative overflow-hidden rounded-[18px] bg-wwd-deep p-7 text-hero-white shadow-soft" style={{ ["--d" as string]: "80ms" }}>
-            <LeafDecor className="-right-12 -top-6 h-72 w-48 text-hero-white" />
-            <Leaf className="size-7 text-hero-white" strokeWidth={2} aria-hidden />
-            <p className="mt-5 text-[11px] font-extrabold uppercase tracking-[0.22em] text-hero-white/80">Real-World Impact</p>
-            <p className="relative mt-3 text-[28px] font-extrabold leading-[1.1] tracking-[-0.025em] text-hero-white">From Evidence<br />to Brighter<br />Futures.</p>
-            <p className="relative mt-4 text-[14.5px] font-medium leading-[1.55] text-hero-white/80">Our work turns field evidence into practical recommendations that help programmes and institutions deliver.</p>
-            <PillButton to="/about" variant="inverse" className="relative mt-6">Explore Our Approach</PillButton>
+          <aside className="pastel-feature-card reveal-on-scroll rounded-[18px] p-7" style={{ ["--d" as string]: "80ms" }}>
+            <LeafDecor className="-right-12 -top-6 h-72 w-48 text-wwd-deep" />
+            <Leaf className="relative size-7 text-wwd-deep" strokeWidth={2} aria-hidden />
+            <p className="relative mt-5 text-[11.5px] font-extrabold uppercase tracking-[0.22em] text-wwd-deep/75">Real-World Impact</p>
+            <p className="relative mt-3 text-[30px] font-extrabold leading-[1.1] tracking-[-0.025em] text-wwd-title">From Evidence<br />to Brighter<br />Futures.</p>
+            <p className="relative mt-4 text-[15.5px] font-medium leading-[1.6] text-wwd-deep/80">Our work turns field evidence into practical recommendations that help programmes and institutions deliver.</p>
+            <PillButton to="/about" variant="primary" className="relative mt-6">Explore Our Approach</PillButton>
           </aside>
         </div>
 
@@ -58,8 +58,8 @@ export function SelectedWorkSection() {
               <div className="flex items-center gap-3 p-5">
                 <div className="min-w-0 flex-1">
                   <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-wwd-deep">{c.label} · {c.p.code}</p>
-                  <h3 className="mt-1.5 text-[16px] font-bold leading-[1.25] tracking-[-0.01em] text-wwd-title">{c.p.title}</h3>
-                  <p className="mt-1 text-[13px] leading-[1.45] text-wwd-muted">{c.p.funder}</p>
+                <h3 className="mt-1.5 text-[17px] font-bold leading-[1.3] tracking-[-0.01em] text-wwd-title">{c.p.title}</h3>
+                <p className="mt-1 text-[14px] leading-[1.5] text-wwd-muted">{c.p.funder}</p>
                 </div>
                 <ArrowCircle />
               </div>
