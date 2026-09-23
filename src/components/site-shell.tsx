@@ -26,7 +26,9 @@ export function SiteHeader() {
       <div className="container-site flex h-16 items-center justify-between sm:h-[72px]">
         <Link to="/" className="flex items-center gap-3 text-hero-white" aria-label="ADS home"><span className="text-[2rem] font-extrabold leading-none tracking-[-0.05em]">ADS</span><span className="h-7 w-px bg-hero-white/35" /><span className="hidden text-[11px] font-bold leading-tight sm:block">Alliance for<br />Development Solutions</span></Link>
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
-          {links.map(([to, label], index) => <Link key={`${to}-${label}`} to={to} activeOptions={{ exact: to === "/", includeSearch: false }} className="inner-nav-link" activeProps={index === 3 ? undefined : { className: "inner-nav-link-active" }}>{label}</Link>)}
+          {links.map(([to, label], index) => index === 3
+            ? <Link key={`${to}-${label}`} to={to} activeOptions={{ exact: false, includeSearch: false }} className="inner-nav-link">{label}</Link>
+            : <Link key={`${to}-${label}`} to={to} activeOptions={{ exact: to === "/", includeSearch: false }} className="inner-nav-link" activeProps={{ className: "inner-nav-link-active" }}>{label}</Link>)}
         </nav>
         <div className="hidden lg:block"><Button asChild variant="secondary" size="lg" className="h-11 rounded-full bg-hero-white px-5 text-wwd-deep hover:bg-wwd-pale"><Link to="/contact">Get in touch <ArrowRight /></Link></Button></div>
         <Button aria-label={open ? "Close menu" : "Open menu"} variant="ghost" size="icon" className="text-hero-white hover:bg-hero-white/10 hover:text-hero-white lg:hidden" onClick={() => setOpen((value) => !value)}>{open ? <X /> : <Menu />}</Button>

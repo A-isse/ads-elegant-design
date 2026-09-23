@@ -43,7 +43,7 @@ function StoryContent() {
   return (
     <div className="self-center">
       <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-hero-accent">Our story</p>
-      <h2 className="mt-4 text-[clamp(36px,3.7vw,54px)] font-bold leading-[1.02] tracking-[-0.025em] text-hero-white">Built close to<br />the problem.</h2>
+      <h2 className="mt-4 text-[clamp(36px,3.7vw,54px)] font-bold normal-case leading-[1.02] tracking-[-0.025em] text-hero-white">Built close to<br />the problem.</h2>
       <p className="mt-5 max-w-[340px] text-[15px] font-normal leading-[1.7] text-hero-white/78">ADS is an independent professional consulting firm established in Somalia. We work alongside public institutions, development partners and communities to turn local knowledge and reliable evidence into practical action.</p>
       <Button type="button" variant="secondary" size="lg" className="group mt-7 rounded-full bg-hero-white px-6 text-wwd-deep hover:bg-wwd-pale" onClick={() => document.getElementById("journey")?.scrollIntoView({ behavior: "smooth", block: "center" })}>
         Our history <ArrowRight className="transition-transform group-hover:translate-x-1" />
@@ -80,7 +80,7 @@ function OurStory() {
 
 function ValueCard({ item }: { item: (typeof values)[number] }) {
   const Icon = item.icon;
-  return <article className="group rounded-2xl border border-wwd-deep/8 bg-wwd-card p-6 shadow-soft transition-all duration-300 ease-premium hover:-translate-y-1 hover:border-wwd-deep/20 hover:shadow-float"><span className="grid size-14 place-items-center rounded-full bg-wwd-pale text-wwd-deep transition-colors group-hover:bg-wwd-pastel-card"><Icon className="size-7" strokeWidth={1.8} /></span><h3 className="mt-5 text-xl font-bold tracking-[-0.02em] text-wwd-title">{item.title}</h3><p className="mt-2 text-[15px] font-normal leading-6 text-wwd-muted">{item.text}</p></article>;
+  return <article className="group rounded-2xl border border-wwd-deep/8 bg-wwd-card p-6 shadow-soft transition-all duration-300 ease-premium hover:-translate-y-1 hover:border-wwd-deep/20 hover:shadow-float"><span className="grid size-14 place-items-center rounded-full bg-wwd-pale text-wwd-deep transition-colors group-hover:bg-wwd-pastel-card"><Icon className="size-7" strokeWidth={1.8} /></span><h3 className="mt-5 text-xl font-bold normal-case tracking-[-0.02em] text-wwd-title">{item.title}</h3><p className="mt-2 text-[15px] font-normal leading-6 text-wwd-muted">{item.text}</p></article>;
 }
 
 function MissionValues() {
@@ -88,7 +88,7 @@ function MissionValues() {
     <section className="relative overflow-hidden bg-wwd-pastel-section py-[clamp(64px,6vw,84px)]">
       <Leaf className="pointer-events-none absolute -right-12 top-4 size-72 rotate-[-20deg] text-wwd-deep/5" strokeWidth={0.7} aria-hidden />
       <div className="container-site relative">
-        <p className="eyebrow">Our mission and values</p><h2 className="mt-3 text-[clamp(38px,4vw,58px)] font-bold leading-tight tracking-[-0.025em] text-wwd-title">What guides our work.</h2>
+        <p className="eyebrow">Our mission and values</p><h2 className="mt-3 text-[clamp(38px,4vw,58px)] font-bold normal-case leading-tight tracking-[-0.025em] text-wwd-title">What guides our work.</h2>
         <p className="mt-3 max-w-4xl text-[17px] font-normal leading-7 text-wwd-muted">Our mission is to provide high-quality, independent, facts-based consultancy that strengthens decisions, performance and lasting impact.</p>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{values.map((item) => <ValueCard key={item.title} item={item} />)}</div>
       </div>
@@ -100,19 +100,19 @@ function CountryCard({ country }: { country: (typeof countries)[number] }) {
   return (
     <Link to="/insights" className="group overflow-hidden rounded-2xl border border-wwd-deep/8 bg-wwd-card shadow-soft transition-all duration-300 ease-premium hover:-translate-y-1 hover:shadow-float focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wwd-green">
       <div className="aspect-[1.45] overflow-hidden"><img src={country.image} alt={country.alt} className="h-full w-full object-cover transition-transform duration-700 ease-premium group-hover:scale-[1.015]" /></div>
-      <div className="relative min-h-[150px] p-5 pr-16"><h3 className="text-xl font-bold tracking-[-0.02em] text-wwd-title">{country.name}</h3><p className="mt-2 text-[14px] font-normal leading-6 text-wwd-muted">{country.text}</p><span className="absolute right-5 top-5 grid size-10 place-items-center rounded-full bg-wwd-pale text-wwd-deep"><ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span></div>
+      <div className="relative min-h-[150px] p-5 pr-16"><h3 className="text-xl font-bold normal-case tracking-[-0.02em] text-wwd-title">{country.name}</h3><p className="mt-2 text-[14px] font-normal leading-6 text-wwd-muted">{country.text}</p><span className="absolute right-5 top-5 grid size-10 place-items-center rounded-full bg-wwd-pale text-wwd-deep"><ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span></div>
     </Link>
   );
 }
 
 function RegionalInfoCard() {
-  return <aside className="relative overflow-hidden rounded-2xl border border-wwd-deep/8 bg-wwd-pastel-section p-6"><Globe2 className="absolute -right-9 top-4 size-40 text-wwd-deep/7" strokeWidth={0.7} aria-hidden /><MapPin className="size-10 text-wwd-deep" strokeWidth={1.8} /><h3 className="relative mt-14 max-w-[190px] text-xl font-bold leading-[1.2] tracking-[-0.02em] text-wwd-deep">Working across the region for stronger futures.</h3><span className="mt-5 block h-0.5 w-10 bg-wwd-green" /><p className="mt-5 text-[15px] font-normal leading-6 text-wwd-muted">Local insight.<br />Broader impact.<br />Lasting change.</p></aside>;
+  return <aside className="relative overflow-hidden rounded-2xl border border-wwd-deep/8 bg-wwd-pastel-section p-6"><Globe2 className="absolute -right-9 top-4 size-40 text-wwd-deep/7" strokeWidth={0.7} aria-hidden /><MapPin className="size-10 text-wwd-deep" strokeWidth={1.8} /><h3 className="relative mt-14 max-w-[190px] text-xl font-bold normal-case leading-[1.2] tracking-[-0.02em] text-wwd-deep">Working across the region for stronger futures.</h3><span className="mt-5 block h-0.5 w-10 bg-wwd-green" /><p className="mt-5 text-[15px] font-normal leading-6 text-wwd-muted">Local insight.<br />Broader impact.<br />Lasting change.</p></aside>;
 }
 
 function WhereWeWork() {
   return (
     <section className="bg-wwd-bg3 py-[clamp(64px,6.5vw,90px)]">
-      <div className="container-site"><div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"><div><p className="eyebrow">Where we work</p><h2 className="mt-3 text-[clamp(38px,4vw,58px)] font-bold leading-tight tracking-[-0.025em] text-wwd-title">Grounded in East Africa.</h2><p className="mt-3 max-w-3xl text-[16px] font-normal leading-7 text-wwd-muted">We work across Somalia, Kenya and Ethiopia, combining regional experience with deep local knowledge to strengthen decisions and delivery.</p></div><Button asChild variant="secondary" size="lg" className="group shrink-0 rounded-full bg-wwd-pale px-6 text-wwd-deep"><Link to="/insights">Explore our work <ArrowRight className="transition-transform group-hover:translate-x-1" /></Link></Button></div>
+      <div className="container-site"><div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"><div><p className="eyebrow">Where we work</p><h2 className="mt-3 text-[clamp(38px,4vw,58px)] font-bold normal-case leading-tight tracking-[-0.025em] text-wwd-title">Grounded in East Africa.</h2><p className="mt-3 max-w-3xl text-[16px] font-normal leading-7 text-wwd-muted">We work across Somalia, Kenya and Ethiopia, combining regional experience with deep local knowledge to strengthen decisions and delivery.</p></div><Button asChild variant="secondary" size="lg" className="group shrink-0 rounded-full bg-wwd-pale px-6 text-wwd-deep"><Link to="/insights">Explore our work <ArrowRight className="transition-transform group-hover:translate-x-1" /></Link></Button></div>
         <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-[repeat(3,minmax(0,1fr))_0.82fr]">{countries.map((country) => <CountryCard key={country.name} country={country} />)}<RegionalInfoCard /></div>
       </div>
     </section>
