@@ -42,8 +42,8 @@ export function WhatWeDoSection() {
                 <div className="flex items-center gap-3 p-4">
                   <span className="grid size-10 shrink-0 place-items-center rounded-full bg-wwd-deep text-hero-white"><c.icon className="size-[18px]" /></span>
                   <span className="min-w-0 flex-1">
-                    <h3 className="text-[15.5px] font-semibold tracking-[-0.01em] text-wwd-title">{c.title}</h3>
-                    <p className="mt-0.5 text-[13px] leading-[1.4] text-wwd-muted">{c.text}</p>
+                    <h3 className="text-[15.5px] font-bold tracking-[-0.01em] text-wwd-title">{c.title}</h3>
+                    <p className="mt-0.5 text-[13px] font-medium leading-[1.4] text-wwd-muted">{c.text}</p>
                   </span>
                   <ArrowCircle />
                 </div>
@@ -52,16 +52,16 @@ export function WhatWeDoSection() {
           </div>
         </div>
 
-        <aside className="reveal-on-scroll relative overflow-hidden rounded-[18px] bg-wwd-pale p-7" style={{ ["--d" as string]: "120ms" }}>
-          <LeafDecor className="-right-10 -top-4 h-72 w-48" />
-          <Leaf className="size-8 text-wwd-deep" strokeWidth={1.5} aria-hidden />
-          <p className="relative mt-5 text-[22px] font-medium leading-[1.2] tracking-[-0.02em] text-wwd-deep">Better evidence for a more inclusive tomorrow.</p>
-          <span className="mt-6 block h-px w-10 bg-wwd-deep/50" aria-hidden />
+        <aside className="reveal-on-scroll relative overflow-hidden rounded-[18px] bg-wwd-deep p-7 text-hero-white shadow-soft" style={{ ["--d" as string]: "120ms" }}>
+          <LeafDecor className="-right-10 -top-4 h-72 w-48 text-hero-white" />
+          <Leaf className="size-8 text-hero-white" strokeWidth={2} aria-hidden />
+          <p className="relative mt-5 text-[22px] font-extrabold leading-[1.2] tracking-[-0.02em] text-hero-white">Better Evidence for a More Inclusive Tomorrow.</p>
+          <span className="mt-6 block h-px w-10 bg-hero-white/60" aria-hidden />
           <dl className="mt-3 grid gap-0 sm:grid-cols-3 lg:grid-cols-1">
             {stats.map(([v, l]) => (
-              <div key={l} className="flex items-center gap-4 border-b border-wwd-deep/10 py-4 last:border-0">
-                <dt className="w-[92px] text-[40px] font-semibold leading-none tracking-[-0.04em] text-wwd-deep">{v}</dt>
-                <dd className="text-[13.5px] text-wwd-title/80">{l}</dd>
+              <div key={l} className="flex items-center gap-4 border-b border-hero-white/20 py-4 last:border-0">
+                <dt className="w-[92px] text-[40px] font-extrabold leading-none tracking-[-0.04em] text-hero-white">{v}</dt>
+                <dd className="text-[13.5px] font-semibold text-hero-white/85">{l}</dd>
               </div>
             ))}
           </dl>

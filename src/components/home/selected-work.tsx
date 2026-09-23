@@ -34,20 +34,20 @@ export function SelectedWorkSection() {
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 sm:p-8">
               <div className="max-w-[460px]">
                 <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-hero-white/85">Featured work · {featured.code}</p>
-                <h3 className="mt-2 text-[clamp(22px,2.2vw,30px)] font-semibold leading-[1.1] tracking-[-0.02em] text-hero-white">{featured.title}</h3>
+                <h3 className="mt-2 text-[clamp(22px,2.2vw,30px)] font-extrabold leading-[1.1] tracking-[-0.02em] text-hero-white">{featured.title}</h3>
                 <p className="mt-2 text-[14px] leading-[1.5] text-hero-white/85">{featured.focus} {featured.funder}.</p>
               </div>
               <ArrowCircle light />
             </div>
           </Link>
 
-          <aside className="reveal-on-scroll relative overflow-hidden rounded-[18px] bg-wwd-pale p-7" style={{ ["--d" as string]: "80ms" }}>
-            <LeafDecor className="-right-12 -top-6 h-72 w-48" />
-            <Leaf className="size-7 text-wwd-deep" strokeWidth={1.5} aria-hidden />
-            <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.22em] text-wwd-deep">Real-world impact</p>
-            <p className="relative mt-3 text-[28px] font-semibold leading-[1.1] tracking-[-0.025em] text-wwd-deep">From evidence<br />to brighter<br />futures.</p>
-            <p className="relative mt-4 text-[14.5px] leading-[1.55] text-wwd-muted">Our work turns field evidence into practical recommendations that help programmes and institutions deliver.</p>
-            <PillButton to="/about" className="relative mt-6">Explore our approach</PillButton>
+          <aside className="reveal-on-scroll relative overflow-hidden rounded-[18px] bg-wwd-deep p-7 text-hero-white shadow-soft" style={{ ["--d" as string]: "80ms" }}>
+            <LeafDecor className="-right-12 -top-6 h-72 w-48 text-hero-white" />
+            <Leaf className="size-7 text-hero-white" strokeWidth={2} aria-hidden />
+            <p className="mt-5 text-[11px] font-extrabold uppercase tracking-[0.22em] text-hero-white/80">Real-World Impact</p>
+            <p className="relative mt-3 text-[28px] font-extrabold leading-[1.1] tracking-[-0.025em] text-hero-white">From Evidence<br />to Brighter<br />Futures.</p>
+            <p className="relative mt-4 text-[14.5px] font-medium leading-[1.55] text-hero-white/80">Our work turns field evidence into practical recommendations that help programmes and institutions deliver.</p>
+            <PillButton to="/about" variant="inverse" className="relative mt-6">Explore Our Approach</PillButton>
           </aside>
         </div>
 
@@ -58,7 +58,7 @@ export function SelectedWorkSection() {
               <div className="flex items-center gap-3 p-5">
                 <div className="min-w-0 flex-1">
                   <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-wwd-deep">{c.label} · {c.p.code}</p>
-                  <h3 className="mt-1.5 text-[16px] font-semibold leading-[1.25] tracking-[-0.01em] text-wwd-title">{c.p.title}</h3>
+                  <h3 className="mt-1.5 text-[16px] font-bold leading-[1.25] tracking-[-0.01em] text-wwd-title">{c.p.title}</h3>
                   <p className="mt-1 text-[13px] leading-[1.45] text-wwd-muted">{c.p.funder}</p>
                 </div>
                 <ArrowCircle />

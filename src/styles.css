@@ -7,7 +7,7 @@
 @theme inline {
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Manrope", Inter, sans-serif;
   --ease-premium: cubic-bezier(.22,1,.36,1);
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-serif: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --color-wwd-bg: #f7f7f3;
   --color-wwd-card: #fcfcfa;
   --color-wwd-title: #101820;
@@ -108,20 +108,21 @@
 @layer base {
   * { border-color: var(--color-border); }
   html { scroll-behavior: smooth; }
-  body { background-color: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); letter-spacing: 0; }
+  body { background-color: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); font-weight: 500; letter-spacing: 0; }
+  h1, h2, h3 { font-family: var(--font-sans); font-weight: 750; text-transform: capitalize; }
   ::selection { background: color-mix(in oklab, var(--primary) 22%, transparent); }
 }
 
 @utility nav-link {
-  padding: 0.65rem 0.85rem; border-radius: 0.75rem; color: var(--muted-foreground); font-size: 0.78rem; font-weight: 600; transition: 220ms ease;
+  padding: 0.65rem 0.85rem; border-radius: 0.75rem; color: var(--muted-foreground); font-size: 0.78rem; font-weight: 700; transition: 220ms ease;
   &:hover { color: var(--foreground); background: color-mix(in oklab, var(--muted) 75%, transparent); }
 }
 @utility nav-link-active { color: var(--foreground); background: var(--muted); }
-@utility mobile-nav-link { padding: 0.85rem 1rem; border-radius: 0.8rem; color: var(--muted-foreground); font-size: 0.95rem; font-weight: 600; }
+@utility mobile-nav-link { padding: 0.85rem 1rem; border-radius: 0.8rem; color: var(--muted-foreground); font-size: 0.95rem; font-weight: 700; }
 @utility mobile-nav-link-active { color: var(--foreground); background: var(--muted); }
 @utility eyebrow { color: var(--primary); font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.15em; }
-@utility section-title { font-size: clamp(2rem, 4vw, 3.7rem); line-height: 1.05; font-weight: 650; letter-spacing: -0.03em; text-wrap: balance; }
-@utility page-title { font-size: clamp(3rem, 7vw, 6.8rem); line-height: 0.98; font-weight: 650; letter-spacing: -0.035em; text-wrap: balance; }
+@utility section-title { font-size: clamp(2rem, 4vw, 3.7rem); line-height: 1.05; font-weight: 750; letter-spacing: -0.03em; text-wrap: balance; }
+@utility page-title { font-size: clamp(3rem, 7vw, 6.8rem); line-height: 0.98; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance; }
 @utility section-copy { color: var(--muted-foreground); font-size: 1.04rem; line-height: 1.75; text-wrap: pretty; }
 @utility surface-card { border: 1px solid var(--border); background: var(--card); border-radius: 1.5rem; box-shadow: var(--shadow-soft); }
 @utility lift-card { transition: transform 350ms ease, box-shadow 350ms ease, border-color 350ms ease; &:hover { transform: translateY(-5px); box-shadow: var(--shadow-float); border-color: color-mix(in oklab, var(--primary) 25%, var(--border)); } }
@@ -141,7 +142,7 @@
 }
 @utility hero-gradient-text { background: linear-gradient(90deg, #9bd746 0%, #4acb79 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @utility hero-nav-link {
-  position: relative; padding: 0.35rem 0 0.5rem; color: rgb(255 255 255 / 0.88); font-size: clamp(14px, 1vw, 16px); font-weight: 500; transition: color 200ms ease;
+  position: relative; padding: 0.35rem 0 0.5rem; color: rgb(255 255 255 / 0.88); font-size: clamp(14px, 1vw, 16px); font-weight: 700; transition: color 200ms ease;
   &::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: #6ee7a5; transform: scaleX(0); transform-origin: left; transition: transform 280ms cubic-bezier(.22,1,.36,1); }
   &:hover { color: #fff; }
   &:hover::after { transform: scaleX(1); }
@@ -162,7 +163,7 @@
 
 @utility container-site { width: min(90%, 1360px); margin-inline: auto; @media (max-width: 639px) { width: calc(100% - 40px); } }
 @utility section-pad { padding-block: clamp(56px, 6.5vw, 88px); }
-@utility heading-display { font-weight: 650; letter-spacing: -0.03em; line-height: 1.03; }
+@utility heading-display { font-weight: 750; letter-spacing: -0.03em; line-height: 1.03; }
 @utility reveal-on-scroll {
   .js-reveal & { opacity: 0; transform: translateY(12px); transition: opacity 600ms cubic-bezier(.22,1,.36,1), transform 600ms cubic-bezier(.22,1,.36,1); transition-delay: var(--d, 0ms); }
   .js-reveal &.is-visible { opacity: 1; transform: none; }

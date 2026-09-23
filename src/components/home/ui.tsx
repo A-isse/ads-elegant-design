@@ -10,17 +10,19 @@ export function SectionLabel({ children }: { children: ReactNode }) {
 }
 
 export function SectionTitle({ id, children }: { id?: string; children: ReactNode }) {
-  return <h2 id={id} className="mt-3 text-[clamp(32px,3.4vw,48px)] font-semibold leading-[1.04] tracking-[-0.03em] text-wwd-title">{children}</h2>;
+  return <h2 id={id} className="mt-3 text-[clamp(32px,3.4vw,48px)] font-extrabold leading-[1.04] tracking-[-0.03em] text-wwd-title">{children}</h2>;
 }
 
 type To = "/" | "/about" | "/services" | "/expertise" | "/insights" | "/contact" | "/privacy";
 
-export function PillButton({ to, children, variant = "primary", className = "" }: { to: To; children: ReactNode; variant?: "primary" | "soft"; className?: string }) {
+export function PillButton({ to, children, variant = "primary", className = "" }: { to: To; children: ReactNode; variant?: "primary" | "soft" | "inverse"; className?: string }) {
   const styles = variant === "primary"
     ? "bg-wwd-deep text-hero-white hover:bg-wwd-green-dark"
-    : "bg-wwd-pale text-wwd-deep hover:bg-[#e3ebdd]";
+    : variant === "inverse"
+      ? "bg-hero-white text-wwd-deep hover:bg-wwd-bg2"
+      : "bg-wwd-pale text-wwd-deep hover:bg-[#e3ebdd]";
   return (
-    <Link to={to} className={`group inline-flex h-12 shrink-0 items-center gap-2.5 rounded-full px-6 text-[14.5px] font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wwd-green ${styles} ${className}`}>
+    <Link to={to} className={`group inline-flex h-12 shrink-0 items-center gap-2.5 rounded-full px-6 text-[14.5px] font-bold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wwd-green ${styles} ${className}`}>
       {children}<ArrowRight className={`size-4 transition-transform duration-200 ${EASE} group-hover:translate-x-1`} aria-hidden />
     </Link>
   );
