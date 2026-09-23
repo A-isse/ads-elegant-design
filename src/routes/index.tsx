@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/site-shell";
 import { projects } from "@/lib/site-data";
 import { WhatWeDoSection } from "@/components/what-we-do";
+import { OurApproachSection } from "@/components/our-approach";
 import { HomeHero } from "@/components/home-hero";
 import teamImage from "@/assets/ads-team-insights.jpg";
 
@@ -21,6 +22,7 @@ function HomePage() {
   return <main className="page-enter overflow-hidden">
     <HomeHero />
     <WhatWeDoSection />
+    <OurApproachSection />
 
     <section className="bg-surface-green"><div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 lg:grid-cols-2 lg:items-center lg:px-10 lg:py-28"><div><p className="eyebrow">Built on context</p><h2 className="section-title mt-4">Local understanding.<br/>Professional standards.</h2><p className="section-copy mt-6">Across Somalia and the wider Horn of Africa, our teams turn field evidence into decisions that strengthen delivery, reduce risk, and create lasting value.</p><Button asChild variant="brand" size="lg" className="mt-8"><Link to="/about">Why partner with ADS <ArrowRight /></Link></Button></div><div className="relative"><img src={teamImage} alt="ADS consultants reviewing research and regional maps" loading="lazy" width={1408} height={912} className="aspect-[4/3] w-full rounded-[1.75rem] object-cover shadow-float"/><div className="absolute -bottom-5 left-5 right-5 rounded-2xl border border-glass-border bg-glass p-5 shadow-float backdrop-blur-xl sm:left-auto sm:w-72"><p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">Our reach</p><p className="mt-2 text-sm font-semibold leading-6">Five offices supporting deployment across three countries.</p></div></div></div></section>
 
