@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { offices } from "@/lib/site-data";
 
 const links = [
-  ["/", "Home"], ["/about", "About"], ["/services", "Services"], ["/expertise", "Expertise"], ["/insights", "Insights"], ["/contact", "Contact"],
+  ["/", "Home"], ["/about", "About"], ["/services", "Services"], ["/insights", "Projects"], ["/insights", "Insights"], ["/contact", "Contact"],
 ] as const;
 
 export function Brand({ compact = false }: { compact?: boolean }) {
@@ -22,19 +22,21 @@ export function SiteHeader() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   useEffect(() => setOpen(false), [pathname]);
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between rounded-2xl border border-glass-border bg-glass px-3 shadow-float backdrop-blur-xl sm:px-4">
-        <Brand />
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
-          {links.map(([to, label]) => <Link key={to} to={to} activeOptions={{ exact: to === "/" }} className="nav-link" activeProps={{ className: "nav-link-active" }}>{label}</Link>)}
+    <header className="fixed inset-x-0 top-0 z-50 bg-wwd-deep text-hero-white">
+      <div className="container-site flex h-16 items-center justify-between sm:h-[72px]">
+        <Link to="/" className="flex items-center gap-3 text-hero-white" aria-label="ADS home"><span className="text-[2rem] font-extrabold leading-none tracking-[-0.05em]">ADS</span><span className="h-7 w-px bg-hero-white/35" /><span className="hidden text-[11px] font-bold leading-tight sm:block">Alliance for<br />Development Solutions</span></Link>
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
+          {links.map(([to, label], index) => index === 3
+            ? <Link key={`${to}-${label}`} to={to} activeOptions={{ exact: false, includeSearch: false }} className="inner-nav-link">{label}</Link>
+            : <Link key={`${to}-${label}`} to={to} activeOptions={{ exact: to === "/", includeSearch: false }} className="inner-nav-link" activeProps={{ className: "inner-nav-link-active" }}>{label}</Link>)}
         </nav>
-        <div className="hidden lg:block"><Button asChild variant="brand" size="lg"><Link to="/contact">Start a conversation <ArrowUpRight /></Link></Button></div>
-        <Button aria-label={open ? "Close menu" : "Open menu"} variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen((value) => !value)}>{open ? <X /> : <Menu />}</Button>
+        <div className="hidden lg:block"><Button asChild variant="secondary" size="lg" className="h-11 rounded-full bg-hero-white px-5 text-wwd-deep hover:bg-wwd-pale"><Link to="/contact">Get in touch <ArrowRight /></Link></Button></div>
+        <Button aria-label={open ? "Close menu" : "Open menu"} variant="ghost" size="icon" className="text-hero-white hover:bg-hero-white/10 hover:text-hero-white lg:hidden" onClick={() => setOpen((value) => !value)}>{open ? <X /> : <Menu />}</Button>
       </div>
-      <div className={`mx-auto mt-2 max-w-7xl overflow-hidden rounded-2xl border border-glass-border bg-glass shadow-float backdrop-blur-xl transition-all duration-300 lg:hidden ${open ? "max-h-[32rem] p-3 opacity-100" : "max-h-0 border-transparent p-0 opacity-0"}`}>
+      <div className={`container-site overflow-hidden border-t border-hero-white/15 bg-wwd-deep transition-all duration-300 lg:hidden ${open ? "max-h-[32rem] py-3 opacity-100" : "max-h-0 py-0 opacity-0"}`}>
         <nav className="grid gap-1" aria-label="Mobile navigation">
-          {links.map(([to, label]) => <Link key={to} to={to} activeOptions={{ exact: to === "/" }} className="mobile-nav-link" activeProps={{ className: "mobile-nav-link-active" }}>{label}</Link>)}
-          <Button asChild variant="brand" size="lg" className="mt-2 w-full"><Link to="/contact">Start a conversation <ArrowUpRight /></Link></Button>
+          {links.map(([to, label]) => <Link key={`${to}-${label}`} to={to} activeOptions={{ exact: to === "/" }} className="rounded-lg px-4 py-3 text-sm font-semibold text-hero-white/75 hover:bg-hero-white/10 hover:text-hero-white" activeProps={{ className: "!text-hero-white" }}>{label}</Link>)}
+          <Button asChild variant="secondary" size="lg" className="mt-2 w-full rounded-full bg-hero-white text-wwd-deep"><Link to="/contact">Get in touch <ArrowRight /></Link></Button>
         </nav>
       </div>
     </header>

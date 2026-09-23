@@ -153,6 +153,14 @@
   &:focus-visible { outline: 2px solid #6ee7a5; outline-offset: 4px; border-radius: 2px; }
 }
 @utility hero-nav-link-active { color: #fff; &::after { transform: scaleX(1); } }
+@utility inner-nav-link {
+  position: relative; padding: 0.4rem 0; color: rgb(247 248 245 / 0.76); font-size: 0.82rem; font-weight: 600; transition: color 200ms ease;
+  &::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 1.5px; background: var(--color-hero-accent); transform: scaleX(0); transform-origin: left; transition: transform 280ms cubic-bezier(.22,1,.36,1); }
+  &:hover { color: var(--color-hero-white); }
+  &:hover::after { transform: scaleX(1); }
+  &:focus-visible { outline: 2px solid var(--color-hero-accent); outline-offset: 4px; }
+}
+@utility inner-nav-link-active { color: var(--color-hero-white); &::after { transform: scaleX(1); } }
 @utility wwd-card {
   border: 1px solid rgb(18 45 38 / 0.10); border-radius: 12px; background: var(--color-wwd-card);
   box-shadow: 0 12px 30px rgb(15 35 30 / 0.06);
