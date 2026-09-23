@@ -1,68 +1,62 @@
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { Play } from "lucide-react";
 import understandImg from "@/assets/approach-understand.jpg";
 import investigateImg from "@/assets/ads-field-research.jpg";
 import designImg from "@/assets/ads-team-insights.jpg";
 import deliverImg from "@/assets/approach-deliver.jpg";
+import { WRAP, EASE, SectionLabel, SectionTitle, LeafDecor } from "@/components/home/ui";
 
 const stages = [
-  { id: 1, number: "01", title: "Understand", description: "Context before conclusions.", image: understandImg, alt: "ADS consultant listening to community elders under an acacia tree", caption: "Listen first.", position: "40% 40%" },
-  { id: 2, number: "02", title: "Investigate", description: "Evidence from the ground.", image: investigateImg, alt: "ADS researcher conducting a field interview and taking notes", caption: "Real insights.", position: "50% 40%" },
-  { id: 3, number: "03", title: "Design", description: "Solutions built for reality.", image: designImg, alt: "ADS team reviewing research findings and regional maps together", caption: "Built together.", position: "50% 45%" },
-  { id: 4, number: "04", title: "Deliver", description: "Action that creates measurable progress.", image: deliverImg, alt: "Field monitor checking progress at a newly built water point", caption: "Progress that lasts.", position: "35% 40%" },
+  { id: 1, number: "01", title: "Understand", description: "Listen, explore and build a shared understanding of complex contexts.", image: understandImg, alt: "ADS consultant listening to community elders under an acacia tree", position: "40% 40%" },
+  { id: 2, number: "02", title: "Investigate", description: "Generate robust, context-driven evidence.", image: investigateImg, alt: "ADS researcher conducting a field interview and taking notes", position: "50% 40%" },
+  { id: 3, number: "03", title: "Design", description: "Co-create practical solutions with partners.", image: designImg, alt: "ADS team reviewing research findings and regional maps together", position: "50% 45%" },
+  { id: 4, number: "04", title: "Deliver", description: "Support implementation and measure impact.", image: deliverImg, alt: "Field monitor checking progress at a newly built water point", position: "35% 40%" },
 ];
 
 export function OurApproachSection() {
   const [active, setActive] = useState(1);
-  const current = stages.find((s) => s.id === active)!;
 
   return (
-    <section className="bg-wwd-bg" aria-labelledby="our-approach-title">
-      <div className="container-site grid gap-10 pb-[clamp(56px,6.5vw,88px)] pt-4 min-[900px]:grid-cols-[1.15fr_1fr] min-[900px]:gap-10 xl:gap-14">
+    <section className="relative overflow-hidden bg-wwd-bg3 py-16 lg:py-20" aria-labelledby="our-approach-title">
+      <LeafDecor className="-bottom-10 right-0 h-80 w-52" />
+      <div className={`${WRAP} relative grid gap-10 min-[900px]:grid-cols-[1.05fr_1fr] min-[900px]:items-center lg:gap-14`}>
         <div className="reveal-on-scroll">
-          <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-wwd-green sm:text-[15px]">Our approach</p>
-          <h2 id="our-approach-title" className="mt-4 heading-display text-[clamp(36px,4vw,60px)] text-wwd-title">
-            From evidence<br />to action.
-          </h2>
-          <p className="mt-5 max-w-[560px] text-[16px] leading-[1.55] text-wwd-muted sm:text-[17.5px]">
-            We listen, learn and work alongside communities and partners to turn evidence into practical solutions that create lasting change.
-          </p>
-          <div className="relative mt-7 aspect-[16/10] overflow-hidden rounded-[12px] border border-black/5 min-[900px]:aspect-[16/9]">
+          <SectionLabel>Our approach</SectionLabel>
+          <SectionTitle id="our-approach-title">From evidence<br />to action.</SectionTitle>
+          <p className="mt-4 max-w-[520px] text-[16px] leading-[1.6] text-wwd-muted">We work in partnership with communities, governments and organisations to ensure evidence leads to meaningful and lasting change.</p>
+          <div className="relative mt-7 aspect-[16/10] overflow-hidden rounded-[18px] shadow-[0_10px_30px_rgb(15_35_30/0.08)]">
             {stages.map((s) => (
-              <img key={s.id} src={s.image} alt={s.id === active ? s.alt : ""} aria-hidden={s.id !== active} width={1600} height={912}
-                style={{ objectPosition: s.position }}
-                className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-[420ms] ease-[cubic-bezier(.22,1,.36,1)] ${s.id === active ? "scale-100 opacity-100" : "scale-[1.015] opacity-0"}`} />
+              <img key={s.id} src={s.image} alt={s.id === active ? s.alt : ""} aria-hidden={s.id !== active} width={1600} height={912} style={{ objectPosition: s.position }}
+                className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-[450ms] ${EASE} ${s.id === active ? "scale-100 opacity-100" : "scale-[1.01] opacity-0"}`} />
             ))}
-            <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-black/35 to-transparent" aria-hidden />
-            <div className="absolute left-7 top-7 sm:left-10 sm:top-9" aria-live="polite">
-              <p key={current.id} className="animate-fade-in text-[clamp(17px,1.4vw,21px)] font-medium tracking-[-0.01em] leading-tight text-hero-white">{current.caption}</p>
-              <span className="mt-4 block h-px w-10 bg-hero-accent" aria-hidden />
+            <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent" aria-hidden />
+            <div className="absolute bottom-5 left-5 flex items-center gap-3.5 sm:bottom-6 sm:left-6" aria-hidden>
+              <span className="grid size-12 place-items-center rounded-full bg-hero-white text-wwd-deep"><Play className="ml-0.5 size-5 fill-current" /></span>
+              <span><strong className="block text-[15px] font-semibold text-hero-white">People. Evidence. Change.</strong><span className="text-[12.5px] text-hero-white/80">How we work</span></span>
             </div>
           </div>
         </div>
 
-        <div className="relative self-center reveal-on-scroll" style={{ ["--d" as string]: "90ms" }}>
-          <span className="absolute bottom-2 left-[9px] top-2 w-px bg-wwd-green/60 sm:left-[11px]" aria-hidden />
-          <ul>
-            {stages.map((s, i) => {
+        <div className="relative reveal-on-scroll" style={{ ["--d" as string]: "90ms" }}>
+          <span className="absolute bottom-10 left-[13px] top-10 w-px bg-wwd-deep/40" aria-hidden />
+          <ul className="grid gap-3">
+            {stages.map((s) => {
               const on = s.id === active;
               return (
-                <li key={s.id} className="relative">
+                <li key={s.id}>
                   <button type="button" aria-pressed={on} onMouseEnter={() => setActive(s.id)} onFocus={() => setActive(s.id)} onClick={() => setActive(s.id)}
-                    className="group flex min-h-[88px] lg:min-h-[108px] w-full cursor-pointer items-center text-left focus-visible:outline-none">
-                    <span className="relative z-10 flex w-[20px] shrink-0 justify-center sm:w-6">
-                      <span className={`block rounded-full bg-wwd-green transition-all duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${on ? "size-[18px] shadow-[0_0_0_7px_rgb(0_120_80/0.10)]" : "size-[11px]"}`} />
+                    className="group flex w-full items-center gap-4 text-left focus-visible:outline-none sm:gap-6">
+                    <span className="relative z-10 grid size-[27px] shrink-0 place-items-center rounded-full border border-wwd-deep/40 bg-wwd-bg3">
+                      <span className={`block rounded-full bg-wwd-deep transition-all duration-300 ${EASE} ${on ? "size-[15px]" : "size-[9px]"}`} />
                     </span>
-                    <span className={`ml-4 flex flex-1 items-center gap-5 rounded-[11px] px-4 py-4 transition-colors duration-300 ease-[cubic-bezier(.22,1,.36,1)] sm:ml-6 sm:gap-7 sm:px-6 lg:py-5 ${on ? "bg-wwd-green/[0.04]" : ""} group-focus-visible:ring-2 group-focus-visible:ring-wwd-green`}>
-                      <span className={`w-[64px] shrink-0 text-[46px] font-semibold leading-none tracking-[-0.04em] transition-colors duration-300 sm:w-[86px] lg:w-[100px] lg:text-[clamp(52px,4.4vw,66px)] ${on ? "text-wwd-green" : "text-[rgb(40_90_70/0.16)]"}`}>{s.number}</span>
-                      <span className="flex-1">
-                        <span className={`block text-[22px] font-semibold tracking-[-0.02em] leading-tight transition-colors duration-300 lg:text-[clamp(22px,1.8vw,28px)] ${on ? "text-wwd-green" : "text-wwd-title"}`}>{s.title}</span>
-                        <span className="mt-1 block text-[15px] leading-[1.45] text-wwd-muted lg:text-[17px]">{s.description}</span>
+                    <span className={`flex min-h-[92px] flex-1 items-center gap-4 rounded-[14px] px-4 py-4 transition-colors duration-300 ${EASE} group-focus-visible:ring-2 group-focus-visible:ring-wwd-green sm:gap-5 sm:px-5 ${on ? "bg-wwd-pale" : "bg-wwd-bg2/70"}`}>
+                      <span className={`grid size-14 shrink-0 place-items-center rounded-full text-[22px] font-semibold tracking-[-0.03em] transition-colors duration-300 ${on ? "bg-wwd-deep text-hero-white" : "bg-wwd-pale text-wwd-deep/70"}`}>{s.number}</span>
+                      <span className="min-w-0">
+                        <span className={`block text-[18px] font-semibold tracking-[-0.015em] transition-colors duration-300 ${on ? "text-wwd-deep" : "text-wwd-title"}`}>{s.title}</span>
+                        <span className="mt-0.5 block text-[14px] leading-[1.45] text-wwd-muted">{s.description}</span>
                       </span>
-                      <ArrowRight className={`size-6 shrink-0 text-wwd-green transition-all duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${on ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0"}`} aria-hidden />
                     </span>
                   </button>
-                  {i < stages.length - 1 && <span className="ml-[44px] block h-px bg-[rgb(25_50_45/0.14)] sm:ml-[54px]" aria-hidden />}
                 </li>
               );
             })}
