@@ -32,7 +32,7 @@ export function OurApproachSection() {
             <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent" aria-hidden />
             <div className="absolute bottom-5 left-5 flex items-center gap-3.5 sm:bottom-6 sm:left-6" aria-hidden>
               <span className="grid size-12 place-items-center rounded-full bg-hero-white text-wwd-deep"><Play className="ml-0.5 size-5 fill-current" /></span>
-              <span><strong className="block text-[15px] font-semibold text-hero-white">People. Evidence. Change.</strong><span className="text-[12.5px] text-hero-white/80">How we work</span></span>
+              <span><strong className="block text-[15px] font-bold text-hero-white">People. Evidence. Change.</strong><span className="text-[12.5px] font-medium text-hero-white/80">How we work</span></span>
             </div>
           </div>
         </div>
@@ -50,10 +50,10 @@ export function OurApproachSection() {
                       <span className={`block rounded-full bg-wwd-deep transition-all duration-300 ${EASE} ${on ? "size-[15px]" : "size-[9px]"}`} />
                     </span>
                     <span className={`flex min-h-[92px] flex-1 items-center gap-4 rounded-[14px] px-4 py-4 transition-colors duration-300 ${EASE} group-focus-visible:ring-2 group-focus-visible:ring-wwd-green sm:gap-5 sm:px-5 ${on ? "bg-wwd-pale" : "bg-wwd-bg2/70"}`}>
-                      <span className={`grid size-14 shrink-0 place-items-center rounded-full text-[22px] font-semibold tracking-[-0.03em] transition-colors duration-300 ${on ? "bg-wwd-deep text-hero-white" : "bg-wwd-pale text-wwd-deep/70"}`}>{s.number}</span>
+                      <span className={`grid size-14 shrink-0 place-items-center rounded-full text-[22px] font-extrabold tracking-[-0.03em] transition-colors duration-300 ${on ? "bg-wwd-deep text-hero-white" : "bg-wwd-pale text-wwd-deep/70"}`}>{s.number}</span>
                       <span className="min-w-0">
-                        <span className={`block text-[18px] font-semibold tracking-[-0.015em] transition-colors duration-300 ${on ? "text-wwd-deep" : "text-wwd-title"}`}>{s.title}</span>
-                        <span className="mt-0.5 block text-[14px] leading-[1.45] text-wwd-muted">{s.description}</span>
+                        <span className={`block text-[18px] font-bold tracking-[-0.015em] transition-colors duration-300 ${on ? "text-wwd-deep" : "text-wwd-title"}`}>{s.title}</span>
+                        <span className="mt-0.5 block text-[14px] font-medium leading-[1.45] text-wwd-muted">{s.description}</span>
                       </span>
                     </span>
                   </button>

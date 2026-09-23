@@ -34,7 +34,7 @@ export function SelectedWorkSection() {
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 sm:p-8">
               <div className="max-w-[460px]">
                 <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-hero-white/85">Featured work · {featured.code}</p>
-                <h3 className="mt-2 text-[clamp(22px,2.2vw,30px)] font-semibold leading-[1.1] tracking-[-0.02em] text-hero-white">{featured.title}</h3>
+                <h3 className="mt-2 text-[clamp(22px,2.2vw,30px)] font-extrabold leading-[1.1] tracking-[-0.02em] text-hero-white">{featured.title}</h3>
                 <p className="mt-2 text-[14px] leading-[1.5] text-hero-white/85">{featured.focus} {featured.funder}.</p>
               </div>
               <ArrowCircle light />
@@ -58,7 +58,7 @@ export function SelectedWorkSection() {
               <div className="flex items-center gap-3 p-5">
                 <div className="min-w-0 flex-1">
                   <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-wwd-deep">{c.label} · {c.p.code}</p>
-                  <h3 className="mt-1.5 text-[16px] font-semibold leading-[1.25] tracking-[-0.01em] text-wwd-title">{c.p.title}</h3>
+                  <h3 className="mt-1.5 text-[16px] font-bold leading-[1.25] tracking-[-0.01em] text-wwd-title">{c.p.title}</h3>
                   <p className="mt-1 text-[13px] leading-[1.45] text-wwd-muted">{c.p.funder}</p>
                 </div>
                 <ArrowCircle />
