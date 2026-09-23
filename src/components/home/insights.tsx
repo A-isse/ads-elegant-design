@@ -25,9 +25,9 @@ export function InsightsSection() {
               <div className="aspect-[16/9] overflow-hidden"><img src={it.image} alt={it.alt} loading="lazy" width={1200} height={800} style={{ objectPosition: it.pos }} className={`h-full w-full object-cover transition-transform duration-500 ${EASE} group-hover:scale-[1.015]`} /></div>
               <div className="flex flex-1 flex-col p-5">
                 <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-wwd-deep">{it.tag}</p>
-                <h3 className="mt-2 text-[16px] font-bold leading-[1.25] tracking-[-0.01em] text-wwd-title">{it.title}</h3>
-                <p className="mt-1.5 text-[13px] leading-[1.45] text-wwd-muted">{it.text}</p>
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13px] font-semibold text-wwd-deep">Read more <ArrowRight className={`size-3.5 transition-transform duration-200 ${EASE} group-hover:translate-x-1`} /></span>
+                <h3 className="mt-2 text-[17px] font-bold leading-[1.3] tracking-[-0.01em] text-wwd-title">{it.title}</h3>
+                <p className="mt-1.5 text-[14px] leading-[1.5] text-wwd-muted">{it.text}</p>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[14px] font-semibold text-wwd-deep">Read more <ArrowRight className={`size-3.5 transition-transform duration-200 ${EASE} group-hover:translate-x-1`} /></span>
               </div>
             </Link>
           ))}

@@ -12,8 +12,8 @@ export function FinalCtaSection() {
       <div className={`${WRAP} relative grid py-16 md:min-h-[460px] md:grid-cols-[minmax(0,480px)_1fr] md:items-center lg:py-20`}>
         <div className="reveal-on-scroll">
           <SectionLabel>Ready to make a difference?</SectionLabel>
-          <h2 id="cta-title" className="mt-3 text-[clamp(32px,3.6vw,50px)] font-extrabold leading-[1.04] tracking-[-0.03em] text-wwd-title">Let’s Talk About How We Can Work <span className="text-wwd-deep">Together.</span></h2>
-          <p className="mt-4 max-w-[440px] text-[16px] leading-[1.6] text-wwd-muted">Whether you’re a government, organisation or development partner, we’d love to hear from you.</p>
+          <h2 id="cta-title" className="mt-3 text-[clamp(35px,3.8vw,54px)] font-extrabold leading-[1.04] tracking-[-0.03em] text-wwd-title">Let’s Talk About How We Can Work <span className="text-wwd-deep">Together.</span></h2>
+          <p className="mt-4 max-w-[440px] text-[17px] leading-[1.65] text-wwd-muted">Whether you’re a government, organisation or development partner, we’d love to hear from you.</p>
           <PillButton to="/contact" className="mt-7">Get in touch</PillButton>
         </div>
         <div className="relative mt-10 md:mt-0 md:self-end">

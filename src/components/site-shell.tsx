@@ -81,7 +81,7 @@ export function SectionHeading({ eyebrow, title, text, align = "left" }: { eyebr
 }
 
 export function PageHero({ eyebrow, title, text, aside }: { eyebrow: string; title: string; text: string; aside?: ReactNode }) {
-  return <section className="relative"><div className="mx-auto grid max-w-7xl gap-10 px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-20 lg:grid-cols-[1fr_0.72fr] lg:items-end lg:px-10 lg:pb-24 lg:pt-24"><div><p className="eyebrow">{eyebrow}</p><h1 className="page-title mt-5">{title}</h1></div><div><p className="text-lg leading-8 text-muted-foreground">{text}</p>{aside}</div></div></section>;
+  return <section className="relative"><div className="mx-auto grid max-w-7xl gap-10 px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-20 lg:grid-cols-[1fr_0.72fr] lg:items-end lg:px-10 lg:pb-24 lg:pt-24"><div><p className="eyebrow">{eyebrow}</p><h1 className="page-title mt-5">{title}</h1></div><div><p className="text-[19px] leading-8 text-muted-foreground">{text}</p>{aside}</div></div></section>;
 }
 
 export function CutoutIcon({ children, tone = "green" }: { children: ReactNode; tone?: "green" | "blue" | "lime" }) {

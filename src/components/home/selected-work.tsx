@@ -58,8 +58,8 @@ export function SelectedWorkSection() {
               <div className="flex items-center gap-3 p-5">
                 <div className="min-w-0 flex-1">
                   <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-wwd-deep">{c.label} · {c.p.code}</p>
-                  <h3 className="mt-1.5 text-[16px] font-bold leading-[1.25] tracking-[-0.01em] text-wwd-title">{c.p.title}</h3>
-                  <p className="mt-1 text-[13px] leading-[1.45] text-wwd-muted">{c.p.funder}</p>
+                <h3 className="mt-1.5 text-[17px] font-bold leading-[1.3] tracking-[-0.01em] text-wwd-title">{c.p.title}</h3>
+                <p className="mt-1 text-[14px] leading-[1.5] text-wwd-muted">{c.p.funder}</p>
                 </div>
                 <ArrowCircle />
               </div>
