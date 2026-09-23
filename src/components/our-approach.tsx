@@ -17,13 +17,13 @@ export function OurApproachSection() {
   const [active, setActive] = useState(1);
 
   return (
-    <section className="relative overflow-hidden bg-wwd-bg3 py-16 lg:py-20" aria-labelledby="our-approach-title">
+    <section className="relative overflow-hidden bg-wwd-pastel-section py-16 lg:py-20" aria-labelledby="our-approach-title">
       <LeafDecor className="-bottom-10 right-0 h-80 w-52" />
       <div className={`${WRAP} relative grid gap-10 min-[900px]:grid-cols-[1.05fr_1fr] min-[900px]:items-center lg:gap-14`}>
         <div className="reveal-on-scroll">
           <SectionLabel>Our approach</SectionLabel>
           <SectionTitle id="our-approach-title">From evidence<br />to action.</SectionTitle>
-          <p className="mt-4 max-w-[520px] text-[16px] leading-[1.6] text-wwd-muted">We work in partnership with communities, governments and organisations to ensure evidence leads to meaningful and lasting change.</p>
+          <p className="mt-4 max-w-[520px] text-[17px] leading-[1.65] text-wwd-muted">We work in partnership with communities, governments and organisations to ensure evidence leads to meaningful and lasting change.</p>
           <div className="relative mt-7 aspect-[16/10] overflow-hidden rounded-[18px] shadow-[0_10px_30px_rgb(15_35_30/0.08)]">
             {stages.map((s) => (
               <img key={s.id} src={s.image} alt={s.id === active ? s.alt : ""} aria-hidden={s.id !== active} width={1600} height={912} style={{ objectPosition: s.position }}
@@ -46,14 +46,14 @@ export function OurApproachSection() {
                 <li key={s.id}>
                   <button type="button" aria-pressed={on} onMouseEnter={() => setActive(s.id)} onFocus={() => setActive(s.id)} onClick={() => setActive(s.id)}
                     className="group flex w-full items-center gap-4 text-left focus-visible:outline-none sm:gap-6">
-                    <span className="relative z-10 grid size-[27px] shrink-0 place-items-center rounded-full border border-wwd-deep/40 bg-wwd-bg3">
+                    <span className="relative z-10 grid size-[27px] shrink-0 place-items-center rounded-full border border-wwd-deep/40 bg-wwd-pastel-section">
                       <span className={`block rounded-full bg-wwd-deep transition-all duration-300 ${EASE} ${on ? "size-[15px]" : "size-[9px]"}`} />
                     </span>
-                    <span className={`flex min-h-[92px] flex-1 items-center gap-4 rounded-[14px] px-4 py-4 transition-colors duration-300 ${EASE} group-focus-visible:ring-2 group-focus-visible:ring-wwd-green sm:gap-5 sm:px-5 ${on ? "bg-wwd-pale" : "bg-wwd-bg2/70"}`}>
+                    <span className={`flex min-h-[94px] flex-1 items-center gap-4 rounded-[14px] border px-4 py-4 transition-colors duration-300 ${EASE} group-focus-visible:ring-2 group-focus-visible:ring-wwd-green sm:gap-5 sm:px-5 ${on ? "border-wwd-deep/15 bg-wwd-pastel-card shadow-soft" : "border-wwd-deep/5 bg-wwd-card/65"}`}>
                       <span className={`grid size-14 shrink-0 place-items-center rounded-full text-[22px] font-extrabold tracking-[-0.03em] transition-colors duration-300 ${on ? "bg-wwd-deep text-hero-white" : "bg-wwd-pale text-wwd-deep/70"}`}>{s.number}</span>
                       <span className="min-w-0">
-                        <span className={`block text-[18px] font-bold tracking-[-0.015em] transition-colors duration-300 ${on ? "text-wwd-deep" : "text-wwd-title"}`}>{s.title}</span>
-                        <span className="mt-0.5 block text-[14px] font-medium leading-[1.45] text-wwd-muted">{s.description}</span>
+                        <span className={`block text-[19px] font-bold tracking-[-0.015em] transition-colors duration-300 ${on ? "text-wwd-deep" : "text-wwd-title"}`}>{s.title}</span>
+                        <span className="mt-0.5 block text-[14.5px] font-medium leading-[1.5] text-wwd-muted">{s.description}</span>
                       </span>
                     </span>
                   </button>

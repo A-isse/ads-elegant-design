@@ -10,7 +10,7 @@ export function SectionLabel({ children }: { children: ReactNode }) {
 }
 
 export function SectionTitle({ id, children }: { id?: string; children: ReactNode }) {
-  return <h2 id={id} className="mt-3 text-[clamp(32px,3.4vw,48px)] font-extrabold leading-[1.04] tracking-[-0.03em] text-wwd-title">{children}</h2>;
+  return <h2 id={id} className="mt-3 text-[clamp(35px,3.6vw,52px)] font-extrabold leading-[1.04] tracking-[-0.03em] text-wwd-title">{children}</h2>;
 }
 
 type To = "/" | "/about" | "/services" | "/expertise" | "/insights" | "/contact" | "/privacy";

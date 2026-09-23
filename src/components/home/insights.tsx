@@ -13,7 +13,7 @@ const items = [
 
 export function InsightsSection() {
   return (
-    <section className="bg-wwd-bg2 py-16 lg:py-20" aria-labelledby="insights-title">
+    <section className="bg-wwd-pastel-section-alt py-16 lg:py-20" aria-labelledby="insights-title">
       <div className={WRAP}>
         <div className="reveal-on-scroll flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div><SectionLabel>Insights</SectionLabel><SectionTitle id="insights-title">Ideas for a more resilient tomorrow.</SectionTitle></div>
@@ -31,11 +31,11 @@ export function InsightsSection() {
               </div>
             </Link>
           ))}
-          <aside className="reveal-on-scroll relative flex flex-col justify-center overflow-hidden rounded-[14px] bg-wwd-deep p-7 text-hero-white shadow-soft" style={{ ["--d" as string]: "210ms" }}>
-            <LeafDecor className="-right-10 -top-6 h-64 w-44 text-hero-white" />
-            <Leaf className="size-7 text-hero-white" strokeWidth={2} aria-hidden />
-            <p className="relative mt-4 text-[24px] font-extrabold leading-[1.2] tracking-[-0.02em] text-hero-white">Knowledge Today. A Fairer Tomorrow.</p>
-            <PillButton to="/insights" variant="inverse" className="relative mt-6 self-start">Explore Insights</PillButton>
+          <aside className="pastel-feature-card reveal-on-scroll flex flex-col justify-center rounded-[14px] p-7" style={{ ["--d" as string]: "210ms" }}>
+            <LeafDecor className="-right-10 -top-6 h-64 w-44 text-wwd-deep" />
+            <Leaf className="relative size-7 text-wwd-deep" strokeWidth={2} aria-hidden />
+            <p className="relative mt-4 text-[26px] font-extrabold leading-[1.2] tracking-[-0.02em] text-wwd-title">Knowledge Today. A Fairer Tomorrow.</p>
+            <PillButton to="/insights" variant="primary" className="relative mt-6 self-start">Explore Insights</PillButton>
           </aside>
         </div>
       </div>
