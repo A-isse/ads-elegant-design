@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CutoutIcon, SectionHeading } from "@/components/site-shell";
-import { projects, services } from "@/lib/site-data";
+import { SectionHeading } from "@/components/site-shell";
+import { projects } from "@/lib/site-data";
+import { WhatWeDoSection } from "@/components/what-we-do";
 import { HomeHero } from "@/components/home-hero";
 import teamImage from "@/assets/ads-team-insights.jpg";
 
