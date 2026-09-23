@@ -5,7 +5,7 @@ import { WRAP, SectionLabel, PillButton } from "./ui";
 export function FinalCtaSection() {
   return (
     <section className="relative overflow-hidden bg-wwd-bg" aria-labelledby="cta-title">
-      <div className="absolute inset-y-0 right-0 cta-fade hidden w-[72%] md:block" aria-hidden>
+      <div className="absolute inset-y-0 right-0 cta-fade hidden w-[72%] overflow-hidden md:block" aria-hidden>
         <img src={ctaImg} alt="" loading="lazy" width={1600} height={912} className="absolute inset-0 h-full w-full scale-110 object-cover object-[60%_30%] opacity-60 blur-2xl" />
         <img src={ctaImg} alt="" loading="lazy" width={1600} height={912} className="absolute inset-0 h-full w-full object-cover object-[60%_30%]" />
       </div>

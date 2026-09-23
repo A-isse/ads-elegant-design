@@ -67,7 +67,7 @@ export function WhatWeDoSection() {
           </dl>
         </aside>
 
-        <ul className="reveal-on-scroll soft-card grid grid-cols-2 gap-y-5 p-5 lg:col-span-2 lg:grid-cols-4 lg:p-6">
+        <ul className="reveal-on-scroll soft-card grid gap-y-5 sm:grid-cols-2 p-5 lg:col-span-2 lg:grid-cols-4 lg:p-6">
           {values.map((v, i) => (
             <li key={v.title} className={`flex items-center gap-3 px-2 lg:px-5 ${i > 0 ? "lg:border-l lg:border-wwd-title/10" : ""}`}>
               <span className="grid size-12 shrink-0 place-items-center rounded-full bg-wwd-pale text-wwd-deep"><v.icon className="size-5" strokeWidth={1.6} /></span>
