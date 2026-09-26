@@ -3,8 +3,8 @@ import { ArrowRight, Compass, Globe2, Leaf, MapPin, ShieldCheck, UsersRound } fr
 import { Button } from "@/components/ui/button";
 import storyImage from "@/assets/ads-field-research.jpg";
 import somaliaImage from "@/assets/work-town.jpg";
-import kenyaImage from "@/assets/work-featured.jpg";
-import ethiopiaImage from "@/assets/work-ministry.jpg";
+import kenyaImage from "@/assets/about-kenya.jpg";
+import ethiopiaImage from "@/assets/about-ethiopia.jpg";
 
 const values = [
   { title: "Independence", text: "Trusted, objective and people-focused.", icon: ShieldCheck },
