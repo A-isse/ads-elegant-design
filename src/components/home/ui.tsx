@@ -13,7 +13,7 @@ export function SectionTitle({ id, children }: { id?: string; children: ReactNod
   return <h2 id={id} className="mt-3 text-[clamp(35px,3.6vw,52px)] font-extrabold leading-[1.04] tracking-[-0.03em] text-wwd-title">{children}</h2>;
 }
 
-type To = "/" | "/about" | "/services" | "/expertise" | "/insights" | "/contact" | "/privacy";
+type To = "/" | "/about" | "/projects" | "/contact" | "/privacy";
 
 export function PillButton({ to, children, variant = "primary", className = "" }: { to: To; children: ReactNode; variant?: "primary" | "soft" | "inverse"; className?: string }) {
   const styles = variant === "primary"
