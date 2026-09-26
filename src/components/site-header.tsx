@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { Wordmark } from "@/components/leaf-mark";
 
 export const navLinks = [
   ["/", "Home"],
@@ -74,37 +75,28 @@ export function SiteHeader() {
       className={`site-header fixed inset-x-0 top-0 z-50 ${hidden && !open ? "site-header-hidden" : ""}`}
     >
       <div className="container-site flex h-[72px] items-center justify-between lg:h-[84px]">
-        <Link to="/" aria-label="ADS home" className={`flex items-center gap-3 transition-colors duration-[250ms] ${tone}`}>
-          <span className="text-[2rem] font-extrabold leading-none tracking-[-0.055em] lg:text-[2.35rem]">ADS</span>
-          <span className={`h-8 w-px transition-colors duration-[250ms] lg:h-9 ${rule}`} />
-          <span className="hidden text-[0.78rem] font-bold leading-[1.15] sm:block lg:text-[0.88rem]">
-            Alliance for
-            <br />
-            Development Solutions
-          </span>
+        <Link to="/" aria-label="ADS home" className={`transition-colors duration-[250ms] ${tone}`}>
+          <Wordmark className="text-[1.9rem] lg:text-[2.1rem]" />
         </Link>
 
-        <nav className="hidden items-center gap-8 lg:flex xl:gap-10" aria-label="Main navigation">
-          {navLinks.map(([to, label]) => (
-            <Link
-              key={to}
-              to={to}
-              activeOptions={{ exact: to === "/" }}
-              className={`nav-link ${tone}`}
-              activeProps={{ className: "nav-link-active" }}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="hidden lg:block">
+        <div className="hidden items-center gap-9 lg:flex">
+          <nav className="flex items-center gap-8" aria-label="Main navigation">
+            {navLinks.map(([to, label]) => (
+              <Link
+                key={to}
+                to={to}
+                activeOptions={{ exact: to === "/" }}
+                className={`nav-link ${tone}`}
+                activeProps={{ className: "nav-link-active" }}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
           <Link
             to="/contact"
-            className={`group inline-flex h-11 items-center gap-2 rounded-full border px-5 text-[0.9rem] font-semibold transition-all duration-[250ms] ${
-              dark
-                ? "border-hero-white/50 text-hero-white hover:bg-hero-white hover:text-wwd-deep"
-                : "border-wwd-deep/25 text-wwd-deep hover:bg-wwd-deep hover:text-hero-white"
+            className={`group inline-flex h-11 items-center gap-2 rounded-full px-5 text-[0.9rem] font-semibold transition-colors duration-[250ms] ${
+              dark ? "bg-hero-white text-wwd-deep hover:bg-hero-white/90" : "bg-wwd-deep text-hero-white hover:bg-wwd-green-dark"
             }`}
           >
             Get in touch <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
