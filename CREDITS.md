@@ -1,6 +1,14 @@
 # Photography credits
 
-All photography on this site comes from Wikimedia Commons.
+The Home, About and Contact hero images are original AI-generated ADS consultancy visuals. The remaining documentary photography listed below comes from Wikimedia Commons.
+
+## Generated hero imagery
+
+- `ads-home-consultancy.jpg`
+- `ads-about-consultancy.jpg`
+- `ads-contact-consultancy.jpg`
+
+## Documentary photography
 
 | File | Source | Author | License |
 | --- | --- | --- | --- |
