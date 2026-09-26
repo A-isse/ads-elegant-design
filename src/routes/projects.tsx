@@ -5,10 +5,10 @@ import { ProjectsPageContent } from "@/components/projects-page";
 export const Route = createFileRoute("/projects")({
   head: () => ({
     meta: [
-      { title: "Projects — ADS work across the Horn of Africa" },
-      { name: "description", content: "Monitoring, research, evaluation and advisory assignments delivered by ADS with governments and international partners across Somalia." },
-      { property: "og:title", content: "Projects — ADS work across the Horn of Africa" },
-      { property: "og:description", content: "Real ADS assignments: independent monitoring, research, evaluation and advisory work across Somalia and East Africa." },
+      { title: "Projects with Practical Impact — ADS" },
+      { name: "description", content: "Selected ADS projects including SMLP, SERP, MEPS and SPSCDFP: independent monitoring and capacity work with partners across Somalia." },
+      { property: "og:title", content: "Projects with Practical Impact — ADS" },
+      { property: "og:description", content: "Selected ADS monitoring, evaluation and capacity assignments with USAID, the World Bank and government partners in Somalia." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
