@@ -44,7 +44,7 @@ function ProjectsHero() {
             Explore projects <ArrowRight className={`size-4 transition-transform ${EASE} group-hover:translate-x-1`} />
           </button>
         </div>
-        <div className="grid h-[360px] grid-cols-[1.15fr_1fr] grid-rows-[1.1fr_1fr] gap-3 sm:h-[440px]">
+        <div className="grid h-[360px] grid-cols-[1.15fr_1fr] grid-rows-[minmax(0,1.1fr)_minmax(0,1fr)] gap-3 sm:h-[440px]">
           <img src={imgMeeting} alt="ADS consultants in a meeting" className={tile} width={1024} height={768} />
           <img src={imgCity} alt="View over Mogadishu towards the ocean" className={`${tile} object-[50%_60%]`} width={1408} height={912} />
           <img src={imgField} alt="ADS field monitors speaking with a community elder" className={tile} width={1024} height={768} />
