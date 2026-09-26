@@ -1,17 +1,27 @@
 # Photography credits
 
-The Home, About and Contact hero images are original AI-generated ADS consultancy visuals. The remaining documentary photography listed below comes from Wikimedia Commons.
+The Home, About and Contact hero images and the four Our Approach step images are AI-generated illustrative ADS consultancy visuals. The Somalia and Kenya country images were supplied by the site owner. Other documentary photography listed below comes from Wikimedia Commons. Documentary photographs illustrate context; they do not depict ADS staff or specific ADS projects.
 
 ## Generated hero imagery
 
 - `ads-home-consultancy.jpg`
 - `ads-about-consultancy.jpg`
 - `ads-contact-consultancy.jpg`
+- `approach-understand-generated.jpg`
+- `approach-investigate-generated.jpg`
+- `approach-design-generated.jpg`
+- `approach-deliver-generated.jpg`
+
+## Owner-supplied photography
+
+- `somalia-aerial-user.jpg.asset.json` — Mogadishu aerial photograph supplied by the site owner.
+- `kenya-landscape-user.jpg.asset.json` — Kenyan savanna photograph supplied by the site owner.
 
 ## Documentary photography
 
 | File | Source | Author | License |
 | --- | --- | --- | --- |
+| ethiopia-simien.jpg.asset.json | [Simien Mountains Landscape, Ethiopia (2462794039).jpg](https://commons.wikimedia.org/wiki/File:Simien_Mountains_Landscape,_Ethiopia_(2462794039).jpg) | A. Davey | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | about-ethiopia.jpg | [Community Water Pump, Tigray (10607692933).jpg](https://commons.wikimedia.org/wiki/File:Community_Water_Pump,_Tigray_(10607692933).jpg) | Rod Waddington from Kergun | CC BY-SA 2.0 |
 | about-kenya.jpg | [A mothers support group in Lodwar, northern Kenya, September 2011 (6219651215).jpg](https://commons.wikimedia.org/wiki/File:A_mothers_support_group_in_Lodwar,_northern_Kenya,_September_2011_(6219651215).jpg) | DFID - UK Department for Inter | CC BY-SA 2.0 |
 | ads-field-research.jpg | [2012 1007 Kismayo Streets Civilians m (8071429760).jpg](https://commons.wikimedia.org/wiki/File:2012_1007_Kismayo_Streets_Civilians_m_(8071429760).jpg) | AMISOM Public Information | CC0 |
