@@ -121,7 +121,6 @@
   padding: 0.65rem 0.85rem; border-radius: 0.75rem; color: var(--muted-foreground); font-size: 0.78rem; font-weight: 700; transition: 220ms ease;
   &:hover { color: var(--foreground); background: color-mix(in oklab, var(--muted) 75%, transparent); }
 }
-@utility nav-link-active { color: var(--foreground); background: var(--muted); }
 @utility mobile-nav-link { padding: 0.85rem 1rem; border-radius: 0.8rem; color: var(--muted-foreground); font-size: 0.95rem; font-weight: 700; }
 @utility mobile-nav-link-active { color: var(--foreground); background: var(--muted); }
 @utility eyebrow { color: var(--primary); font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.15em; }
