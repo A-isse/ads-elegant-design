@@ -31,11 +31,11 @@ export function WhatWeDoSection() {
               <SectionTitle id="what-we-do-title">Clarity in complex<br />environments.</SectionTitle>
               <p className="mt-4 text-[17px] leading-[1.65] text-wwd-muted">Independent monitoring, research and advisory services that help institutions and communities navigate complex challenges.</p>
             </div>
-            <PillButton to="/services" variant="soft">Explore all services</PillButton>
+            <PillButton to="/projects" variant="soft">Explore all services</PillButton>
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
             {cards.map((c, i) => (
-              <Link key={c.title} to="/services" className="reveal-on-scroll soft-card soft-card-hover group overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wwd-green" style={{ ["--d" as string]: `${i * 70}ms` }}>
+              <Link key={c.title} to="/projects" className="reveal-on-scroll soft-card soft-card-hover group overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wwd-green" style={{ ["--d" as string]: `${i * 70}ms` }}>
                 <div className="aspect-[4/3] overflow-hidden">
                   <img src={c.image} alt={c.alt} loading="lazy" width={1024} height={1024} style={{ objectPosition: c.position }} className={`h-full w-full object-cover transition-transform duration-500 ${EASE} group-hover:scale-[1.015]`} />
                 </div>

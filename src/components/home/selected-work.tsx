@@ -24,11 +24,11 @@ export function SelectedWorkSection() {
             <SectionTitle id="selected-work-title">Evidence in practice.</SectionTitle>
             <p className="mt-4 text-[17px] leading-[1.65] text-wwd-muted">How our monitoring, research and advisory work supports programmes across Somalia and the Horn of Africa.</p>
           </div>
-          <PillButton to="/insights" variant="soft">View all work</PillButton>
+          <PillButton to="/projects" variant="soft">View all work</PillButton>
         </div>
 
         <div className="mt-8 grid gap-4 lg:grid-cols-[1fr_320px]">
-          <Link to="/insights" className="reveal-on-scroll group relative block min-h-[360px] overflow-hidden rounded-[18px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wwd-green lg:min-h-[420px]">
+          <Link to="/projects" className="reveal-on-scroll group relative block min-h-[360px] overflow-hidden rounded-[18px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wwd-green lg:min-h-[420px]">
             <img src={featuredImg} alt="ADS consultant in conversation with an elder overlooking a town" loading="lazy" width={1600} height={912} className={`absolute inset-0 h-full w-full object-cover object-[50%_35%] transition-transform duration-500 ${EASE} group-hover:scale-[1.015]`} />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" aria-hidden />
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 sm:p-8">
@@ -53,7 +53,7 @@ export function SelectedWorkSection() {
 
         <div className="mt-4 grid gap-4 md:grid-cols-3">
           {cards.map((c, i) => (
-            <Link key={c.p.code} to="/insights" className="reveal-on-scroll soft-card soft-card-hover group overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wwd-green" style={{ ["--d" as string]: `${i * 70}ms` }}>
+            <Link key={c.p.code} to="/projects" className="reveal-on-scroll soft-card soft-card-hover group overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wwd-green" style={{ ["--d" as string]: `${i * 70}ms` }}>
               <div className="aspect-[16/8] overflow-hidden"><img src={c.image} alt={c.alt} loading="lazy" width={1200} height={800} className={`h-full w-full object-cover transition-transform duration-500 ${EASE} group-hover:scale-[1.015]`} /></div>
               <div className="flex items-center gap-3 p-5">
                 <div className="min-w-0 flex-1">
