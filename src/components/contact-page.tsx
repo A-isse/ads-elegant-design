@@ -1,7 +1,7 @@
 import { ArrowRight, ChevronDown, Globe2, Mail, MapPin, Plus } from "lucide-react";
 import { useState } from "react";
 import { WRAP, SectionLabel } from "@/components/home/ui";
-import heroImg from "@/assets/contact-hero.jpg";
+import heroImg from "@/assets/ads-contact-consultancy.jpg";
 import coastImg from "@/assets/mogadishu-coast.jpg";
 
 const EMAIL = "info@adsconstancy.com";
@@ -16,7 +16,7 @@ function ContactHero() {
     <section data-header-theme="light" className="relative overflow-hidden bg-wwd-bg">
       <img
         src={heroImg}
-        alt="ADS consultant in conversation with a partner"
+        alt="ADS consultants in a thoughtful project conversation"
         width={1600}
         height={912}
         className="absolute inset-y-0 right-0 h-full w-full object-cover object-[70%_30%] md:w-[72%]"

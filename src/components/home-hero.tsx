@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import heroImage from "@/assets/ads-hero-reference.jpg";
+import heroImage from "@/assets/ads-home-consultancy.jpg";
 
 function HeroActions() {
   return (
@@ -30,7 +30,8 @@ function CountryStrip() {
 export function HomeHero() {
   return (
     <section data-header-theme="dark" className="relative isolate min-h-[100svh] overflow-hidden bg-hero-dark">
-      <img src={heroImage} alt="ADS researcher with a tablet speaking with community members" width={1920} height={1088} className="absolute inset-0 -z-20 h-full w-full object-cover object-[68%_center] lg:object-[58%_center]" />
+      <img src={heroImage} alt="ADS consultants reviewing research together in Mogadishu" width={1920} height={1088} className="absolute inset-0 -z-20 h-full w-full object-cover object-[68%_center] lg:object-center" />
+      <div className="hero-overlay absolute inset-0 -z-10" />
       <div className="flex min-h-[100svh] flex-col px-[5vw] pb-28 pt-[22vh] sm:pt-[28vh]">
         <div className="reveal w-full max-w-[560px]">
           <p className="text-[0.72rem] font-medium uppercase tracking-[0.32em] text-hero-white/70 sm:text-[0.78rem]">Knowledge for lasting impact</p>

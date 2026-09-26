@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Compass, Globe2, Leaf, MapPin, ShieldCheck, UsersRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import aboutHeroImage from "@/assets/ads-about-consultancy.jpg";
 import storyImage from "@/assets/ads-field-research.jpg";
 import somaliaImage from "@/assets/work-town.jpg";
 import kenyaImage from "@/assets/about-kenya.jpg";
@@ -27,13 +28,15 @@ const countries = [
 
 function AboutHero() {
   return (
-    <section className="bg-wwd-bg">
-      <div className="container-site flex min-h-[300px] flex-col justify-center py-16 sm:min-h-[350px] sm:py-20">
-        <p className="eyebrow reveal-on-scroll">About ADS</p>
-        <h1 className="mt-4 text-[clamp(58px,9vw,126px)] font-bold leading-[0.9] tracking-[-0.025em] text-wwd-title sm:mt-6">
-          About <span className="text-wwd-deep">ADS</span>
+    <section data-header-theme="dark" className="relative isolate min-h-[440px] overflow-hidden bg-hero-dark sm:min-h-[500px]">
+      <img src={aboutHeroImage} alt="ADS consultants reviewing field research around a table" width={1600} height={912} className="absolute inset-0 -z-20 h-full w-full object-cover object-[68%_center] sm:object-center" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-hero-dark/95 via-hero-dark/68 to-hero-dark/10" />
+      <div className="container-site flex min-h-[440px] flex-col justify-center pb-16 pt-[120px] sm:min-h-[500px] sm:pb-20">
+        <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-hero-accent reveal-on-scroll">About ADS</p>
+        <h1 className="mt-4 text-[clamp(54px,8vw,108px)] font-bold leading-[0.9] tracking-[-0.025em] text-hero-white sm:mt-6">
+          About <span className="text-hero-accent">ADS</span>
         </h1>
-        <p className="mt-5 max-w-2xl text-[clamp(16px,1.5vw,20px)] leading-7 text-wwd-muted">Evidence. People. A fairer, more resilient East Africa.</p>
+        <p className="mt-5 max-w-2xl text-[clamp(16px,1.5vw,20px)] leading-7 text-hero-white/78">Evidence. People. A fairer, more resilient East Africa.</p>
       </div>
     </section>
   );
