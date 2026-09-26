@@ -13,14 +13,17 @@ import fieldResearch from "@/assets/ads-field-research.jpg";
 
 type Category = "Monitoring" | "Research & Evaluation" | "Advisory";
 
-const meta: Record<string, { category: Category; location: string; image: string }> = {
-  SMLP: { category: "Monitoring", location: "Somalia", image: workFeatured },
-  SERP: { category: "Advisory", location: "Somalia", image: workMinistry },
-  MEPS: { category: "Research & Evaluation", location: "Somalia", image: svcResearch },
-  "SMP-II": { category: "Monitoring", location: "Somalia", image: svcMonitoring },
-  SPSCDFP: { category: "Advisory", location: "Somalia", image: svcAdvisory },
-  SPSS: { category: "Research & Evaluation", location: "Somalia", image: workTown },
-};
+const extras: { category: Category; location: string; image: string }[] = [
+  { category: "Monitoring", location: "Somalia", image: workFeatured },
+  { category: "Advisory", location: "Somalia", image: workMinistry },
+  { category: "Research & Evaluation", location: "Somalia", image: svcResearch },
+  { category: "Monitoring", location: "Somalia", image: svcMonitoring },
+  { category: "Advisory", location: "Somalia", image: svcAdvisory },
+  { category: "Research & Evaluation", location: "Somalia", image: workTown },
+];
+
+const items = projects.map((p, i) => ({ ...p, ...(extras[i] as { category: Category; location: string; image: string }) }));
+type Item = (typeof items)[number];
 
 const filters = ["All", "Monitoring", "Research & Evaluation", "Advisory"] as const;
 
@@ -49,8 +52,8 @@ function ProjectsHero() {
 }
 
 function FeaturedProject() {
-  const p = projects[0];
-  const m = meta[p.code];
+  const p = items[0] as Item;
+  const m = p;
   return (
     <section className="bg-wwd-bg pb-16 lg:pb-20">
       <div className={WRAP}>
@@ -74,8 +77,8 @@ function FeaturedProject() {
   );
 }
 
-function ProjectCard({ p, index }: { p: (typeof projects)[number]; index: number }) {
-  const m = meta[p.code];
+function ProjectCard({ p, index }: { p: Item; index: number }) {
+  const m = p;
   return (
     <article className="reveal-on-scroll soft-card soft-card-hover group flex flex-col overflow-hidden" style={{ ["--d" as string]: `${index * 70}ms` }}>
       <div className="overflow-hidden">
@@ -96,7 +99,7 @@ function ProjectCard({ p, index }: { p: (typeof projects)[number]; index: number
 
 function ProjectGrid() {
   const [active, setActive] = useState<(typeof filters)[number]>("All");
-  const list = useMemo(() => (active === "All" ? projects : projects.filter((p) => meta[p.code].category === active)), [active]);
+  const list = useMemo(() => (active === "All" ? items : items.filter((p) => p.category === active)), [active]);
   return (
     <section className="bg-wwd-bg3 py-16 lg:py-20">
       <div className={WRAP}>

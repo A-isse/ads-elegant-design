@@ -33,7 +33,7 @@ export function SiteHeader() {
       let theme: string | null = null;
       for (const el of sections()) {
         const r = el.getBoundingClientRect();
-        if (r.top <= PROBE_Y && r.bottom > PROBE_Y) theme = el.dataset.headerTheme ?? null;
+        if (r.top <= PROBE_Y && r.bottom > PROBE_Y) theme = el.dataset["headerTheme"] ?? null;
       }
       setDark(theme === "dark");
 
