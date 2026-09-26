@@ -1,12 +1,8 @@
-import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Mail, Menu, X } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
-import { Button } from "@/components/ui/button";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, Mail } from "lucide-react";
+import { type ReactNode } from "react";
 import { offices } from "@/lib/site-data";
-
-const links = [
-  ["/", "Home"], ["/about", "About"], ["/services", "Services"], ["/insights", "Projects"], ["/insights", "Insights"], ["/contact", "Contact"],
-] as const;
+import { navLinks as links } from "@/components/site-header";
 
 export function Brand({ compact = false }: { compact?: boolean }) {
   return (
