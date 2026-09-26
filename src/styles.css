@@ -113,7 +113,7 @@
   * { border-color: var(--color-border); }
   html { scroll-behavior: smooth; }
   body { background-color: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); font-size: 16.5px; font-weight: 500; letter-spacing: 0; }
-  h1, h2, h3 { font-family: var(--font-sans); font-weight: 750; text-transform: capitalize; }
+  h1, h2, h3 { font-family: var(--font-sans); font-weight: 750; }
   ::selection { background: color-mix(in oklab, var(--primary) 22%, transparent); }
 }
 
@@ -161,6 +161,20 @@
   &:focus-visible { outline: 2px solid var(--color-hero-accent); outline-offset: 4px; }
 }
 @utility inner-nav-link-active { color: var(--color-hero-white); &::after { transform: scaleX(1); } }
+@utility site-header {
+  transition: transform 380ms cubic-bezier(.22,1,.36,1);
+  will-change: transform;
+}
+@utility site-header-hidden { transform: translateY(-115%); }
+@utility nav-link {
+  position: relative; padding: 0.4rem 0; font-size: 0.95rem; font-weight: 600; opacity: 0.85;
+  transition: color 250ms ease, opacity 250ms ease;
+  &::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 280ms cubic-bezier(.22,1,.36,1); }
+  &:hover { opacity: 1; }
+  &:hover::after { transform: scaleX(1); }
+  &:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; border-radius: 2px; }
+}
+@utility nav-link-active { opacity: 1; &::after { transform: scaleX(1); } }
 @utility wwd-card {
   border: 1px solid rgb(18 45 38 / 0.10); border-radius: 12px; background: var(--color-wwd-card);
   box-shadow: 0 12px 30px rgb(15 35 30 / 0.06);
