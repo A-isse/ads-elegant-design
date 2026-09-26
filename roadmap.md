@@ -6,4 +6,4 @@
 - [x] Generate four people-free Our Approach images in ADS green and off-white.
 - [x] Replace About country images with the supplied Somalia and Kenya photos and a licensed Ethiopian landscape.
 - [x] Confirm the Projects opening mosaic uses real documentary photographs and the supplied Mogadishu aerial.
-- [ ] Verify the three updated sections on desktop and mobile.
+- [x] Verify the three updated sections on desktop and mobile.
