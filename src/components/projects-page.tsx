@@ -9,6 +9,7 @@ import imgClass from "@/assets/proj-classroom.jpg";
 import imgWorkshop from "@/assets/proj-workshop.jpg";
 import imgMinistry from "@/assets/work-ministry.jpg";
 import ctaImg from "@/assets/cta-partnership.jpg";
+import somaliaAerial from "@/assets/somalia-aerial-user.jpg.asset.json";
 
 const filters = ["All", "USAID-funded", "World Bank", "Monitoring", "Capacity Building"] as const;
 type Filter = (typeof filters)[number];
@@ -45,10 +46,10 @@ function ProjectsHero() {
           </button>
         </div>
         <div className="grid h-[360px] grid-cols-[1.15fr_1fr] grid-rows-[minmax(0,1.1fr)_minmax(0,1fr)] gap-3 sm:h-[440px]">
-          <img src={imgMeeting} alt="ADS consultants in a meeting" className={tile} width={1024} height={768} />
-          <img src={imgCity} alt="View over Mogadishu towards the ocean" className={`${tile} object-[50%_60%]`} width={1408} height={912} />
-          <img src={imgField} alt="ADS field monitors speaking with a community elder" className={tile} width={1024} height={768} />
-          <img src={imgClass} alt="Students in a Somali classroom" className={tile} width={1024} height={768} />
+           <img src={imgMeeting} alt="Participants at a workshop in Mogadishu" className={tile} width={1024} height={768} />
+           <img src={somaliaAerial.url} alt="Aerial view of Mogadishu at golden hour" className={`${tile} object-[50%_60%]`} width={1408} height={912} />
+           <img src={imgField} alt="Community members at a market in Kismayo" className={tile} width={1024} height={768} />
+           <img src={imgClass} alt="Teacher training participants in Somalia" className={tile} width={1024} height={768} />
         </div>
       </div>
     </section>
