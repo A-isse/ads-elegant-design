@@ -3,9 +3,9 @@ import { ArrowRight, Compass, Globe2, Leaf, MapPin, ShieldCheck, UsersRound } fr
 import { Button } from "@/components/ui/button";
 import aboutHeroImage from "@/assets/ads-about-consultancy.jpg";
 import storyImage from "@/assets/ads-field-research.jpg";
-import somaliaImage from "@/assets/work-town.jpg";
-import kenyaImage from "@/assets/about-kenya.jpg";
-import ethiopiaImage from "@/assets/about-ethiopia.jpg";
+import somaliaImage from "@/assets/somalia-aerial-user.jpg.asset.json";
+import kenyaImage from "@/assets/kenya-landscape-user.jpg.asset.json";
+import ethiopiaImage from "@/assets/ethiopia-simien.jpg.asset.json";
 
 const values = [
   { title: "Independence", text: "Trusted, objective and people-focused.", icon: ShieldCheck },
@@ -21,9 +21,9 @@ const milestones = [
 ] as const;
 
 const countries = [
-  { name: "Somalia", text: "Supporting accountable delivery and stronger public institutions.", image: somaliaImage, alt: "A coastal city in Somalia" },
-  { name: "Kenya", text: "Regional research, coordination and advisory support.", image: kenyaImage, alt: "An East African city and surrounding landscape" },
-  { name: "Ethiopia", text: "Evidence and field insight for complex development contexts.", image: ethiopiaImage, alt: "An East African town set among mountains" },
+  { name: "Somalia", text: "Supporting accountable delivery and stronger public institutions.", image: somaliaImage.url, alt: "Aerial view over Mogadishu at golden hour" },
+  { name: "Kenya", text: "Regional research, coordination and advisory support.", image: kenyaImage.url, alt: "Wildebeest across a green Kenyan savanna beneath hills" },
+  { name: "Ethiopia", text: "Evidence and field insight for complex development contexts.", image: ethiopiaImage.url, alt: "Elevated view across the green Simien Mountains in Ethiopia" },
 ] as const;
 
 function AboutHero() {
