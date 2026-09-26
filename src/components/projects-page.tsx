@@ -30,7 +30,7 @@ function scrollTo(id: string) {
 }
 
 function ProjectsHero() {
-  const tile = "h-full w-full rounded-[16px] object-cover";
+  const tile = "h-full min-h-0 w-full rounded-[16px] object-cover";
   return (
     <section className="bg-wwd-bg pt-[104px] lg:pt-[116px]">
       <div className={`${WRAP} grid items-center gap-10 pb-12 pt-6 lg:grid-cols-[0.9fr_1.1fr] lg:pb-16`}>
