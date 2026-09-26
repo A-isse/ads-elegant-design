@@ -31,7 +31,7 @@ export function WhatWeDoSection() {
               <SectionTitle id="what-we-do-title">Clarity in complex<br />environments.</SectionTitle>
               <p className="mt-4 text-[17px] leading-[1.65] text-wwd-muted">Independent monitoring, research and advisory services that help institutions and communities navigate complex challenges.</p>
             </div>
-            <PillButton to="/projects" variant="soft">Explore all services</PillButton>
+            <PillButton to="/projects" variant="soft">Explore our work</PillButton>
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
             {cards.map((c, i) => (
