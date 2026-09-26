@@ -75,7 +75,7 @@ function JourneyTimeline() {
 }
 
 function OurStory() {
-  return <section className="bg-wwd-deep py-[clamp(64px,6vw,86px)]"><div className="container-site grid gap-8 lg:grid-cols-[0.78fr_1.18fr_0.82fr] lg:items-stretch"><StoryContent /><StoryImage /><JourneyTimeline /></div></section>;
+  return <section data-header-theme="dark" className="bg-wwd-deep py-[clamp(64px,6vw,86px)]"><div className="container-site grid gap-8 lg:grid-cols-[0.78fr_1.18fr_0.82fr] lg:items-stretch"><StoryContent /><StoryImage /><JourneyTimeline /></div></section>;
 }
 
 function ValueCard({ item }: { item: (typeof values)[number] }) {
