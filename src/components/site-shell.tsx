@@ -28,8 +28,8 @@ export function SiteFooter() {
           <div>
             <p className={col}>Stay in touch</p>
             <p className="mt-4 text-[13.5px] text-hero-white/70">Offices in {offices.join(", ")}.</p>
-            <a className="mt-4 inline-flex items-center gap-2 text-[13.5px] text-hero-white/80 hover:text-hero-white" href="mailto:info@adsconstancy.com"><Mail className="size-4" /> info@adsconstancy.com</a>
-            <Link to="/contact" className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-hero-white px-5 text-[13.5px] font-semibold text-wwd-deep transition-transform duration-200 hover:-translate-y-0.5">Start a conversation <ArrowRight className="size-4" /></Link>
+            <a className="mt-4 flex w-fit items-center gap-2 text-[13.5px] text-hero-white/80 hover:text-hero-white" href="mailto:info@adsconstancy.com"><Mail className="size-4" /> info@adsconstancy.com</a>
+            <Link to="/contact" className="mt-5 flex h-11 w-fit items-center gap-2 rounded-full bg-hero-white px-5 text-[13.5px] font-semibold text-wwd-deep transition-transform duration-200 hover:-translate-y-0.5">Start a conversation <ArrowRight className="size-4" /></Link>
           </div>
         </div>
         <div className="flex flex-col gap-3 pt-6 text-[12.5px] text-hero-white/65 sm:flex-row sm:items-center sm:justify-between"><p>© 2026 Alliance for Development Solutions. All rights reserved.</p></div>
