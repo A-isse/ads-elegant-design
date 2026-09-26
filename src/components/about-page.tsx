@@ -75,7 +75,7 @@ function JourneyTimeline() {
 }
 
 function OurStory() {
-  return <section className="bg-wwd-deep py-[clamp(64px,6vw,86px)]"><div className="container-site grid gap-8 lg:grid-cols-[0.78fr_1.18fr_0.82fr] lg:items-stretch"><StoryContent /><StoryImage /><JourneyTimeline /></div></section>;
+  return <section data-header-theme="dark" className="bg-wwd-deep py-[clamp(64px,6vw,86px)]"><div className="container-site grid gap-8 lg:grid-cols-[0.78fr_1.18fr_0.82fr] lg:items-stretch"><StoryContent /><StoryImage /><JourneyTimeline /></div></section>;
 }
 
 function ValueCard({ item }: { item: (typeof values)[number] }) {
@@ -98,7 +98,7 @@ function MissionValues() {
 
 function CountryCard({ country }: { country: (typeof countries)[number] }) {
   return (
-    <Link to="/insights" className="group overflow-hidden rounded-2xl border border-wwd-deep/8 bg-wwd-card shadow-soft transition-all duration-300 ease-premium hover:-translate-y-1 hover:shadow-float focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wwd-green">
+    <Link to="/projects" className="group overflow-hidden rounded-2xl border border-wwd-deep/8 bg-wwd-card shadow-soft transition-all duration-300 ease-premium hover:-translate-y-1 hover:shadow-float focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wwd-green">
       <div className="aspect-[1.45] overflow-hidden"><img src={country.image} alt={country.alt} className="h-full w-full object-cover transition-transform duration-700 ease-premium group-hover:scale-[1.015]" /></div>
       <div className="relative min-h-[150px] p-5 pr-16"><h3 className="text-xl font-bold normal-case tracking-[-0.02em] text-wwd-title">{country.name}</h3><p className="mt-2 text-[14px] font-normal leading-6 text-wwd-muted">{country.text}</p><span className="absolute right-5 top-5 grid size-10 place-items-center rounded-full bg-wwd-pale text-wwd-deep"><ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span></div>
     </Link>
@@ -112,7 +112,7 @@ function RegionalInfoCard() {
 function WhereWeWork() {
   return (
     <section className="bg-wwd-bg3 py-[clamp(64px,6.5vw,90px)]">
-      <div className="container-site"><div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"><div><p className="eyebrow">Where we work</p><h2 className="mt-3 text-[clamp(38px,4vw,58px)] font-bold normal-case leading-tight tracking-[-0.025em] text-wwd-title">Grounded in East Africa.</h2><p className="mt-3 max-w-3xl text-[16px] font-normal leading-7 text-wwd-muted">We work across Somalia, Kenya and Ethiopia, combining regional experience with deep local knowledge to strengthen decisions and delivery.</p></div><Button asChild variant="secondary" size="lg" className="group shrink-0 rounded-full bg-wwd-pale px-6 text-wwd-deep"><Link to="/insights">Explore our work <ArrowRight className="transition-transform group-hover:translate-x-1" /></Link></Button></div>
+      <div className="container-site"><div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"><div><p className="eyebrow">Where we work</p><h2 className="mt-3 text-[clamp(38px,4vw,58px)] font-bold normal-case leading-tight tracking-[-0.025em] text-wwd-title">Grounded in East Africa.</h2><p className="mt-3 max-w-3xl text-[16px] font-normal leading-7 text-wwd-muted">We work across Somalia, Kenya and Ethiopia, combining regional experience with deep local knowledge to strengthen decisions and delivery.</p></div><Button asChild variant="secondary" size="lg" className="group shrink-0 rounded-full bg-wwd-pale px-6 text-wwd-deep"><Link to="/projects">Explore our work <ArrowRight className="transition-transform group-hover:translate-x-1" /></Link></Button></div>
         <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-[repeat(3,minmax(0,1fr))_0.82fr]">{countries.map((country) => <CountryCard key={country.name} country={country} />)}<RegionalInfoCard /></div>
       </div>
     </section>

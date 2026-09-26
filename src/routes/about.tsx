@@ -6,4 +6,4 @@ export const Route = createFileRoute("/about")({ head: () => ({ meta: [
   { property: "og:title", content: "About ADS — Evidence, people and local knowledge" }, { property: "og:description", content: "Independent, evidence-led consulting grounded in East African contexts." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
 ] }), component: AboutPage });
 
-function AboutPage() { return <main className="page-enter overflow-hidden pt-16 sm:pt-[72px]"><AboutPageContent /></main>; }
+function AboutPage() { return <main className="page-enter overflow-hidden pt-[72px] lg:pt-[84px]"><AboutPageContent /></main>; }
