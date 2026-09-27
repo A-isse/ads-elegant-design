@@ -43,3 +43,44 @@ The Home, About and Contact hero images and the four Our Approach step images ar
 | work-featured.jpg | [2013 08 05 Mogadishu Life Economy 013 (9454734685).jpg](https://commons.wikimedia.org/wiki/File:2013_08_05_Mogadishu_Life_Economy_013_(9454734685).jpg) | AMISOM Public Information | CC0 |
 | work-ministry.jpg | [AMISOM's Senior Humanitarian Officer, Abdul Diagabate, gives a speech at a handover ceremony for a well donated by the African Union Mission in Somalia to a local community in the country's capital of (14328492606).jpg](https://commons.wikimedia.org/wiki/File:AMISOM's_Senior_Humanitarian_Officer,_Abdul_Diagabate,_gives_a_speech_at_a_handover_ceremony_for_a_well_donated_by_the_African_Union_Mission_in_Somalia_to_a_local_community_in_the_country's_capital_of_(14328492606).jpg) | AMISOM Public Information | CC0 |
 | work-town.jpg | [2013 08 05 Mogadishu Life Economy 011 (9457508956).jpg](https://commons.wikimedia.org/wiki/File:2013_08_05_Mogadishu_Life_Economy_011_(9457508956).jpg) | AMISOM Public Information | CC0 |
+
+## Projects pages — documentary photography (Wikimedia Commons)
+
+Each photograph below is used exactly once across the Projects listing and the six project detail pages.
+
+| File | Licence | Source |
+| --- | --- | --- |
+| new-deal-conference.jpg | CC0 | https://commons.wikimedia.org/wiki/File:2013_06_26_New_Deal_Conference_A_(9148085073).jpg |
+| hamar-weyne.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Somali_women_walk_down_the_street_in_Mogadishu%27s_Hamar_Weyne_market_on_October_3._Ahead_of_Eid_al-Adha,_which_begins_this_evening,_many_of_Mogadishu%27s_residents_have_been_out_preparing_for_the_(15240903040).jpg |
+| garowe-workshop.jpg | Public domain | https://commons.wikimedia.org/wiki/File:Journalists_Workshop_in_Garowe-2016.jpg |
+| mogadishu-harbour.jpg | CC0 | https://commons.wikimedia.org/wiki/File:View_of_Mogadishu_fishing_harbour_from_the_Aruba_Hotel_2012-08-06.jpg |
+| bakaara-market-a.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Bakaara_Market_(6152925447).jpg |
+| garowe-visit.jpg | Public domain | https://commons.wikimedia.org/wiki/File:UN_Envoy_to_Somalia_visits_Garowe,_Puntland_2015.jpg |
+| baidoa-clinic.jpg | CC0 | https://commons.wikimedia.org/wiki/File:2015_27_Clinic-Center-Baidoa-3_(21896573224).jpg |
+| kismayo-storefront.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Kismayo_banner_storefront.jpg |
+| socio-economic.jpg | CC0 | https://commons.wikimedia.org/wiki/File:2019_10_15_Socio_Economic_Development-18_(49126379212).jpg |
+| garowe-overview.jpg | Public domain | https://commons.wikimedia.org/wiki/File:Garowe_Overview.jpg |
+| beletweyne-market.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Beletweyne_Animal_Market_(24927785813).jpg |
+| berbera-port.jpg | Public domain | https://commons.wikimedia.org/wiki/File:Berbera_Port.jpg |
+| mogadishu-preparations.jpg | CC0 | https://commons.wikimedia.org/wiki/File:2015_06_16_Ramadan_Preparations-2_(18704261470).jpg |
+| kismayo-street.jpg | CC0 | https://commons.wikimedia.org/wiki/File:2015_01_07_Kismayo-1_(16416285205).jpg |
+| shop-owner.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Somalian_shop_owner_takes_the_COVID-19_jab_(51412568126).jpg |
+| liido-beach.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Liido_Beach.jpg |
+| baidoa-livestock.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Xoolaha_Baydhabo_.v.jpg |
+| mogadishu-market-a.jpg | CC0 | https://commons.wikimedia.org/wiki/File:2013_07_11_Ramadan_H.jpg_(9268731784).jpg |
+| somalia-fishing.jpg | CC0 | https://commons.wikimedia.org/wiki/File:2013_03_16_Somalia_Fishing_f_(8571824018).jpg |
+| berbera-port-new.jpg | Public domain | https://commons.wikimedia.org/wiki/File:DP_World_Berbera_New_Port_2.jpg |
+| mogadishu-conference.jpg | CC0 | https://commons.wikimedia.org/wiki/File:UNPOS_CONFERENCE_SEPT_5th_and_6th,_Mogadishu_Somalia_(6129250309).jpg |
+| kismayo-town.jpg | Public domain | https://commons.wikimedia.org/wiki/File:Kismaayo_Somalia.jpg |
+| well-handover.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Zeinab_Mohamed,_chairlady_of_the_local_community,_gives_a_speech_at_a_handover_ceremony_for_a_well_donated_by_the_African_Union_Mission_in_Somalia_to_a_local_community_in_the_country%27s_capital_of_(14350766904).jpg |
+| mogadishu-market-b.jpg | CC0 | https://commons.wikimedia.org/wiki/File:2013_07_11_Ramadan_I.jpg_(9265966713).jpg |
+| baidoa-camels.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Baidoa_banner_Camels.jpg |
+| kismayo-daily-life.jpg | CC0 | https://commons.wikimedia.org/wiki/File:2012_1007_Kismayo_Streets_Civilians_m_(8071429760).jpg |
+| bakaara-market-b.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Bakaara_Market_(6153475340).jpg |
+| mogadishu-beach.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Mogadishu_Beach.jpg |
+| mogadishu-conference-b.jpg | CC0 | https://commons.wikimedia.org/wiki/File:UNPOS_CONFERENCE_SEPT_5th_and_6th,_Mogadishu_Somalia_(6129789312).jpg |
+| shop-owner-b.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Shop_owner_holds_out_her_COVID-19_vaccine_certificate_(51412830233).jpg |
+| beletweyne-market-b.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Beletweyne_Animal_Market_(25258889860).jpg |
+| mogadishu-conference-c.jpg | CC0 | https://commons.wikimedia.org/wiki/File:UNPOS_CONFERENCE_SEPT_5th_and_6th,_Mogadishu_Somalia_(6129989822).jpg |
+| bakaara-market-c.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Bakaara_Market_(6152937169).jpg |
+| berbera-quay.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Port_de_Berbera.jpg |
