@@ -4,28 +4,28 @@ import { Link } from "@tanstack/react-router";
 import { getProjectByCode } from "@/lib/project-content";
 import { WRAP, EASE, SectionLabel, PillButton, ArrowCircle } from "@/components/home/ui";
 import { projects } from "@/lib/site-data";
-import imgMeeting from "@/assets/proj-meeting.jpg";
-import imgCity from "@/assets/proj-city.jpg";
-import imgField from "@/assets/proj-field.jpg";
-import imgClass from "@/assets/proj-classroom.jpg";
-import imgWorkshop from "@/assets/proj-workshop.jpg";
-import imgMinistry from "@/assets/work-ministry.jpg";
 import ctaImg from "@/assets/cta-partnership.jpg";
 import somaliaAerial from "@/assets/somalia-aerial-user.jpg.asset.json";
+import { p as photo } from "@/lib/project-images";
+import { projectCardPhoto } from "@/components/project-detail";
 
 const filters = ["All", "USAID-funded", "World Bank", "Monitoring", "Capacity Building"] as const;
 type Filter = (typeof filters)[number];
 
-const meta: Record<string, { image: string; tags: Filter[] }> = {
-  SMLP: { image: imgField, tags: ["USAID-funded", "Monitoring"] },
-  SERP: { image: imgMinistry, tags: ["World Bank", "Monitoring"] },
-  MEPS: { image: imgClass, tags: ["USAID-funded", "Monitoring"] },
-  "SMP-II": { image: imgMeeting, tags: ["USAID-funded", "Monitoring"] },
-  SPSCDFP: { image: imgWorkshop, tags: ["Monitoring", "Capacity Building"] },
-  SPSS: { image: imgCity, tags: ["USAID-funded", "Monitoring"] },
+const tagMeta: Record<string, Filter[]> = {
+  SMLP: ["USAID-funded", "Monitoring"],
+  SERP: ["World Bank", "Monitoring"],
+  MEPS: ["USAID-funded", "Monitoring"],
+  "SMP-II": ["USAID-funded", "Monitoring"],
+  SPSCDFP: ["Monitoring", "Capacity Building"],
+  SPSS: ["USAID-funded", "Monitoring"],
 };
 
-const items = projects.map((p) => { const r = getProjectByCode(p.code)!; return { ...p, ...meta[p.code]!, slug: r.slug, card: r.card, label: r.label }; });
+const items = projects.map((p) => {
+  const r = getProjectByCode(p.code)!;
+  const img = projectCardPhoto[p.code]!;
+  return { ...p, tags: tagMeta[p.code]!, image: img.src, imageAlt: img.alt, slug: r.slug, card: r.card, label: r.label };
+});
 type Item = (typeof items)[number];
 
 function scrollTo(id: string) {
@@ -48,10 +48,10 @@ function ProjectsHero() {
           </button>
         </div>
         <div className="grid h-[360px] grid-cols-[1.15fr_1fr] grid-rows-[minmax(0,1.1fr)_minmax(0,1fr)] gap-3 sm:h-[440px]">
-           <img src={imgMeeting} alt="Participants at a workshop in Mogadishu" className={tile} width={1024} height={768} />
+           <img src={photo("new-deal-conference").src} alt={photo("new-deal-conference").alt} className={tile} width={1600} height={1067} />
            <img src={somaliaAerial.url} alt="Aerial view of Mogadishu at golden hour" className={`${tile} object-[50%_60%]`} width={1408} height={912} />
-           <img src={imgField} alt="Community members at a market in Kismayo" className={tile} width={1024} height={768} />
-           <img src={imgClass} alt="Teacher training participants in Somalia" className={tile} width={1024} height={768} />
+           <img src={photo("hamar-weyne").src} alt={photo("hamar-weyne").alt} className={tile} width={1600} height={1067} />
+           <img src={photo("garowe-workshop").src} alt={photo("garowe-workshop").alt} className={tile} width={1600} height={1067} />
         </div>
       </div>
     </section>
@@ -64,7 +64,7 @@ function FeaturedProject() {
     <section className="bg-wwd-bg pb-16 lg:pb-20">
       <div className={WRAP}>
         <div className="reveal-on-scroll grid overflow-hidden rounded-[22px] shadow-[0_18px_40px_-20px_rgb(0_60_45/0.35)] lg:grid-cols-[1.1fr_1fr]">
-          <img src={imgCity} alt="Mogadishu cityscape" className="h-[280px] w-full object-cover lg:h-full lg:min-h-[400px]" loading="lazy" width={1408} height={912} />
+          <img src={photo("mogadishu-harbour").src} alt={photo("mogadishu-harbour").alt} className="h-[280px] w-full object-cover lg:h-full lg:min-h-[400px]" loading="lazy" width={1600} height={1067} />
           <div className="bg-wwd-deep p-8 text-hero-white sm:p-12">
             <p className="text-[11.5px] font-bold uppercase tracking-[0.24em] text-hero-white/75">Featured project</p>
             <h2 className="mt-4 text-[clamp(38px,3.6vw,52px)] font-extrabold leading-none tracking-[-0.03em]">{p.code}</h2>
@@ -84,7 +84,7 @@ function ProjectCard({ p, index }: { p: Item; index: number }) {
   return (
     <Link to="/projects/$slug" params={{ slug: p.slug }} id={`project-${p.code.toLowerCase()}`} className="soft-card group flex scroll-mt-28 flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1" style={{ ["--d" as string]: `${index * 60}ms` }}>
       <div className="overflow-hidden">
-        <img src={p.image} alt={p.title} className={`h-[200px] w-full object-cover transition-transform duration-500 ${EASE} group-hover:scale-[1.04]`} loading="lazy" width={1024} height={768} />
+        <img src={p.image} alt={p.imageAlt} className={`h-[200px] w-full object-cover transition-transform duration-500 ${EASE} group-hover:scale-[1.04]`} loading="lazy" width={1600} height={1067} />
       </div>
       <div className="flex flex-1 flex-col p-6">
         <h3 className="text-[20px] font-extrabold tracking-[-0.02em] text-wwd-title">{p.code}</h3>

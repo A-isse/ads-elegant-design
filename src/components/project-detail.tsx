@@ -2,32 +2,40 @@ import { Link } from "@tanstack/react-router";
 import { BadgeCheck, ChevronRight, ClipboardCheck, Landmark, MapPin, Target } from "lucide-react";
 import { WRAP, SectionLabel, ArrowCircle } from "@/components/home/ui";
 import { projectRecords, type ProjectRecord } from "@/lib/project-content";
-import imgMeeting from "@/assets/proj-meeting.jpg";
-import imgCity from "@/assets/proj-city.jpg";
-import imgField from "@/assets/proj-field.jpg";
-import imgClass from "@/assets/proj-classroom.jpg";
-import imgWorkshop from "@/assets/proj-workshop.jpg";
-import imgMinistry from "@/assets/work-ministry.jpg";
-import imgTown from "@/assets/work-town.jpg";
-import somaliaAerial from "@/assets/somalia-aerial-user.jpg.asset.json";
+import { p as photo, type Photo } from "@/lib/project-images";
 
-export const projectImages: Record<string, { src: string; alt: string }> = {
-  SMLP: { src: imgField, alt: "Community members at a market in Kismayo" },
-  SERP: { src: imgMinistry, alt: "Officials and consultants reviewing documents in a ministry office" },
-  MEPS: { src: imgClass, alt: "Teacher training participants in Somalia" },
-  "SMP-II": { src: imgMeeting, alt: "Participants at a workshop in Mogadishu" },
-  SPSCDFP: { src: imgWorkshop, alt: "Participants at a capacity workshop in Somalia" },
-  SPSS: { src: imgCity, alt: "Mogadishu cityscape" },
+/** Each project gets its own card photo, its own overview photo and its own gallery — no image repeats anywhere. */
+export const projectCardPhoto: Record<string, Photo> = {
+  SMLP: photo("beletweyne-market"),
+  SERP: photo("garowe-visit"),
+  MEPS: photo("baidoa-clinic"),
+  "SMP-II": photo("kismayo-storefront"),
+  SPSCDFP: photo("socio-economic"),
+  SPSS: photo("garowe-overview"),
 };
 
-const strip = [
-  { src: somaliaAerial.url, alt: "Aerial view of Mogadishu at golden hour" },
-  { src: imgMeeting, alt: "Participants at a workshop in Mogadishu" },
-  { src: imgTown, alt: "Aerial view of an East African town" },
-];
+const projectOverviewPhoto: Record<string, Photo> = {
+  SMLP: photo("bakaara-market-a"),
+  SERP: photo("berbera-port"),
+  MEPS: photo("mogadishu-preparations"),
+  "SMP-II": photo("kismayo-street"),
+  SPSCDFP: photo("shop-owner"),
+  SPSS: photo("liido-beach"),
+};
+
+const projectGallery: Record<string, Photo[]> = {
+  SMLP: [photo("baidoa-livestock"), photo("mogadishu-market-a"), photo("somalia-fishing")],
+  SERP: [photo("berbera-port-new"), photo("mogadishu-conference"), photo("kismayo-town")],
+  MEPS: [photo("well-handover"), photo("mogadishu-market-b"), photo("baidoa-camels")],
+  "SMP-II": [photo("kismayo-daily-life"), photo("bakaara-market-b"), photo("mogadishu-beach")],
+  SPSCDFP: [photo("mogadishu-conference-b"), photo("shop-owner-b"), photo("beletweyne-market-b")],
+  SPSS: [photo("mogadishu-conference-c"), photo("bakaara-market-c"), photo("berbera-quay")],
+};
 
 export function ProjectDetail({ p }: { p: ProjectRecord }) {
-  const hero = projectImages[p.code]!;
+  const hero = projectCardPhoto[p.code]!;
+  const overview = projectOverviewPhoto[p.code]!;
+  const strip = projectGallery[p.code]!;
   const related = projectRecords.filter((r) => r.slug !== p.slug).slice(0, 3);
   const facts = [
     { icon: MapPin, label: "Location", value: "Somalia" },
@@ -71,7 +79,7 @@ export function ProjectDetail({ p }: { p: ProjectRecord }) {
             <h2 className="mt-3 text-[clamp(30px,3.2vw,44px)] font-extrabold leading-[1.08] tracking-[-0.028em] text-wwd-title">Independent evidence in complex environments.</h2>
             {[...p.intro.slice(1), ...p.overview].map((t) => <p key={t} className="mt-4 text-[15.5px] leading-[1.7] text-wwd-muted">{t}</p>)}
           </div>
-          <img src={hero.src} alt={hero.alt} loading="lazy" className="h-[320px] w-full rounded-[20px] object-cover lg:h-[440px]" width={1400} height={900} />
+          <img src={overview.src} alt={overview.alt} loading="lazy" className="h-[320px] w-full rounded-[20px] object-cover lg:h-[440px]" width={1600} height={1067} />
         </div>
       </section>
 
@@ -122,7 +130,7 @@ export function ProjectDetail({ p }: { p: ProjectRecord }) {
           <h2 className="mt-3 text-[clamp(28px,3vw,40px)] font-extrabold tracking-[-0.028em] text-wwd-title">You might also be interested in</h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((r) => {
-              const img = projectImages[r.code]!;
+              const img = projectCardPhoto[r.code]!;
               return (
                 <Link key={r.slug} to="/projects/$slug" params={{ slug: r.slug }} className="soft-card group flex flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1">
                   <div className="overflow-hidden"><img src={img.src} alt={img.alt} loading="lazy" className="h-[190px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" /></div>
