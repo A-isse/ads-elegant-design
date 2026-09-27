@@ -79,7 +79,7 @@ export function ProjectDetail({ p }: { p: ProjectRecord }) {
             <h2 className="mt-3 text-[clamp(30px,3.2vw,44px)] font-extrabold leading-[1.08] tracking-[-0.028em] text-wwd-title">Independent evidence in complex environments.</h2>
             {[...p.intro.slice(1), ...p.overview].map((t) => <p key={t} className="mt-4 text-[15.5px] leading-[1.7] text-wwd-muted">{t}</p>)}
           </div>
-          <img src={hero.src} alt={hero.alt} loading="lazy" className="h-[320px] w-full rounded-[20px] object-cover lg:h-[440px]" width={1400} height={900} />
+          <img src={overview.src} alt={overview.alt} loading="lazy" className="h-[320px] w-full rounded-[20px] object-cover lg:h-[440px]" width={1600} height={1067} />
         </div>
       </section>
 
@@ -130,7 +130,7 @@ export function ProjectDetail({ p }: { p: ProjectRecord }) {
           <h2 className="mt-3 text-[clamp(28px,3vw,40px)] font-extrabold tracking-[-0.028em] text-wwd-title">You might also be interested in</h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((r) => {
-              const img = projectImages[r.code]!;
+              const img = projectCardPhoto[r.code]!;
               return (
                 <Link key={r.slug} to="/projects/$slug" params={{ slug: r.slug }} className="soft-card group flex flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1">
                   <div className="overflow-hidden"><img src={img.src} alt={img.alt} loading="lazy" className="h-[190px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" /></div>
