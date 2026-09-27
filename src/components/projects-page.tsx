@@ -64,7 +64,7 @@ function FeaturedProject() {
     <section className="bg-wwd-bg pb-16 lg:pb-20">
       <div className={WRAP}>
         <div className="reveal-on-scroll grid overflow-hidden rounded-[22px] shadow-[0_18px_40px_-20px_rgb(0_60_45/0.35)] lg:grid-cols-[1.1fr_1fr]">
-          <img src={imgCity} alt="Mogadishu cityscape" className="h-[280px] w-full object-cover lg:h-full lg:min-h-[400px]" loading="lazy" width={1408} height={912} />
+          <img src={photo("mogadishu-harbour").src} alt={photo("mogadishu-harbour").alt} className="h-[280px] w-full object-cover lg:h-full lg:min-h-[400px]" loading="lazy" width={1600} height={1067} />
           <div className="bg-wwd-deep p-8 text-hero-white sm:p-12">
             <p className="text-[11.5px] font-bold uppercase tracking-[0.24em] text-hero-white/75">Featured project</p>
             <h2 className="mt-4 text-[clamp(38px,3.6vw,52px)] font-extrabold leading-none tracking-[-0.03em]">{p.code}</h2>
@@ -84,7 +84,7 @@ function ProjectCard({ p, index }: { p: Item; index: number }) {
   return (
     <Link to="/projects/$slug" params={{ slug: p.slug }} id={`project-${p.code.toLowerCase()}`} className="soft-card group flex scroll-mt-28 flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1" style={{ ["--d" as string]: `${index * 60}ms` }}>
       <div className="overflow-hidden">
-        <img src={p.image} alt={p.title} className={`h-[200px] w-full object-cover transition-transform duration-500 ${EASE} group-hover:scale-[1.04]`} loading="lazy" width={1024} height={768} />
+        <img src={p.image} alt={p.imageAlt} className={`h-[200px] w-full object-cover transition-transform duration-500 ${EASE} group-hover:scale-[1.04]`} loading="lazy" width={1600} height={1067} />
       </div>
       <div className="flex flex-1 flex-col p-6">
         <h3 className="text-[20px] font-extrabold tracking-[-0.02em] text-wwd-title">{p.code}</h3>
