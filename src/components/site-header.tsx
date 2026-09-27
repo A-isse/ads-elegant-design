@@ -76,7 +76,7 @@ export function SiteHeader() {
     >
       <div className="container-site flex h-[72px] items-center justify-between lg:h-[84px]">
         <Link to="/" aria-label="ADS home" className={`transition-colors duration-[250ms] ${tone}`}>
-          <Wordmark className="text-[1.9rem] lg:text-[2.1rem]" />
+          <Wordmark className="size-[62px] lg:size-[74px]" />
         </Link>
 
         <div className="hidden items-center gap-9 lg:flex">

@@ -7,7 +7,7 @@ import { navLinks as links } from "@/components/site-header";
 export function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <Link to="/" className="group flex items-center gap-3" aria-label="ADS home">
-      <span className="grid size-10 shrink-0 place-items-center rounded-[0.8rem] bg-primary text-sm font-extrabold text-primary-foreground shadow-brand transition-transform duration-300 group-hover:-rotate-3">ADS</span>
+      <Wordmark className="size-10 transition-transform duration-300 group-hover:-rotate-3" />
       {!compact && <span className="hidden font-bold leading-tight sm:block"><strong className="block text-[0.78rem] font-extrabold text-foreground">Alliance for</strong><span className="block text-[0.7rem] text-muted-foreground">Development Solutions</span></span>}
     </Link>
   );
@@ -23,7 +23,7 @@ export function SiteFooter() {
       <div className="relative mx-auto w-[calc(100%-40px)] max-w-[1320px] pb-8 pt-14 sm:w-[calc(100%-80px)]">
         <div className="grid gap-10 border-b border-hero-white/15 pb-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1.2fr]">
           <div>
-            <Link to="/" aria-label="ADS home"><Wordmark className="text-[2.2rem]" /></Link>
+            <Link to="/" aria-label="ADS home" className="inline-block"><Wordmark className="size-[80px]" /></Link>
             <p className="mt-4 max-w-[300px] text-[14px] leading-[1.65] text-hero-white/75">Turning evidence into decisions for a more resilient and inclusive Somalia and East Africa.</p>
           </div>
           <div><p className={col}>Quick Links</p><div className="mt-4 grid gap-2.5">{links.map(([to, label]) => <Link className={lk} key={to} to={to}>{label}</Link>)}</div></div>

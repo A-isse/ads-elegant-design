@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, PageTransition } from "@/components/site-shell";
 
 export const Route = createFileRoute("/privacy")({ head: () => ({ meta: [
-  { title: "Privacy Policy — ADS" }, { name: "description", content: "How Alliance for Development Solutions handles personal information submitted through its website." }, { property: "og:title", content: "Privacy Policy — ADS" }, { property: "og:description", content: "How ADS handles personal information submitted through this website." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+  { title: "Privacy Policy — ADSSOMALIA" }, { name: "description", content: "How Alliance for Development Solutions handles personal information submitted through its website." }, { property: "og:title", content: "Privacy Policy — ADSSOMALIA" }, { property: "og:description", content: "How ADS handles personal information submitted through this website." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
 ] }), component: PrivacyPage });
 
 const sections = [

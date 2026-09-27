@@ -1,3 +1,5 @@
+import logoAsset from "@/assets/ads-logo.png.asset.json";
+
 export function LeafMark({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true" className={className} fill="currentColor">
@@ -9,9 +11,8 @@ export function LeafMark({ className = "" }: { className?: string }) {
 
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <span className={`flex items-center gap-1.5 ${className}`}>
-      <LeafMark className="size-[1.05em]" />
-      <span className="font-extrabold leading-none tracking-[-0.05em]">ADS</span>
+    <span className={`grid shrink-0 place-items-center rounded-full bg-wwd-card ${className}`}>
+      <img src={logoAsset.url} alt="Alliance for Development Solutions" className="h-full w-full object-contain" width={500} height={500} />
     </span>
   );
 }

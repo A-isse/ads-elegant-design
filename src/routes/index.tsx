@@ -9,9 +9,9 @@ import { FinalCtaSection } from "@/components/home/final-cta";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
-    { title: "ADS — Evidence that moves organizations forward" },
+    { title: "ADSSOMALIA — Evidence that moves organizations forward" },
     { name: "description", content: "Independent monitoring, research, evaluation, and advisory services across Somalia and the Horn of Africa." },
-    { property: "og:title", content: "ADS — Evidence that moves organizations forward" },
+    { property: "og:title", content: "ADSSOMALIA — Evidence that moves organizations forward" },
     { property: "og:description", content: "Independent monitoring, research, evaluation, and advisory services across Somalia and the Horn of Africa." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
   ]}), component: HomePage,

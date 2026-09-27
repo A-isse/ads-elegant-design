@@ -11,9 +11,9 @@ export const Route = createFileRoute("/projects/$slug")({
     return { project };
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "Project not found — ADS" }, { name: "robots", content: "noindex" }] };
+    if (!loaderData) return { meta: [{ title: "Project not found — ADSSOMALIA" }, { name: "robots", content: "noindex" }] };
     const p = loaderData.project;
-    const title = `${p.title} (${p.code}) — ADS`;
+    const title = `${p.title} (${p.code}) — ADSSOMALIA`;
     return {
       meta: [
         { title },

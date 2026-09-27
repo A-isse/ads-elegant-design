@@ -10,3 +10,5 @@
 <!-- LOVABLE:END -->
 
 Store supplied and downloaded site photography through Lovable Assets pointers, while native generated images may remain imported project assets, so media provenance and delivery stay manageable.
+
+Use the supplied ADS logo through a Lovable Assets pointer in shared branding and a separate small public favicon file, so the site's visible identity stays consistent without storing the full uploaded binary in the repo.
