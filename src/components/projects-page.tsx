@@ -4,28 +4,28 @@ import { Link } from "@tanstack/react-router";
 import { getProjectByCode } from "@/lib/project-content";
 import { WRAP, EASE, SectionLabel, PillButton, ArrowCircle } from "@/components/home/ui";
 import { projects } from "@/lib/site-data";
-import imgMeeting from "@/assets/proj-meeting.jpg";
-import imgCity from "@/assets/proj-city.jpg";
-import imgField from "@/assets/proj-field.jpg";
-import imgClass from "@/assets/proj-classroom.jpg";
-import imgWorkshop from "@/assets/proj-workshop.jpg";
-import imgMinistry from "@/assets/work-ministry.jpg";
 import ctaImg from "@/assets/cta-partnership.jpg";
 import somaliaAerial from "@/assets/somalia-aerial-user.jpg.asset.json";
+import { p as photo } from "@/lib/project-images";
+import { projectCardPhoto } from "@/components/project-detail";
 
 const filters = ["All", "USAID-funded", "World Bank", "Monitoring", "Capacity Building"] as const;
 type Filter = (typeof filters)[number];
 
-const meta: Record<string, { image: string; tags: Filter[] }> = {
-  SMLP: { image: imgField, tags: ["USAID-funded", "Monitoring"] },
-  SERP: { image: imgMinistry, tags: ["World Bank", "Monitoring"] },
-  MEPS: { image: imgClass, tags: ["USAID-funded", "Monitoring"] },
-  "SMP-II": { image: imgMeeting, tags: ["USAID-funded", "Monitoring"] },
-  SPSCDFP: { image: imgWorkshop, tags: ["Monitoring", "Capacity Building"] },
-  SPSS: { image: imgCity, tags: ["USAID-funded", "Monitoring"] },
+const tagMeta: Record<string, Filter[]> = {
+  SMLP: ["USAID-funded", "Monitoring"],
+  SERP: ["World Bank", "Monitoring"],
+  MEPS: ["USAID-funded", "Monitoring"],
+  "SMP-II": ["USAID-funded", "Monitoring"],
+  SPSCDFP: ["Monitoring", "Capacity Building"],
+  SPSS: ["USAID-funded", "Monitoring"],
 };
 
-const items = projects.map((p) => { const r = getProjectByCode(p.code)!; return { ...p, ...meta[p.code]!, slug: r.slug, card: r.card, label: r.label }; });
+const items = projects.map((p) => {
+  const r = getProjectByCode(p.code)!;
+  const img = projectCardPhoto[p.code]!;
+  return { ...p, tags: tagMeta[p.code]!, image: img.src, imageAlt: img.alt, slug: r.slug, card: r.card, label: r.label };
+});
 type Item = (typeof items)[number];
 
 function scrollTo(id: string) {
