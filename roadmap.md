@@ -7,3 +7,5 @@
 - [x] Replace About country images with the supplied Somalia and Kenya photos and a licensed Ethiopian landscape.
 - [x] Confirm the Projects opening mosaic uses real documentary photographs and the supplied Mogadishu aerial.
 - [x] Verify the three updated sections on desktop and mobile.
+- [x] Replace shared header/footer logo and favicon with supplied ADS logo.
+- [x] Update page and sharing titles to ADSSOMALIA.
