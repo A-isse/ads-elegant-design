@@ -1,5 +1,7 @@
 import { ArrowRight, BarChart3, Handshake, MapPin, Target } from "lucide-react";
 import { useMemo, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { getProjectByCode } from "@/lib/project-content";
 import { WRAP, EASE, SectionLabel, PillButton, ArrowCircle } from "@/components/home/ui";
 import { projects } from "@/lib/site-data";
 import imgMeeting from "@/assets/proj-meeting.jpg";
@@ -23,7 +25,7 @@ const meta: Record<string, { image: string; tags: Filter[] }> = {
   SPSS: { image: imgCity, tags: ["USAID-funded", "Monitoring"] },
 };
 
-const items = projects.map((p) => ({ ...p, ...meta[p.code]! }));
+const items = projects.map((p) => { const r = getProjectByCode(p.code)!; return { ...p, ...meta[p.code]!, slug: r.slug, card: r.card, label: r.label }; });
 type Item = (typeof items)[number];
 
 function scrollTo(id: string) {
@@ -67,10 +69,10 @@ function FeaturedProject() {
             <p className="text-[11.5px] font-bold uppercase tracking-[0.24em] text-hero-white/75">Featured project</p>
             <h2 className="mt-4 text-[clamp(38px,3.6vw,52px)] font-extrabold leading-none tracking-[-0.03em]">{p.code}</h2>
             <p className="mt-3 text-[20px] font-semibold leading-[1.3]">{p.title}</p>
-            <p className="mt-5 max-w-[460px] text-[16px] leading-[1.65] text-hero-white/80">{p.focus} {p.funder}.</p>
-            <button type="button" onClick={() => scrollTo("project-smlp")} className="group mt-7 inline-flex h-12 items-center gap-2.5 rounded-full border border-hero-white/70 px-6 text-[14.5px] font-bold transition-colors hover:bg-hero-white hover:text-wwd-deep">
+            <p className="mt-5 max-w-[460px] text-[16px] leading-[1.65] text-hero-white/80">{p.card}</p>
+            <Link to="/projects/$slug" params={{ slug: p.slug }} className="group mt-7 inline-flex h-12 items-center gap-2.5 rounded-full border border-hero-white/70 px-6 text-[14.5px] font-bold transition-colors hover:bg-hero-white hover:text-wwd-deep">
               Learn more <ArrowRight className={`size-4 transition-transform ${EASE} group-hover:translate-x-1`} />
-            </button>
+            </Link>
           </div>
         </div>
       </div>
@@ -80,20 +82,20 @@ function FeaturedProject() {
 
 function ProjectCard({ p, index }: { p: Item; index: number }) {
   return (
-    <article id={`project-${p.code.toLowerCase()}`} className="soft-card group flex scroll-mt-28 flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1" style={{ ["--d" as string]: `${index * 60}ms` }}>
+    <Link to="/projects/$slug" params={{ slug: p.slug }} id={`project-${p.code.toLowerCase()}`} className="soft-card group flex scroll-mt-28 flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1" style={{ ["--d" as string]: `${index * 60}ms` }}>
       <div className="overflow-hidden">
         <img src={p.image} alt={p.title} className={`h-[200px] w-full object-cover transition-transform duration-500 ${EASE} group-hover:scale-[1.04]`} loading="lazy" width={1024} height={768} />
       </div>
       <div className="flex flex-1 flex-col p-6">
         <h3 className="text-[20px] font-extrabold tracking-[-0.02em] text-wwd-title">{p.code}</h3>
         <p className="mt-1 text-[15px] font-semibold leading-[1.35] text-wwd-title">{p.title}</p>
-        <p className="mt-2.5 text-[14.5px] leading-[1.6] text-wwd-muted">{p.focus}</p>
+        <p className="mt-2.5 text-[14.5px] leading-[1.6] text-wwd-muted">{p.card}</p>
         <div className="mt-auto flex items-center justify-between pt-5">
-          <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-wwd-deep"><MapPin className="size-3.5" />Somalia · {p.funder}</span>
+          <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-wwd-deep"><MapPin className="size-3.5" />{p.label}</span>
           <ArrowCircle />
         </div>
       </div>
-    </article>
+    </Link>
   );
 }
 
