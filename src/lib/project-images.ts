@@ -1,6 +1,4 @@
 // Distinct documentary photographs for the Projects pages. Each image is used once.
-export type Photo = { src: string; alt: string };
-
 import newDealConference from "@/assets/proj/new-deal-conference.jpg.asset.json";
 import hamarWeyne from "@/assets/proj/hamar-weyne.jpg.asset.json";
 import garoweWorkshop from "@/assets/proj/garowe-workshop.jpg.asset.json";
@@ -35,6 +33,8 @@ import beletweyneMarketB from "@/assets/proj/beletweyne-market-b.jpg.asset.json"
 import mogadishuConferenceC from "@/assets/proj/mogadishu-conference-c.jpg.asset.json";
 import bakaaraMarketC from "@/assets/proj/bakaara-market-c.jpg.asset.json";
 import berberaQuay from "@/assets/proj/berbera-quay.jpg.asset.json";
+
+export type Photo = { src: string; alt: string };
 
 export const photos: Record<string, Photo> = {
   "new-deal-conference": { src: newDealConference.url, alt: "A development partners conference on Somalia" },
