@@ -6,7 +6,7 @@ import { p as photo, type Photo } from "@/lib/project-images";
 
 /** Each project gets its own card photo, its own overview photo and its own gallery — no image repeats anywhere. */
 export const projectCardPhoto: Record<string, Photo> = {
-  SMLP: photo("bakaara-market-a"),
+  SMLP: photo("beletweyne-market"),
   SERP: photo("garowe-visit"),
   MEPS: photo("baidoa-clinic"),
   "SMP-II": photo("kismayo-storefront"),
@@ -15,7 +15,7 @@ export const projectCardPhoto: Record<string, Photo> = {
 };
 
 const projectOverviewPhoto: Record<string, Photo> = {
-  SMLP: photo("beletweyne-market"),
+  SMLP: photo("bakaara-market-a"),
   SERP: photo("berbera-port"),
   MEPS: photo("mogadishu-preparations"),
   "SMP-II": photo("kismayo-street"),
