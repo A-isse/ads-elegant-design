@@ -2,6 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ContactPageContent } from "@/components/contact-page";
 
 export const Route = createFileRoute("/contact")({
+  validateSearch: (s: Record<string, unknown>): { type?: string; project?: string } => ({
+    type: typeof s.type === "string" ? s.type.slice(0, 60) : undefined,
+    project: typeof s.project === "string" ? s.project.slice(0, 120) : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Contact — ADSSOMALIA" },

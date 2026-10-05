@@ -6,6 +6,7 @@ import { HomeHero } from "@/components/home-hero";
 import { SelectedWorkSection } from "@/components/home/selected-work";
 import { InsightsSection } from "@/components/home/insights";
 import { FinalCtaSection } from "@/components/home/final-cta";
+import { TrustBar, ToolingSection } from "@/components/home/trust-bar";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -27,9 +28,10 @@ function HomePage() {
   }, []);
   return <main className="page-enter overflow-hidden">
     <HomeHero />
+    <TrustBar />
     <WhatWeDoSection />
     <OurApproachSection />
-
+    <ToolingSection />
     <SelectedWorkSection />
     <InsightsSection />
     <FinalCtaSection />
