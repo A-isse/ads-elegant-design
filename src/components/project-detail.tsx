@@ -124,6 +124,22 @@ export function ProjectDetail({ p }: { p: ProjectRecord }) {
         </div>
       </section>
 
+      <section className="bg-wwd-bg pb-14 lg:pb-20">
+        <div className={WRAP}>
+          <div data-header-theme="dark" className="reveal-on-scroll relative overflow-hidden rounded-[22px] bg-wwd-deep p-8 text-hero-white sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
+            <svg aria-hidden className="pointer-events-none absolute -bottom-20 -right-10 size-[300px] text-hero-white/[0.06]" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
+            <div className="relative max-w-[620px]">
+              <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-wwd-pastel-card">Planning something similar?</p>
+              <h2 className="mt-3 text-[clamp(26px,2.8vw,38px)] font-extrabold leading-[1.1] tracking-[-0.028em]">Discuss a similar monitoring assignment.</h2>
+              <p className="mt-3 text-[15.5px] leading-[1.65] text-hero-white/78">Tell us about your programme and we’ll explore how ADS can bring the same independent field evidence to your work.</p>
+            </div>
+            <Link to="/contact" search={{ type: "Monitoring & verification", project: `${p.title} (${p.code})` }} className="group relative mt-7 inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-hero-white px-7 text-[15px] font-semibold text-wwd-deep transition-transform duration-200 hover:-translate-y-0.5 lg:mt-0">
+              Start the conversation <ChevronRight className="size-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section className="bg-wwd-bg pb-20 lg:pb-24">
         <div className={WRAP}>
           <SectionLabel>Related projects</SectionLabel>

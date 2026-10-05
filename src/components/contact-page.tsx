@@ -1,5 +1,6 @@
-import { ArrowRight, ChevronDown, Globe2, Mail, MapPin, Plus } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, Copy, Globe2, Mail, MapPin, Plus } from "lucide-react";
 import { useState } from "react";
+import { useSearch } from "@tanstack/react-router";
 import { WRAP, SectionLabel } from "@/components/home/ui";
 import heroImg from "@/assets/ads-contact-consultancy.jpg";
 import coastImg from "@/assets/mogadishu-coast.jpg";
@@ -49,48 +50,83 @@ function InfoRow({ icon: Icon, title, children }: { icon: typeof Mail; title: st
   );
 }
 
+const TYPES = ["Monitoring & verification", "Research & evaluation", "Advisory", "Partnership", "Other"];
+
 function ContactForm() {
-  const [sent, setSent] = useState(false);
+  const search = useSearch({ from: "/contact" });
+  const initialType = search.type && TYPES.includes(search.type) ? search.type : "";
+  const initialMsg = search.project ? `I'd like to discuss an assignment similar to ${search.project}.\n\n` : "";
+  const [sent, setSent] = useState<null | { subject: string; body: string; ref: string }>(null);
+  const [error, setError] = useState("");
+  const [copied, setCopied] = useState(false);
+
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const d = new FormData(event.currentTarget);
-    const g = (k: string) => String(d.get(k) ?? "");
-    const subject = encodeURIComponent(`${g("type") || "Enquiry"} — ${g("organization") || g("name")}`);
-    const body = encodeURIComponent(
-      `Name: ${g("name")}\nOrganization: ${g("organization")}\nEmail: ${g("email")}\nPhone: ${g("phone")}\nInquiry type: ${g("type")}\n\n${g("message")}`,
-    );
-    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-    setSent(true);
+    const g = (k: string) => String(d.get(k) ?? "").trim();
+    if (g("name").length > 100 || g("message").length > 2000 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g("email"))) {
+      setError("Please check your name, a valid email address, and a message under 2,000 characters.");
+      return;
+    }
+    setError("");
+    const ref = `ADS-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+    const subject = `${g("type") || "Enquiry"} — ${g("organization") || g("name")} [${ref}]`;
+    const body = `Name: ${g("name")}\nOrganization: ${g("organization")}\nEmail: ${g("email")}\nPhone: ${g("phone")}\nInquiry type: ${g("type")}\n\n${g("message")}`;
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSent({ subject, body, ref });
   }
+
+  async function copy() {
+    if (!sent) return;
+    await navigator.clipboard.writeText(`To: ${EMAIL}\nSubject: ${sent.subject}\n\n${sent.body}`);
+    setCopied(true);
+  }
+
+  if (sent) {
+    return (
+      <div className="rounded-[20px] border border-wwd-deep/10 bg-wwd-card p-8 shadow-[0_18px_50px_-30px_rgb(0_60_40/0.25)] sm:p-10" role="status">
+        <span className="grid size-14 place-items-center rounded-full bg-wwd-pastel-section text-wwd-deep"><CheckCircle2 className="size-7" strokeWidth={1.8} /></span>
+        <h2 className="mt-6 text-[24px] font-bold tracking-[-0.02em] text-wwd-title">Your message is ready.</h2>
+        <p className="mt-3 text-[15px] leading-[1.65] text-wwd-title/75">We opened your email app with everything filled in — press send to reach <span className="font-semibold text-wwd-deep">{EMAIL}</span>.</p>
+        <p className="mt-5 inline-flex rounded-full bg-wwd-pastel-section px-4 py-1.5 text-[13px] font-semibold text-wwd-deep">Reference {sent.ref}</p>
+        <p className="mt-6 text-[14px] leading-[1.6] text-wwd-muted">No email app opened? Copy your message and paste it into any email service.</p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <button type="button" onClick={copy} className="inline-flex h-11 items-center gap-2 rounded-full bg-wwd-deep px-6 text-[14.5px] font-semibold text-hero-white transition-colors hover:bg-wwd-green-dark">
+            <Copy className="size-4" /> {copied ? "Copied" : "Copy message"}
+          </button>
+          <button type="button" onClick={() => { setSent(null); setCopied(false); }} className="inline-flex h-11 items-center rounded-full border border-wwd-deep/20 px-6 text-[14.5px] font-semibold text-wwd-deep transition-colors hover:bg-wwd-pastel-section">
+            Write another
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <form onSubmit={submit} className="rounded-[20px] border border-wwd-deep/10 bg-wwd-card p-6 shadow-[0_18px_50px_-30px_rgb(0_60_40/0.25)] sm:p-8">
       <h2 className="text-[21px] font-bold tracking-[-0.02em] text-wwd-title">Send us a message</h2>
+      {search.project && <p className="mt-3 rounded-[12px] bg-wwd-pastel-section px-4 py-2.5 text-[13.5px] font-medium text-wwd-deep">Regarding: {search.project}</p>}
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
-        <label className={label}>Full name *<input required name="name" autoComplete="name" className={field} placeholder="Your full name" /></label>
-        <label className={label}>Organization<input name="organization" autoComplete="organization" className={field} placeholder="Your organization" /></label>
-        <label className={label}>Email address *<input required type="email" name="email" autoComplete="email" className={field} placeholder="your@email.com" /></label>
-        <label className={label}>Phone number<input type="tel" name="phone" autoComplete="tel" className={field} placeholder="Optional" /></label>
+        <label className={label}>Full name *<input required maxLength={100} name="name" autoComplete="name" className={field} placeholder="Your full name" /></label>
+        <label className={label}>Organization<input maxLength={120} name="organization" autoComplete="organization" className={field} placeholder="Your organization" /></label>
+        <label className={label}>Email address *<input required maxLength={255} type="email" name="email" autoComplete="email" className={field} placeholder="your@email.com" /></label>
+        <label className={label}>Phone number<input maxLength={30} type="tel" name="phone" autoComplete="tel" className={field} placeholder="Optional" /></label>
         <label className={`${label} sm:col-span-2`}>Inquiry type
           <span className="relative">
-            <select name="type" defaultValue="" className={`${field} appearance-none pr-10`}>
+            <select name="type" defaultValue={initialType} className={`${field} appearance-none pr-10`}>
               <option value="" disabled>Select an option</option>
-              <option>Monitoring & verification</option>
-              <option>Research & evaluation</option>
-              <option>Advisory</option>
-              <option>Partnership</option>
-              <option>Other</option>
+              {TYPES.map((t) => <option key={t}>{t}</option>)}
             </select>
             <ChevronDown className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-wwd-muted" />
           </span>
         </label>
-        <label className={`${label} sm:col-span-2`}>Message *<textarea required name="message" rows={4} className={`${field} h-auto py-3 leading-[1.6]`} placeholder="Tell us about your inquiry..." /></label>
+        <label className={`${label} sm:col-span-2`}>Message *<textarea required maxLength={2000} name="message" rows={4} defaultValue={initialMsg} className={`${field} h-auto py-3 leading-[1.6]`} placeholder="Tell us about your inquiry..." /></label>
       </div>
+      {error && <p className="mt-4 text-[13.5px] font-medium text-destructive" role="alert">{error}</p>}
       <button type="submit" className="group mt-6 inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-wwd-deep text-[15px] font-semibold text-hero-white transition-colors duration-200 hover:bg-wwd-green-dark">
         Send message <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
       </button>
-      <p className="mt-3 text-center text-[12.5px] leading-[1.5] text-wwd-muted" role="status">
-        {sent ? `Your message is ready in your email app — press send to reach ${EMAIL}.` : "Sending opens your email app with your message filled in."}
-      </p>
+      <p className="mt-3 text-center text-[12.5px] leading-[1.5] text-wwd-muted">Sending opens your email app with your message filled in.</p>
     </form>
   );
 }

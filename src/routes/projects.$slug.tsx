@@ -26,7 +26,7 @@ export const Route = createFileRoute("/projects/$slug")({
     };
   },
   component: ProjectPage,
-  errorComponent: ({ error }) => <Fallback title="Something went wrong" text={error.message} />,
+  errorComponent: ({ error }) => <Fallback title="Something went wrong" text={error instanceof Error ? error.message : "Unexpected error"} />,
   notFoundComponent: () => <Fallback title="Project not found" text="This project page doesn't exist or has moved." />,
 });
 
