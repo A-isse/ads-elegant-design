@@ -1,80 +1,54 @@
 import { Link } from "@tanstack/react-router";
-import { ClipboardCheck, Search, BriefcaseBusiness, ShieldCheck, Users, Leaf, Globe } from "lucide-react";
+import { ArrowRight, BarChart3, Users } from "lucide-react";
 import monitoringImg from "@/assets/svc-monitoring.jpg";
-import researchImg from "@/assets/svc-research.jpg";
-import advisoryImg from "@/assets/svc-advisory.jpg";
-import { WRAP, EASE, SectionLabel, SectionTitle, PillButton, ArrowCircle, LeafDecor } from "@/components/home/ui";
+import { WRAP, EASE, SectionLabel, PillButton } from "@/components/home/ui";
 
-const cards = [
-  { title: "Third-Party Monitoring", text: "Independent verification that makes delivery accountable.", image: monitoringImg, position: "35% 30%", icon: ClipboardCheck, alt: "ADS field monitor reviewing data on a tablet above a green valley" },
-  { title: "Research & Evaluation", text: "Rigorous evidence for clearer decisions.", image: researchImg, position: "50% 40%", icon: Search, alt: "Enumerator completing a household survey with community members" },
-  { title: "Business & Advisory", text: "Practical solutions that turn findings into action.", image: advisoryImg, position: "65% 30%", icon: BriefcaseBusiness, alt: "Community leader in an advisory conversation with an ADS consultant" },
-];
-
-const stats = [["500+", "Projects delivered"], ["13+", "Years of experience"], ["3", "Countries"]];
-
-const values = [
-  { icon: ShieldCheck, title: "Independent evidence", text: "Trusted, impartial and people-focused." },
-  { icon: Users, title: "People centred", text: "Solutions shaped with communities." },
-  { icon: Leaf, title: "Real-world impact", text: "From insight to meaningful change." },
-  { icon: Globe, title: "Inclusive futures", text: "Fairer, more resilient societies." },
+const supportingServices = [
+  {
+    title: "Research & Evaluation",
+    description: "Rigorous research, surveys and evaluations that turn complex field data into clear findings and practical recommendations.",
+    icon: BarChart3,
+    dark: true,
+  },
+  {
+    title: "Business & Advisory",
+    description: "Practical advice, organizational assessments and roadmaps that strengthen institutions and turn findings into action.",
+    icon: Users,
+    dark: false,
+  },
 ];
 
 export function WhatWeDoSection() {
   return (
-    <section className="bg-wwd-bg py-16 lg:py-20" aria-labelledby="what-we-do-title">
-      <div className={`${WRAP} grid gap-5 lg:grid-cols-[1fr_280px] xl:grid-cols-[1fr_300px]`}>
-        <div className="min-w-0">
-          <div className="reveal-on-scroll flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-[560px]">
-              <SectionLabel>What we do</SectionLabel>
-              <SectionTitle id="what-we-do-title">Clarity in complex<br />environments.</SectionTitle>
-              <p className="mt-4 text-[17px] leading-[1.65] text-wwd-muted">Independent monitoring, research and advisory services that help institutions and communities navigate complex challenges.</p>
+    <section className="bg-wwd-bg py-14 sm:py-16 lg:py-20" aria-labelledby="what-we-do-title" data-header-theme="light">
+      <div className={WRAP}>
+        <header className="reveal-on-scroll mx-auto max-w-[880px] text-center">
+          <SectionLabel>What we do</SectionLabel>
+          <h2 id="what-we-do-title" className="mt-3 text-[32px] font-bold leading-[1.15] tracking-normal text-wwd-title sm:text-[40px] lg:text-[44px]">Clarity in complex environments.</h2>
+        </header>
+
+        <div className="mt-8 grid gap-5 lg:mt-10 lg:grid-cols-[1.4fr_1fr]">
+          <article className="reveal-on-scroll group relative isolate flex min-h-[480px] flex-col justify-end overflow-hidden rounded-[14px] bg-wwd-deep sm:min-h-[540px] lg:min-h-[580px]" data-header-theme="dark">
+            <img src={monitoringImg} alt="A participant taking notes during a workshop in Somalia" loading="lazy" width={1151} height={768} className={`absolute inset-0 -z-20 h-full w-full object-cover object-[38%_center] transition-transform duration-700 ${EASE} group-hover:scale-[1.025]`} />
+            <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-wwd-deep via-wwd-deep/55 to-transparent" />
+            <div className="p-7 sm:p-9 lg:p-10">
+              <h3 className="text-[26px] font-bold leading-[1.2] tracking-normal text-hero-white sm:text-[30px]">Third-Party Monitoring</h3>
+              <p className="mt-3 max-w-[510px] text-[15px] leading-[1.7] text-hero-white/85 sm:text-[16px]">Independent field verification that makes delivery accountable. We assess implementation, beneficiary reach and results to support better decisions in complex environments.</p>
+              <PillButton to="/projects" variant="inverse" className="mt-6">Explore our work</PillButton>
             </div>
-            <PillButton to="/projects" variant="soft">Explore our work</PillButton>
-          </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-            {cards.map((c, i) => (
-              <Link key={c.title} to="/projects" className="reveal-on-scroll soft-card soft-card-hover group overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wwd-green" style={{ ["--d" as string]: `${i * 70}ms` }}>
-                <div className="aspect-[4/3] overflow-hidden">
-                  <img src={c.image} alt={c.alt} loading="lazy" width={1024} height={1024} style={{ objectPosition: c.position }} className={`h-full w-full object-cover transition-transform duration-500 ${EASE} group-hover:scale-[1.015]`} />
-                </div>
-                <div className="flex items-center gap-3 p-4">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-wwd-deep text-hero-white"><c.icon className="size-[18px]" /></span>
-                  <span className="min-w-0 flex-1">
-                    <h3 className="text-[15.5px] font-bold tracking-[-0.01em] text-wwd-title">{c.title}</h3>
-                    <p className="mt-0.5 text-[13px] font-medium leading-[1.4] text-wwd-muted">{c.text}</p>
-                  </span>
-                  <ArrowCircle />
-                </div>
+          </article>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-2">
+            {supportingServices.map(({ title, description, icon: Icon, dark }) => (
+              <Link key={title} to="/projects" aria-label={`Explore ${title} projects`} data-header-theme={dark ? "dark" : "light"} className={`reveal-on-scroll group flex min-w-0 flex-col rounded-[14px] p-7 transition-transform duration-300 ease-premium hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wwd-green sm:p-8 lg:p-9 ${dark ? "bg-wwd-deep text-hero-white" : "bg-wwd-pastel-card text-wwd-title"}`}>
+                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-hero-white text-wwd-deep" aria-hidden><Icon className="size-6" strokeWidth={2} /></span>
+                <h3 className="mt-5 text-[23px] font-bold leading-[1.25] tracking-normal sm:text-[25px]">{title}</h3>
+                <p className={`mt-3 text-[15px] leading-[1.7] ${dark ? "text-hero-white/80" : "text-wwd-deep/85"}`}>{description}</p>
+                <span className="mt-6 inline-flex items-center gap-2 text-[14px] font-semibold lg:mt-auto lg:pt-5">Learn more <ArrowRight aria-hidden className={`size-4 transition-transform duration-200 ${EASE} group-hover:translate-x-1`} /></span>
               </Link>
             ))}
           </div>
         </div>
-
-        <aside className="pastel-feature-card reveal-on-scroll rounded-[18px] p-7" style={{ ["--d" as string]: "120ms" }}>
-          <LeafDecor className="-right-10 -top-4 h-72 w-48 text-wwd-deep" />
-          <Leaf className="relative size-8 text-wwd-deep" strokeWidth={2} aria-hidden />
-          <p className="relative mt-5 text-[24px] font-extrabold leading-[1.2] tracking-[-0.02em] text-wwd-title">Better Evidence for a More Inclusive Tomorrow.</p>
-          <span className="relative mt-6 block h-px w-10 bg-wwd-deep/45" aria-hidden />
-          <dl className="mt-3 grid gap-0 sm:grid-cols-3 lg:grid-cols-1">
-            {stats.map(([v, l]) => (
-              <div key={l} className="relative flex items-center gap-4 border-b border-wwd-deep/15 py-4 last:border-0">
-                <dt className="w-[92px] text-[42px] font-extrabold leading-none tracking-[-0.04em] text-wwd-deep">{v}</dt>
-                <dd className="text-[14px] font-semibold text-wwd-deep/80">{l}</dd>
-              </div>
-            ))}
-          </dl>
-        </aside>
-
-        <ul className="reveal-on-scroll soft-card grid gap-y-5 sm:grid-cols-2 p-5 lg:col-span-2 lg:grid-cols-4 lg:p-6">
-          {values.map((v, i) => (
-            <li key={v.title} className={`flex items-center gap-3 px-2 lg:px-5 ${i > 0 ? "lg:border-l lg:border-wwd-title/10" : ""}`}>
-              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-wwd-pale text-wwd-deep"><v.icon className="size-5" strokeWidth={1.6} /></span>
-              <span><strong className="block text-[14px] font-semibold text-wwd-title">{v.title}</strong><span className="text-[12.5px] leading-[1.4] text-wwd-muted">{v.text}</span></span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
