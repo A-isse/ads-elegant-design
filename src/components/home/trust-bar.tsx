@@ -1,13 +1,39 @@
 import { Cpu, Database, Fingerprint, LineChart, MapPinned, ShieldCheck } from "lucide-react";
 import { WRAP, SectionLabel } from "@/components/home/ui";
 
-/** Funders and partners named in ADS's verified project records. */
-const partners = [
-  { name: "USAID", note: "SMLP · MEPS · SMP-II · SPSS" },
-  { name: "The World Bank", note: "SERP" },
-  { name: "Federal Ministry of Finance", note: "Somalia · SERP" },
-  { name: "Coffey International Development", note: "SPSCDFP" },
+/** Funders and partners named in ADS's verified project records. Logos are tinted deep green via CSS masks. */
+const partners: { name: string; note: string; logo?: string; w: string }[] = [
+  { name: "USAID", note: "SMLP · MEPS · SMP-II · SPSS", logo: "/partners/usaid.svg", w: "w-[150px]" },
+  { name: "The World Bank", note: "SERP", logo: "/partners/world-bank.svg", w: "w-[170px]" },
+  { name: "Federal Ministry of Finance", note: "Somalia · SERP", logo: "/partners/somalia-arms.svg", w: "w-[58px]" },
+  { name: "Coffey International Development", note: "SPSCDFP", w: "" },
 ];
+
+function PartnerLogo({ p }: { p: (typeof partners)[number] }) {
+  if (!p.logo) {
+    return (
+      <span className="flex h-14 flex-col items-center justify-center leading-none text-wwd-deep">
+        <span className="text-[26px] font-extrabold lowercase tracking-[-0.04em]">coffey</span>
+        <span className="mt-1 text-[9px] font-bold uppercase tracking-[0.22em]">International Development</span>
+      </span>
+    );
+  }
+  return (
+    <span className="flex h-14 items-center justify-center">
+      <span
+        role="img"
+        aria-label={p.name}
+        className={`block h-full ${p.w} bg-wwd-deep transition-opacity duration-300 group-hover:opacity-100 opacity-85`}
+        style={{
+          maskImage: `url(${p.logo})`, WebkitMaskImage: `url(${p.logo})`,
+          maskSize: "contain", WebkitMaskSize: "contain",
+          maskRepeat: "no-repeat", WebkitMaskRepeat: "no-repeat",
+          maskPosition: "center", WebkitMaskPosition: "center",
+        }}
+      />
+    </span>
+  );
+}
 
 export function TrustBar() {
   return (
@@ -16,9 +42,10 @@ export function TrustBar() {
         <p className="text-center text-[11.5px] font-bold uppercase tracking-[0.24em] text-wwd-muted">Trusted on programmes funded and led by</p>
         <ul className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-[18px] border border-wwd-deep/10 bg-wwd-deep/10 lg:grid-cols-4">
           {partners.map((p) => (
-            <li key={p.name} className="group flex flex-col items-center justify-center bg-wwd-bg px-4 py-6 text-center transition-colors duration-300 hover:bg-wwd-pastel-section">
-              <span className="text-[clamp(15px,1.4vw,19px)] font-extrabold tracking-[-0.02em] text-wwd-deep">{p.name}</span>
-              <span className="mt-1.5 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-wwd-muted">{p.note}</span>
+            <li key={p.name} title={p.name} className="group flex flex-col items-center justify-center bg-wwd-bg px-4 py-7 text-center transition-colors duration-300 hover:bg-wwd-pastel-section">
+              <PartnerLogo p={p} />
+              {p.logo === "/partners/somalia-arms.svg" && <span className="mt-2 text-[12px] font-bold text-wwd-deep">Ministry of Finance</span>}
+              <span className="mt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-wwd-muted">{p.note}</span>
             </li>
           ))}
         </ul>
