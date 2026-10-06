@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Compass, Globe2, Leaf, MapPin, ShieldCheck, UsersRound } from "lucide-react";
+import { ArrowRight, BarChart3, Compass, Eye, Globe2, HeartHandshake, Leaf, MapPin, Quote, ShieldCheck, Sprout, Target, UsersRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import aboutHeroImage from "@/assets/ads-about-consultancy.jpg";
 import storyImage from "@/assets/ads-field-research.jpg";
@@ -8,10 +8,12 @@ import kenyaImage from "@/assets/kenya-landscape-user.jpg.asset.json";
 import ethiopiaImage from "@/assets/ethiopia-simien.jpg.asset.json";
 
 const values = [
-  { title: "Independence", text: "Trusted, objective and people-focused.", icon: ShieldCheck },
-  { title: "Local knowledge", text: "Solutions designed with communities.", icon: UsersRound },
-  { title: "Practical action", text: "Turning evidence into meaningful change.", icon: Leaf },
-  { title: "Inclusive futures", text: "Fairer, more resilient societies.", icon: Globe2 },
+  { n: "01", title: "Independence & integrity", text: "Objective evidence, free from outside influence.", icon: ShieldCheck },
+  { n: "02", title: "Local grounding", text: "Community networks that reach hard-to-access areas.", icon: UsersRound },
+  { n: "03", title: "Research-based decisions", text: "Every finding backed by verified field data.", icon: BarChart3 },
+  { n: "04", title: "Accountability & do no harm", text: "Ethical, conflict-sensitive and transparent work.", icon: HeartHandshake },
+  { n: "05", title: "Developing capacities", text: "Sharing research skills with local institutions.", icon: Sprout },
+  { n: "06", title: "Impact", text: "Clear roadmaps that improve delivery on the ground.", icon: Leaf },
 ] as const;
 
 const milestones = [
@@ -83,17 +85,38 @@ function OurStory() {
 
 function ValueCard({ item }: { item: (typeof values)[number] }) {
   const Icon = item.icon;
-  return <article className="group rounded-2xl border border-wwd-deep/8 bg-wwd-card p-6 shadow-soft transition-all duration-300 ease-premium hover:-translate-y-1 hover:border-wwd-deep/20 hover:shadow-float"><span className="grid size-14 place-items-center rounded-full bg-wwd-pale text-wwd-deep transition-colors group-hover:bg-wwd-pastel-card"><Icon className="size-7" strokeWidth={1.8} /></span><h3 className="mt-5 text-xl font-bold normal-case tracking-[-0.02em] text-wwd-title">{item.title}</h3><p className="mt-2 text-[15px] font-normal leading-6 text-wwd-muted">{item.text}</p></article>;
+  return <article className="group relative flex flex-col rounded-2xl border border-wwd-deep/8 bg-wwd-card p-5 shadow-soft transition-all duration-300 ease-premium hover:-translate-y-1 hover:border-wwd-deep/20 hover:shadow-float"><div className="flex items-center justify-between"><span className="grid size-11 place-items-center rounded-full bg-wwd-pale text-wwd-deep transition-colors group-hover:bg-wwd-pastel-card"><Icon className="size-5" strokeWidth={1.8} /></span><span className="text-[12px] font-semibold tracking-[0.18em] text-wwd-deep/40">{item.n}</span></div><h4 className="mt-5 text-[17px] font-bold normal-case leading-snug tracking-[-0.01em] text-wwd-title">{item.title}</h4><p className="mt-1.5 text-[14px] font-normal leading-6 text-wwd-muted">{item.text}</p></article>;
 }
 
 function MissionValues() {
   return (
-    <section className="relative overflow-hidden bg-wwd-pastel-section py-[clamp(64px,6vw,84px)]">
+    <section id="mission-and-values" className="relative overflow-hidden bg-wwd-pastel-section py-[clamp(64px,6vw,90px)]">
       <Leaf className="pointer-events-none absolute -right-12 top-4 size-72 rotate-[-20deg] text-wwd-deep/5" strokeWidth={0.7} aria-hidden />
       <div className="container-site relative">
-        <p className="eyebrow">Our mission and values</p><h2 className="mt-3 text-[clamp(38px,4vw,58px)] font-bold normal-case leading-tight tracking-[-0.025em] text-wwd-title">What guides our work.</h2>
-        <p className="mt-3 max-w-4xl text-[17px] font-normal leading-7 text-wwd-muted">Our mission is to provide high-quality, independent, facts-based consultancy that strengthens decisions, performance and lasting impact.</p>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{values.map((item) => <ValueCard key={item.title} item={item} />)}</div>
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div><p className="eyebrow">Mission, vision & values</p><h2 className="mt-3 text-[clamp(38px,4vw,58px)] font-bold normal-case leading-tight tracking-[-0.025em] text-wwd-title">What guides our work.</h2></div>
+          <p className="max-w-sm text-[15px] font-normal leading-7 text-wwd-muted md:text-right">The purpose, ambition and principles behind every assignment ADS delivers.</p>
+        </div>
+        <div className="mt-10 grid gap-4 lg:grid-cols-12">
+          <article className="relative overflow-hidden rounded-3xl border border-wwd-deep/8 bg-wwd-card p-7 shadow-soft sm:p-9 lg:col-span-7">
+            <Quote className="absolute right-6 top-6 size-24 text-wwd-deep/6" strokeWidth={1} aria-hidden />
+            <div className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-full bg-wwd-pale text-wwd-deep"><Target className="size-5" strokeWidth={1.8} /></span><p className="text-[11px] font-bold uppercase tracking-[0.22em] text-wwd-deep">Our mission</p></div>
+            <p className="relative mt-7 text-[clamp(22px,2.2vw,30px)] font-semibold leading-[1.3] tracking-[-0.015em] text-wwd-title">To provide high-quality, independent, facts-based consultancy to <span className="text-wwd-green">local and international partners.</span></p>
+            <div className="mt-8 flex flex-wrap gap-2">{["Objectivity", "Verifiable data", "Ground access"].map((t) => <span key={t} className="rounded-full bg-wwd-pale px-3.5 py-1.5 text-[12px] font-semibold text-wwd-deep">{t}</span>)}</div>
+          </article>
+          <article data-header-theme="dark" className="relative overflow-hidden rounded-3xl bg-wwd-deep p-7 sm:p-9 lg:col-span-5">
+            <Leaf className="absolute -bottom-10 -right-10 size-56 rotate-[-25deg] text-hero-white/8" strokeWidth={0.8} aria-hidden />
+            <div className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-full bg-hero-white/12 text-hero-white"><Eye className="size-5" strokeWidth={1.8} /></span><p className="text-[11px] font-bold uppercase tracking-[0.22em] text-hero-accent">Our vision</p></div>
+            <p className="relative mt-7 text-[clamp(21px,2vw,27px)] font-semibold leading-[1.35] tracking-[-0.015em] text-hero-white">A resilient, transparent East Africa where institutions and communities act on evidence to build fairer futures.</p>
+            <span className="relative mt-8 block h-0.5 w-12 bg-hero-accent" />
+          </article>
+          <aside className="relative flex flex-col justify-between overflow-hidden rounded-3xl bg-wwd-pastel-card p-7 sm:p-9 lg:col-span-4">
+            <Globe2 className="absolute -right-10 -top-10 size-44 text-wwd-deep/7" strokeWidth={0.7} aria-hidden />
+            <div className="relative"><p className="text-[11px] font-bold uppercase tracking-[0.22em] text-wwd-deep">Our core values</p><p className="mt-5 text-[clamp(56px,5vw,76px)] font-bold leading-none tracking-[-0.04em] text-wwd-deep">Six</p><p className="mt-2 text-[20px] font-semibold leading-snug text-wwd-title">principles we hold ourselves to.</p></div>
+            <p className="relative mt-8 border-t border-wwd-deep/15 pt-5 text-[14px] font-normal leading-6 text-wwd-muted">Established in Somalia in 2012, ADS pairs local knowledge with the standards international partners expect.</p>
+          </aside>
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3">{values.map((item) => <ValueCard key={item.title} item={item} />)}</div>
+        </div>
       </div>
     </section>
   );
