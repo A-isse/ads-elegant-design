@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BarChart3, Users } from "lucide-react";
-import monitoringImg from "@/assets/svc-monitoring.jpg";
+import monitoringImg from "@/assets/svc-monitoring-ads.jpg";
 import { WRAP, EASE, SectionLabel, PillButton } from "@/components/home/ui";
 
 const supportingServices = [
@@ -29,7 +29,7 @@ export function WhatWeDoSection() {
 
         <div className="mt-8 grid gap-5 lg:mt-10 lg:grid-cols-[1.4fr_1fr]">
           <article className="reveal-on-scroll group relative isolate flex min-h-[480px] flex-col justify-end overflow-hidden rounded-[14px] bg-wwd-deep sm:min-h-[540px] lg:min-h-[580px]" data-header-theme="dark">
-            <img src={monitoringImg} alt="A participant taking notes during a workshop in Somalia" loading="lazy" width={1151} height={768} className={`absolute inset-0 -z-20 h-full w-full object-cover object-[38%_center] transition-transform duration-700 ${EASE} group-hover:scale-[1.025]`} />
+            <img src={monitoringImg} alt="A field monitor verifying a water point with a tablet" loading="lazy" width={1536} height={1024} className={`absolute inset-0 -z-20 h-full w-full object-cover object-[60%_center] transition-transform duration-700 ${EASE} group-hover:scale-[1.025]`} />
             <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-wwd-deep via-wwd-deep/55 to-transparent" />
             <div className="p-7 sm:p-9 lg:p-10">
               <h3 className="text-[26px] font-bold leading-[1.2] tracking-normal text-hero-white sm:text-[30px]">Third-Party Monitoring</h3>
