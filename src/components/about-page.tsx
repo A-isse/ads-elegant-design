@@ -23,9 +23,9 @@ const milestones = [
 ] as const;
 
 const countries = [
-  { name: "Somalia", text: "Supporting accountable delivery and stronger public institutions.", image: somaliaImage.url, alt: "Aerial view over Mogadishu at golden hour" },
-  { name: "Kenya", text: "Regional research, coordination and advisory support.", image: kenyaImage.url, alt: "Wildebeest across a green Kenyan savanna beneath hills" },
-  { name: "Ethiopia", text: "Evidence and field insight for complex development contexts.", image: ethiopiaImage.url, alt: "Elevated view across the green Simien Mountains in Ethiopia" },
+  { name: "Somalia", text: "Supporting accountable delivery and stronger public institutions.", image: somaliaImage, alt: "Aerial view over Mogadishu at golden hour" },
+  { name: "Kenya", text: "Regional research, coordination and advisory support.", image: kenyaImage, alt: "Wildebeest across a green Kenyan savanna beneath hills" },
+  { name: "Ethiopia", text: "Evidence and field insight for complex development contexts.", image: ethiopiaImage, alt: "Elevated view across the green Simien Mountains in Ethiopia" },
 ] as const;
 
 function AboutHero() {

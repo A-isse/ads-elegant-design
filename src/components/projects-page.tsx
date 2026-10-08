@@ -49,7 +49,7 @@ function ProjectsHero() {
         </div>
         <div className="grid h-[360px] grid-cols-[1.15fr_1fr] grid-rows-[minmax(0,1.1fr)_minmax(0,1fr)] gap-3 sm:h-[440px]">
            <img src={photo("new-deal-conference").src} alt={photo("new-deal-conference").alt} className={tile} width={1600} height={1067} />
-           <img src={somaliaAerial.url} alt="Aerial view of Mogadishu at golden hour" className={`${tile} object-[50%_60%]`} width={1408} height={912} />
+           <img src={somaliaAerial} alt="Aerial view of Mogadishu at golden hour" className={`${tile} object-[50%_60%]`} width={1408} height={912} />
            <img src={photo("hamar-weyne").src} alt={photo("hamar-weyne").alt} className={tile} width={1600} height={1067} />
            <img src={photo("garowe-workshop").src} alt={photo("garowe-workshop").alt} className={tile} width={1600} height={1067} />
         </div>
