@@ -3,9 +3,9 @@ import { ArrowRight, BarChart3, Compass, Eye, Globe2, HeartHandshake, Leaf, MapP
 import { Button } from "@/components/ui/button";
 import aboutHeroImage from "@/assets/ads-about-consultancy.jpg";
 import storyImage from "@/assets/ads-field-research.jpg";
-import somaliaImage from "@/assets/somalia-aerial-user.jpg.asset.json";
-import kenyaImage from "@/assets/kenya-landscape-user.jpg.asset.json";
-import ethiopiaImage from "@/assets/ethiopia-simien.jpg.asset.json";
+import somaliaImage from "@/assets/somalia-aerial-user.jpg";
+import kenyaImage from "@/assets/kenya-landscape-user.jpg";
+import ethiopiaImage from "@/assets/ethiopia-simien.jpg";
 
 const values = [
   { n: "01", title: "Independence & integrity", text: "Objective evidence, free from outside influence.", icon: ShieldCheck },

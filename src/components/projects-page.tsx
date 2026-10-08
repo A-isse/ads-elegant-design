@@ -5,7 +5,7 @@ import { getProjectByCode } from "@/lib/project-content";
 import { WRAP, EASE, SectionLabel, PillButton, ArrowCircle } from "@/components/home/ui";
 import { projects } from "@/lib/site-data";
 import ctaImg from "@/assets/cta-partnership.jpg";
-import somaliaAerial from "@/assets/somalia-aerial-user.jpg.asset.json";
+import somaliaAerial from "@/assets/somalia-aerial-user.jpg";
 import { p as photo } from "@/lib/project-images";
 import { projectCardPhoto } from "@/components/project-detail";
 
