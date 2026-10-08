@@ -8,7 +8,7 @@ import { WRAP, EASE, SectionLabel, SectionTitle, LeafDecor } from "@/components/
 
 const stages = [
   { id: 1, number: "01", title: "Understand", description: "Listen, explore and build a shared understanding of complex contexts.", image: understandImg, alt: "Illustrative East African relief map and compass on a pale worktable", position: "50% 50%" },
-  { id: 2, number: "02", title: "Investigate", description: "Generate robust, context-driven evidence.", image: investigateImg, alt: "Illustrative research maps beneath a magnifying glass and green notebook", position: "50% 50%" },
+  { id: 2, number: "02", title: "Identify", description: "Generate robust, context-driven evidence.", image: investigateImg, alt: "Illustrative research maps beneath a magnifying glass and green notebook", position: "50% 50%" },
   { id: 3, number: "03", title: "Design", description: "Co-create practical solutions with partners.", image: designImg, alt: "Illustrative planning diagrams and green geometric blocks on a worktable", position: "50% 50%" },
   { id: 4, number: "04", title: "Deliver", description: "Support implementation and measure impact.", image: deliverImg, alt: "Illustrative completed water point and green water tank in a rural landscape", position: "50% 50%" },
 ];

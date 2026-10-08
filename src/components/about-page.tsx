@@ -3,9 +3,9 @@ import { ArrowRight, BarChart3, Compass, Eye, Globe2, HeartHandshake, Leaf, MapP
 import { Button } from "@/components/ui/button";
 import aboutHeroImage from "@/assets/ads-about-consultancy.jpg";
 import storyImage from "@/assets/ads-field-research.jpg";
-import somaliaImage from "@/assets/somalia-aerial-user.jpg.asset.json";
-import kenyaImage from "@/assets/kenya-landscape-user.jpg.asset.json";
-import ethiopiaImage from "@/assets/ethiopia-simien.jpg.asset.json";
+import somaliaImage from "@/assets/somalia-aerial-user.jpg";
+import kenyaImage from "@/assets/kenya-landscape-user.jpg";
+import ethiopiaImage from "@/assets/ethiopia-simien.jpg";
 
 const values = [
   { n: "01", title: "Independence & integrity", text: "Objective evidence, free from outside influence.", icon: ShieldCheck },
@@ -23,9 +23,9 @@ const milestones = [
 ] as const;
 
 const countries = [
-  { name: "Somalia", text: "Supporting accountable delivery and stronger public institutions.", image: somaliaImage.url, alt: "Aerial view over Mogadishu at golden hour" },
-  { name: "Kenya", text: "Regional research, coordination and advisory support.", image: kenyaImage.url, alt: "Wildebeest across a green Kenyan savanna beneath hills" },
-  { name: "Ethiopia", text: "Evidence and field insight for complex development contexts.", image: ethiopiaImage.url, alt: "Elevated view across the green Simien Mountains in Ethiopia" },
+  { name: "Somalia", text: "Supporting accountable delivery and stronger public institutions.", image: somaliaImage, alt: "Aerial view over Mogadishu at golden hour" },
+  { name: "Kenya", text: "Regional research, coordination and advisory support.", image: kenyaImage, alt: "Wildebeest across a green Kenyan savanna beneath hills" },
+  { name: "Ethiopia", text: "Evidence and field insight for complex development contexts.", image: ethiopiaImage, alt: "Elevated view across the green Simien Mountains in Ethiopia" },
 ] as const;
 
 function AboutHero() {
