@@ -42,13 +42,15 @@ export const capabilities = [
 
 export const platforms = ["ODK", "AskiaFace", "mFieldWork", "KoboToolbox", "Plateau Compliance Solution", "SPSS Statistics"];
 
+// Latest first, oldest last.
 export const projects = [
-  { title: "Somalia Monitoring and Learning Project", code: "SMLP", funder: "USAID-funded", focus: "Independent monitoring and learning across Somalia." },
-  { title: "Somalia Enhancing Public Resource Management Project", code: "SERP", funder: "World Bank-funded", focus: "Public resource management monitoring with the Federal Ministry of Finance." },
-  { title: "Monitoring and Evaluation Program in Somalia", code: "MEPS", funder: "USAID-funded", focus: "Field-based monitoring and evaluation across complex operating environments." },
-  { title: "Somali Monitoring Project II", code: "SMP-II", funder: "USAID-funded", focus: "Third-party verification supporting transparent program delivery." },
-  { title: "Somalia Public Sector Capacity Development Flagship Programme", code: "SPSCDFP", funder: "Coffey International Development", focus: "Monitoring public-sector capacity development activities." },
-  { title: "Somalia Program Support Services", code: "SPSS", funder: "USAID-funded", focus: "Evidence and monitoring support for program implementation." },
+  { title: "Somalia Enhancing Public Resource Management Project", code: "SERP", funder: "World Bank-funded", focus: "Third-party monitoring and verification with the Federal Ministry of Finance." },
+  { title: "Somalia Program Support Services", code: "SPSS", funder: "USAID-funded", focus: "Ongoing monitoring, verification and evaluation support to USAID." },
+  { title: "Somalia Monitoring and Learning Project", code: "SMLP", funder: "USAID-funded", focus: "A nationwide Third-Party Monitoring system for OFDA and FFP projects." },
+  { title: "Human Resource Audit", code: "HR-AUDIT", funder: "World Bank-funded", focus: "Civil service payroll audit for the Ministry of Labor, Youth and Sports." },
+  { title: "Somali Monitoring Project II", code: "SMP-II", funder: "UK Aid-funded", focus: "Field verification supporting better statistics for UK Aid priorities." },
+  { title: "Monitoring and Evaluation Program in Somalia", code: "MEPS", funder: "USAID-funded", focus: "Monitoring and evaluation with IBTCI, 2011–2014." },
+  { title: "Somalia Public Sector Capacity Development Flagship Programme", code: "SPSCDFP", funder: "Coffey International Development", focus: "Technical advisory on public sector governance reform." },
 ];
 
 export const values = [
