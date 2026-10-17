@@ -4,9 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { getProjectByCode } from "@/lib/project-content";
 import { WRAP, EASE, SectionLabel, PillButton, ArrowCircle } from "@/components/home/ui";
 import { projects } from "@/lib/site-data";
-import ctaImg from "@/assets/cta-partnership.jpg";
-import somaliaAerial from "@/assets/somalia-aerial-user.jpg";
-import { p as photo } from "@/lib/project-images";
+import { d } from "@/lib/project-images";
 import { projectCardPhoto } from "@/components/project-detail";
 
 const filters = ["All", "USAID-funded", "World Bank", "Monitoring", "Capacity Building"] as const;
@@ -17,8 +15,9 @@ const tagMeta: Record<string, Filter[]> = {
   SERP: ["World Bank", "Monitoring"],
   MEPS: ["USAID-funded", "Monitoring"],
   "SMP-II": ["USAID-funded", "Monitoring"],
-  SPSCDFP: ["Monitoring", "Capacity Building"],
+  SPSCDFP: ["Capacity Building"],
   SPSS: ["USAID-funded", "Monitoring"],
+  "HR-AUDIT": ["World Bank", "Capacity Building"],
 };
 
 const items = projects.map((p) => {
@@ -48,10 +47,10 @@ function ProjectsHero() {
           </button>
         </div>
         <div className="grid h-[360px] grid-cols-[1.15fr_1fr] grid-rows-[minmax(0,1.1fr)_minmax(0,1fr)] gap-3 sm:h-[440px]">
-           <img src={photo("new-deal-conference").src} alt={photo("new-deal-conference").alt} className={tile} width={1600} height={1067} />
-           <img src={somaliaAerial} alt="Aerial view of Mogadishu at golden hour" className={`${tile} object-[50%_60%]`} width={1408} height={912} />
-           <img src={photo("hamar-weyne").src} alt={photo("hamar-weyne").alt} className={tile} width={1600} height={1067} />
-           <img src={photo("garowe-workshop").src} alt={photo("garowe-workshop").alt} className={tile} width={1600} height={1067} />
+           <img src={d(11).src} alt={d(11).alt} className={tile} width={1600} height={1067} />
+           <img src={d(8).src} alt={d(8).alt} className={tile} width={1448} height={1086} />
+           <img src={d(6).src} alt={d(6).alt} className={tile} width={1600} height={1067} />
+           <img src={d(4).src} alt={d(4).alt} className={tile} width={1600} height={1067} />
         </div>
       </div>
     </section>
@@ -64,7 +63,7 @@ function FeaturedProject() {
     <section className="bg-wwd-bg pb-16 lg:pb-20">
       <div className={WRAP}>
         <div className="reveal-on-scroll grid overflow-hidden rounded-[22px] shadow-[0_18px_40px_-20px_rgb(0_60_45/0.35)] lg:grid-cols-[1.1fr_1fr]">
-          <img src={photo("mogadishu-harbour").src} alt={photo("mogadishu-harbour").alt} className="h-[280px] w-full object-cover lg:h-full lg:min-h-[400px]" loading="lazy" width={1600} height={1067} />
+          <img src={d(3).src} alt={d(3).alt} className="h-[280px] w-full object-cover lg:h-full lg:min-h-[400px]" loading="lazy" width={1600} height={1067} />
           <div className="bg-wwd-deep p-8 text-hero-white sm:p-12">
             <p className="text-[11.5px] font-bold uppercase tracking-[0.24em] text-hero-white/75">Featured project</p>
             <h2 className="mt-4 text-[clamp(38px,3.6vw,52px)] font-extrabold leading-none tracking-[-0.03em]">{p.code}</h2>
@@ -162,7 +161,7 @@ function ProjectsCta() {
   return (
     <section className="relative overflow-hidden bg-wwd-bg">
       <div className="cta-fade absolute inset-y-0 right-0 hidden w-[65%] md:block" aria-hidden>
-        <img src={ctaImg} alt="" loading="lazy" className="h-full w-full object-cover object-[60%_30%]" />
+        <img src={d(7).src} alt="" loading="lazy" className="h-full w-full object-cover object-[60%_30%]" />
       </div>
       <div className={`${WRAP} relative py-16 md:min-h-[380px] md:py-24`}>
         <div className="reveal-on-scroll max-w-[480px]">

@@ -1,17 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { Leaf } from "lucide-react";
-import featuredImg from "@/assets/work-featured.jpg";
-import ministryImg from "@/assets/work-ministry.jpg";
-import researchImg from "@/assets/ads-field-research.jpg";
-import townImg from "@/assets/work-town.jpg";
+import { d } from "@/lib/project-images";
+const featuredImg = d(1).src, ministryImg = d(2).src, researchImg = d(5).src, townImg = d(10).src;
 import { projects } from "@/lib/site-data";
 import { WRAP, EASE, SectionLabel, SectionTitle, PillButton, ArrowCircle, LeafDecor } from "./ui";
 
 const featured = projects[0]!;
 const cards = [
-  { p: projects[1]!, label: "Public institutions", image: ministryImg, alt: "Officials and consultants reviewing documents in a ministry office" },
-  { p: projects[2]!, label: "Monitoring & evaluation", image: researchImg, alt: "Field researcher interviewing a community member" },
-  { p: projects[4]!, label: "Capacity development", image: townImg, alt: "Aerial view of an East African town at golden hour" },
+  { p: projects[1]!, label: "Program support", image: ministryImg, alt: d(2).alt },
+  { p: projects[2]!, label: "Third-party monitoring", image: researchImg, alt: d(5).alt },
+  { p: projects[3]!, label: "Payroll & HR audit", image: townImg, alt: d(10).alt },
 ];
 
 export function SelectedWorkSection() {
@@ -29,7 +27,7 @@ export function SelectedWorkSection() {
 
         <div className="mt-8 grid gap-4 lg:grid-cols-[1fr_320px]">
           <Link to="/projects" className="reveal-on-scroll group relative block min-h-[360px] overflow-hidden rounded-[18px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wwd-green lg:min-h-[420px]">
-            <img src={featuredImg} alt="ADS consultant in conversation with an elder overlooking a town" loading="lazy" width={1600} height={912} className={`absolute inset-0 h-full w-full object-cover object-[50%_35%] transition-transform duration-500 ${EASE} group-hover:scale-[1.015]`} />
+            <img src={featuredImg} alt={d(1).alt} loading="lazy" width={1600} height={912} className={`absolute inset-0 h-full w-full object-cover object-[50%_35%] transition-transform duration-500 ${EASE} group-hover:scale-[1.015]`} />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" aria-hidden />
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 sm:p-8">
               <div className="max-w-[460px]">
