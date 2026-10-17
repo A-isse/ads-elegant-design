@@ -2,34 +2,25 @@ import { Link } from "@tanstack/react-router";
 import { BadgeCheck, ChevronRight, ClipboardCheck, Landmark, MapPin, Target } from "lucide-react";
 import { WRAP, SectionLabel, ArrowCircle } from "@/components/home/ui";
 import { projectRecords, type ProjectRecord } from "@/lib/project-content";
-import { p as photo, type Photo } from "@/lib/project-images";
+import { d, type Photo } from "@/lib/project-images";
 
-/** Each project gets its own card photo, its own overview photo and its own gallery — no image repeats anywhere. */
+/** Photos from ADS's own Projects Description document. */
 export const projectCardPhoto: Record<string, Photo> = {
-  SMLP: photo("beletweyne-market"),
-  SERP: photo("garowe-visit"),
-  MEPS: photo("baidoa-clinic"),
-  "SMP-II": photo("kismayo-storefront"),
-  SPSCDFP: photo("socio-economic"),
-  SPSS: photo("garowe-overview"),
+  SERP: d(2), SPSS: d(6), SMLP: d(1), "HR-AUDIT": d(3), "SMP-II": d(7), MEPS: d(5), SPSCDFP: d(9),
 };
 
 const projectOverviewPhoto: Record<string, Photo> = {
-  SMLP: photo("bakaara-market-a"),
-  SERP: photo("berbera-port"),
-  MEPS: photo("mogadishu-preparations"),
-  "SMP-II": photo("kismayo-street"),
-  SPSCDFP: photo("shop-owner"),
-  SPSS: photo("liido-beach"),
+  SERP: d(12), SPSS: d(13), SMLP: d(8), "HR-AUDIT": d(10), "SMP-II": d(4), MEPS: d(11), SPSCDFP: d(3),
 };
 
 const projectGallery: Record<string, Photo[]> = {
-  SMLP: [photo("baidoa-livestock"), photo("mogadishu-market-a"), photo("somalia-fishing")],
-  SERP: [photo("berbera-port-new"), photo("mogadishu-conference"), photo("kismayo-town")],
-  MEPS: [photo("well-handover"), photo("mogadishu-market-b"), photo("baidoa-camels")],
-  "SMP-II": [photo("kismayo-daily-life"), photo("bakaara-market-b"), photo("mogadishu-beach")],
-  SPSCDFP: [photo("mogadishu-conference-b"), photo("shop-owner-b"), photo("beletweyne-market-b")],
-  SPSS: [photo("mogadishu-conference-c"), photo("bakaara-market-c"), photo("berbera-quay")],
+  SERP: [d(9), d(3), d(10)],
+  SPSS: [d(5), d(10), d(11)],
+  SMLP: [d(5), d(7), d(11)],
+  "HR-AUDIT": [d(12), d(9), d(2)],
+  "SMP-II": [d(8), d(1), d(3)],
+  MEPS: [d(13), d(7), d(6)],
+  SPSCDFP: [d(2), d(12), d(13)],
 };
 
 export function ProjectDetail({ p }: { p: ProjectRecord }) {
@@ -38,9 +29,9 @@ export function ProjectDetail({ p }: { p: ProjectRecord }) {
   const strip = projectGallery[p.code]!;
   const related = projectRecords.filter((r) => r.slug !== p.slug).slice(0, 3);
   const facts = [
-    { icon: MapPin, label: "Location", value: "Somalia" },
+    { icon: MapPin, label: "Location", value: "East Africa" },
     { icon: Landmark, label: p.code === "SPSCDFP" ? "Partner" : "Funding", value: p.funding },
-    { icon: ClipboardCheck, label: "Service", value: "Third-Party Monitoring & Independent Verification" },
+    { icon: ClipboardCheck, label: "Service", value: p.service ?? "Third-Party Monitoring & Independent Verification" },
   ];
   return (
     <>
