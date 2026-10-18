@@ -4,23 +4,23 @@ import { WRAP, SectionLabel, ArrowCircle } from "@/components/home/ui";
 import { projectRecords, type ProjectRecord } from "@/lib/project-content";
 import { d, type Photo } from "@/lib/project-images";
 
-/** Photos from ADS's own Projects Description document. */
+/** Photos uploaded directly by ADS. */
 export const projectCardPhoto: Record<string, Photo> = {
   SERP: d(2), SPSS: d(6), SMLP: d(1), "HR-AUDIT": d(3), "SMP-II": d(7), MEPS: d(5), SPSCDFP: d(9),
 };
 
 const projectOverviewPhoto: Record<string, Photo> = {
-  SERP: d(12), SPSS: d(13), SMLP: d(8), "HR-AUDIT": d(10), "SMP-II": d(4), MEPS: d(11), SPSCDFP: d(3),
+  SERP: d(5), SPSS: d(10), SMLP: d(8), "HR-AUDIT": d(10), "SMP-II": d(4), MEPS: d(3), SPSCDFP: d(3),
 };
 
 const projectGallery: Record<string, Photo[]> = {
   SERP: [d(9), d(3), d(10)],
-  SPSS: [d(5), d(10), d(11)],
-  SMLP: [d(5), d(7), d(11)],
-  "HR-AUDIT": [d(12), d(9), d(2)],
+  SPSS: [d(5), d(2), d(3)],
+  SMLP: [d(5), d(7), d(3)],
+  "HR-AUDIT": [d(5), d(9), d(2)],
   "SMP-II": [d(8), d(1), d(3)],
-  MEPS: [d(13), d(7), d(6)],
-  SPSCDFP: [d(2), d(12), d(13)],
+  MEPS: [d(10), d(7), d(6)],
+  SPSCDFP: [d(2), d(5), d(6)],
 };
 
 export function ProjectDetail({ p }: { p: ProjectRecord }) {

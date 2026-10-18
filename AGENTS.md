@@ -11,4 +11,6 @@
 
 Store supplied and downloaded site photography through Lovable Assets pointers, while native generated images may remain imported project assets, so media provenance and delivery stay manageable.
 
+Resolve project-photo asset pointers against the public Lovable asset-serving origin, not the current host, so photographs load on independently deployed sites such as Vercel.
+
 Serve the supplied ADS logo from the root public path in shared branding and a separate small public favicon file, so the logo renders on independently deployed sites as well as the Lovable preview.

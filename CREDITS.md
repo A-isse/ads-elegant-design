@@ -14,6 +14,7 @@ The Home, About and Contact hero images and the four Our Approach step images ar
 
 ## Owner-supplied photography
 
+- `projects-uploaded/ads-owner-project-1.jpg.asset.json` through `ads-owner-project-10.jpg.asset.json` — ten photographs uploaded directly by ADS on 18 October 2026. These replace every photo on the Projects listing, project detail pages, and homepage Selected Work section. Some photos appear across multiple pages because ten supplied images cover more than ten placements.
 - `somalia-aerial-user.jpg.asset.json` — Mogadishu aerial photograph supplied by the site owner.
 - `kenya-landscape-user.jpg.asset.json` — Kenyan savanna photograph supplied by the site owner.
 
@@ -46,7 +47,7 @@ The Home, About and Contact hero images and the four Our Approach step images ar
 
 ## Projects pages — documentary photography (Wikimedia Commons)
 
-Each photograph below is used exactly once across the Projects listing and the six project detail pages.
+The photographs below are historical assets, no longer used on the Projects listing or detail pages; those pages now use the ten owner-uploaded photos above.
 
 | File | Licence | Source |
 | --- | --- | --- |
