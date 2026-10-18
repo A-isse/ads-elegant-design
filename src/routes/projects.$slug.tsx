@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { getProject } from "@/lib/project-content";
-import { ProjectDetail } from "@/components/project-detail";
+import { ProjectDetail, projectCardPhoto } from "@/components/project-detail";
 import { WRAP } from "@/components/home/ui";
 
 export const Route = createFileRoute("/projects/$slug")({
@@ -22,6 +22,10 @@ export const Route = createFileRoute("/projects/$slug")({
         { property: "og:description", content: p.card },
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary_large_image" },
+        ...(projectCardPhoto[p.code] ? [
+          { property: "og:image", content: projectCardPhoto[p.code]?.src },
+          { name: "twitter:image", content: projectCardPhoto[p.code]?.src },
+        ] : []),
       ],
     };
   },

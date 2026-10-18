@@ -47,7 +47,7 @@ function ProjectsHero() {
           </button>
         </div>
         <div className="grid h-[360px] grid-cols-[1.15fr_1fr] grid-rows-[minmax(0,1.1fr)_minmax(0,1fr)] gap-3 sm:h-[440px]">
-           <img src={d(11).src} alt={d(11).alt} className={tile} width={1600} height={1067} />
+            <img src={d(2).src} alt={d(2).alt} className={tile} width={1254} height={1254} />
            <img src={d(8).src} alt={d(8).alt} className={tile} width={1448} height={1086} />
            <img src={d(6).src} alt={d(6).alt} className={tile} width={1600} height={1067} />
            <img src={d(4).src} alt={d(4).alt} className={tile} width={1600} height={1067} />
