@@ -37,7 +37,27 @@ const list: Photo[] = [
   { src: i8.url, alt: "Community members assembled during a field visit" },
   { src: i9.url, alt: "Participants in a large conference hall" },
   { src: i10.url, alt: "Workshop participants reviewing a presentation and data on laptops" },
-].map((photo) => ({ ...photo, src: new URL(photo.src, "https://ads-elegant-showcase.lovable.app").href }));
+].map((photo) => ({ ...photo, src: abs(photo.src) }));
+
+/** Photos the owner named after each project. */
+export const namedPhotos = {
+  SMLP: [
+    { src: abs(slmp.url), alt: "Community members and field monitors gathered in a coastal settlement during an SMLP verification visit" },
+    { src: abs(slmp2.url), alt: "Community participants reviewing programme documents with the SMLP monitoring team" },
+  ],
+  MEPS: [
+    { src: abs(mep.url), alt: "MEPS stakeholder consultation in a meeting room with participants around blue tables" },
+    { src: abs(mep2.url), alt: "Women learning tailoring at sewing machines during a MEPS vocational training" },
+  ],
+  SPSS: [
+    { src: abs(spss.url), alt: "SPSS workshop participants presenting group work on flipcharts" },
+    { src: abs(spss1.url), alt: "Training session on USAID data quality standards under SPSS" },
+    { src: abs(spss2.url), alt: "SPSS monitoring team reviewing branding and marking compliance findings" },
+    { src: abs(spss3.url), alt: "Group photo of SPSS workshop participants in front of analysis flipcharts" },
+    { src: abs(spss4.url), alt: "USAID lessons-learned presentation at an SPSS third-party monitoring workshop" },
+    { src: abs(spss5.url), alt: "SPSS technical approach and methodology session with the monitoring team" },
+  ],
+} satisfies Record<string, Photo[]>;
 
 /** Owner-uploaded photo by its number (1–10). */
 export function d(n: number): Photo {
