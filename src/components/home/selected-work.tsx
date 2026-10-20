@@ -1,15 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { Leaf } from "lucide-react";
-import { d } from "@/lib/project-images";
-const featuredImg = d(1).src, ministryImg = d(2).src, researchImg = d(5).src, townImg = d(10).src;
+import { d, namedPhotos } from "@/lib/project-images";
+const featuredImg = d(1).src;
 import { projects } from "@/lib/site-data";
 import { WRAP, EASE, SectionLabel, SectionTitle, PillButton, ArrowCircle, LeafDecor } from "./ui";
 
 const featured = projects[0]!;
 const cards = [
-  { p: projects[1]!, label: "Program support", image: ministryImg, alt: d(2).alt },
-  { p: projects[2]!, label: "Third-party monitoring", image: researchImg, alt: d(5).alt },
-  { p: projects[3]!, label: "Payroll & HR audit", image: townImg, alt: d(10).alt },
+  { p: projects[1]!, label: "Program support", image: namedPhotos.SPSS[3]!.src, alt: namedPhotos.SPSS[3]!.alt },
+  { p: projects[2]!, label: "Third-party monitoring", image: namedPhotos.SMLP[1]!.src, alt: namedPhotos.SMLP[1]!.alt },
+  { p: projects[3]!, label: "Payroll & HR audit", image: d(10).src, alt: d(10).alt },
 ];
 
 export function SelectedWorkSection() {

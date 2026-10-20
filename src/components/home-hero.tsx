@@ -19,8 +19,8 @@ function CountryStrip() {
   return (
     <div className="absolute inset-x-0 bottom-6 z-20 flex items-center justify-center gap-4 px-[5vw] sm:bottom-[30px] sm:gap-7">
       <span className="h-px w-10 bg-hero-white/30 sm:w-40 lg:w-[360px]" />
-      <p className="flex items-center gap-3 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-hero-white/85 sm:gap-5 sm:text-[0.72rem]">
-        Somalia <span className="size-1 rounded-full bg-hero-accent-2" /> Kenya <span className="size-1 rounded-full bg-hero-accent-2" /> Ethiopia
+      <p className="text-[0.68rem] font-medium uppercase tracking-[0.32em] text-hero-white/85 sm:text-[0.72rem]">
+        East Africa
       </p>
       <span className="h-px w-10 bg-hero-white/30 sm:w-40 lg:w-[360px]" />
     </div>
